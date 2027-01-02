@@ -1,0 +1,670 @@
+{
+ "events": [
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l1",
+     "thud"
+    ],
+    "offset": -0.03
+   },
+   "gain": -6,
+   "pitch": 1.25,
+   "dur": 0.32,
+   "why": "fresh cell lands dead"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l1",
+     "thud"
+    ],
+    "offset": -0.03
+   },
+   "gain": -11,
+   "pitch": 3.0,
+   "dur": 0.16,
+   "why": "knock layer so phone speakers carry the thud"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l2",
+     "bounces"
+    ],
+    "offset": -0.04
+   },
+   "gain": -9,
+   "pitch": 1.0,
+   "dur": 0.24,
+   "why": "used cell contact 1"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l2",
+     "bounces"
+    ],
+    "offset": 0.301
+   },
+   "gain": -13,
+   "pitch": 1.04,
+   "dur": 0.18,
+   "why": "used cell contact 2"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l2",
+     "bounces"
+    ],
+    "offset": 0.526
+   },
+   "gain": -16,
+   "pitch": 1.08,
+   "dur": 0.18,
+   "why": "used cell contact 3"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l2",
+     "bounces"
+    ],
+    "offset": 0.675
+   },
+   "gain": -18.5,
+   "pitch": 1.12,
+   "dur": 0.12,
+   "why": "used cell contact 4"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l3",
+     "shape"
+    ],
+    "offset": 0
+   },
+   "gain": -15,
+   "pitch": 0.75,
+   "why": "cells merge"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l3",
+     "changed"
+    ],
+    "offset": -0.03
+   },
+   "gain": -21,
+   "pitch": 1.1,
+   "dur": 0.28,
+   "why": "cells shoot apart"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l4",
+     "inside"
+    ],
+    "offset": 0.3
+   },
+   "gain": -22,
+   "pitch": 0.8,
+   "dur": 0.5,
+   "why": "zoom inside"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l5",
+     "gel"
+    ],
+    "offset": 0
+   },
+   "gain": -14,
+   "pitch": 0.42,
+   "dur": 0.28,
+   "why": "thick gel gulp"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l5",
+     "zinc"
+    ],
+    "offset": 0
+   },
+   "gain": -19,
+   "pitch": 1.25,
+   "dur": 0.07,
+   "why": "grains pop up"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l6",
+     "beanbag"
+    ],
+    "offset": -0.03
+   },
+   "gain": -6,
+   "pitch": 1.25,
+   "dur": 0.32,
+   "why": "fresh cell hits with the bag"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l6",
+     "beanbag"
+    ],
+    "offset": -0.03
+   },
+   "gain": -11,
+   "pitch": 3.0,
+   "dur": 0.16,
+   "why": "knock layer so phone speakers carry the thud"
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l6",
+     "beanbag"
+    ],
+    "offset": -0.02
+   },
+   "gain": -19,
+   "pitch": 0.45,
+   "dur": 0.25,
+   "why": "beanbag flops"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l7",
+     "grains"
+    ],
+    "offset": 0.1
+   },
+   "gain": -11,
+   "pitch": 0.65,
+   "dur": 0.6,
+   "why": "slow-motion touch"
+  },
+  {
+   "type": "drain",
+   "at": {
+    "cue": [
+     "l7",
+     "soak"
+    ],
+    "offset": 0
+   },
+   "gain": -21,
+   "pitch": 0.35,
+   "dur": 0.4,
+   "why": "ring dies in the grains"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l7",
+     "thud"
+    ],
+    "offset": -0.03
+   },
+   "gain": -6,
+   "pitch": 1.25,
+   "dur": 0.32,
+   "why": "same fresh thud as the hook"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l7",
+     "thud"
+    ],
+    "offset": -0.03
+   },
+   "gain": -11,
+   "pitch": 3.0,
+   "dur": 0.16,
+   "why": "knock layer so phone speakers carry the thud"
+  },
+  {
+   "type": "drain",
+   "at": {
+    "cue": [
+     "l8",
+     "drains"
+    ],
+    "offset": 0
+   },
+   "gain": -17,
+   "pitch": 1.0,
+   "dur": 0.55,
+   "why": "charge drains"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l8",
+     "zinc"
+    ],
+    "offset": 0.19
+   },
+   "gain": -23,
+   "pitch": 0.95,
+   "dur": 0.55,
+   "why": "zoom inside"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l8",
+     "oxide"
+    ],
+    "offset": 0
+   },
+   "gain": -18,
+   "pitch": 1.5,
+   "dur": 0.34,
+   "why": "first grains frost over"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l9",
+     "works"
+    ],
+    "offset": 0
+   },
+   "gain": -20,
+   "pitch": 1.2,
+   "dur": 0.66,
+   "why": "oxide creeps inward"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l10",
+     "bridges"
+    ],
+    "offset": 0.06
+   },
+   "gain": -14,
+   "pitch": 1.0,
+   "why": "bridge 1 snaps"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l10",
+     "grain"
+    ],
+    "offset": 0.06
+   },
+   "gain": -14,
+   "pitch": 1.08,
+   "why": "bridge 2 snaps"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l10",
+     "grain#2"
+    ],
+    "offset": 0.06
+   },
+   "gain": -14,
+   "pitch": 1.16,
+   "why": "bridge 3 snaps"
+  },
+  {
+   "type": "lock",
+   "at": {
+    "cue": [
+     "l11",
+     "lock"
+    ],
+    "offset": 0.1
+   },
+   "gain": -9,
+   "pitch": 0.9,
+   "why": "grains lock into one"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l11",
+     "block"
+    ],
+    "offset": 0
+   },
+   "gain": -12,
+   "pitch": 1.8,
+   "dur": 0.2,
+   "why": "Pip stamps the stiff block"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l11",
+     "block"
+    ],
+    "offset": 0.29
+   },
+   "gain": -22,
+   "pitch": 1.05,
+   "dur": 0.4,
+   "why": "whip back out"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l12",
+     "drop"
+    ],
+    "offset": 0.258
+   },
+   "gain": -10,
+   "pitch": 1.0,
+   "dur": 0.07,
+   "why": "used cell hits, time stops"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l13",
+     "less"
+    ],
+    "offset": -0.04
+   },
+   "gain": -23,
+   "pitch": 1.0,
+   "dur": 0.35,
+   "why": "ring reaches the top"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l13",
+     "back"
+    ],
+    "offset": 0
+   },
+   "gain": -12,
+   "pitch": 1.5,
+   "dur": 0.25,
+   "why": "wave kicks the cell up"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l14",
+     "bounce"
+    ],
+    "offset": -0.04
+   },
+   "gain": -9,
+   "pitch": 1.0,
+   "dur": 0.24,
+   "why": "used cell contact 1"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l14",
+     "bounce"
+    ],
+    "offset": 0.301
+   },
+   "gain": -13,
+   "pitch": 1.04,
+   "dur": 0.18,
+   "why": "used cell contact 2"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l14",
+     "bounce"
+    ],
+    "offset": 0.526
+   },
+   "gain": -16,
+   "pitch": 1.08,
+   "dur": 0.18,
+   "why": "used cell contact 3"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l14",
+     "bounce"
+    ],
+    "offset": 0.675
+   },
+   "gain": -18.5,
+   "pitch": 1.12,
+   "dur": 0.12,
+   "why": "used cell contact 4"
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l15",
+     "throw"
+    ],
+    "offset": -0.03
+   },
+   "gain": -19,
+   "pitch": 0.6,
+   "dur": 0.25,
+   "why": "bin slides in"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l15",
+     "yet"
+    ],
+    "offset": 0
+   },
+   "gain": -14,
+   "pitch": 2.3,
+   "dur": 0.12,
+   "why": "hard stop at the rim"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l16",
+     "bounce"
+    ],
+    "offset": -0.07
+   },
+   "gain": -10,
+   "pitch": 1.25,
+   "dur": 0.25,
+   "why": "full cell contact, dull"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l16",
+     "bounce"
+    ],
+    "offset": 0.03
+   },
+   "gain": -15,
+   "pitch": 0.9,
+   "dur": 0.14,
+   "why": "second cell contact"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l16",
+     "bounce"
+    ],
+    "offset": 0.13
+   },
+   "gain": -16,
+   "pitch": 1.02,
+   "dur": 0.14,
+   "why": "third cell contact"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l16",
+     "half"
+    ],
+    "offset": -0.04
+   },
+   "gain": -25,
+   "pitch": 1.2,
+   "dur": 0.3,
+   "why": "stamp and ping on half"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l17",
+     0
+    ],
+    "offset": 0.26
+   },
+   "gain": -15,
+   "pitch": 1.35,
+   "dur": 0.2,
+   "why": "full cell lands"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l17",
+     "bouncy"
+    ],
+    "offset": 0.08
+   },
+   "gain": -16,
+   "pitch": 0.94,
+   "dur": 0.16,
+   "why": "saved cell lands and bounces"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l17",
+     "bouncy"
+    ],
+    "offset": 0.33
+   },
+   "gain": -19,
+   "pitch": 0.98,
+   "dur": 0.12,
+   "why": "saved cell bounce 2"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l17",
+     "dead"
+    ],
+    "offset": 0.24
+   },
+   "gain": -19,
+   "pitch": 0.5,
+   "dur": 0.5,
+   "why": "lamp steady"
+  },
+  {
+   "type": "rise",
+   "at": {
+    "cue": [
+     "l17",
+     "used"
+    ],
+    "offset": 0.05
+   },
+   "gain": -23,
+   "pitch": 1.1,
+   "dur": 0.4,
+   "why": "lift, open for the loop"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l7",
+     "hit"
+    ],
+    "offset": 0.11
+   },
+   "gain": -27,
+   "pitch": 1.5,
+   "dur": 0.15,
+   "why": "lift after the slow hit"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l7",
+     "hit"
+    ],
+    "offset": 0.07
+   },
+   "gain": -24,
+   "pitch": 0.8,
+   "why": "magnifier closes"
+  }
+ ]
+}

@@ -3,8 +3,9 @@ import { clamp, ease, lerp, seg, drift } from './motion.js';
 // storyboard.json  "giants": [{ "on":["l1","thud"], "text":"THUD", "base":900, "cap":380, "x":540, "from":"down|left|right", "to":["l2",0] }]
 //   keep = true leaves the word in the caption too (use it when objects cross the giant one)
 //   base = y of the letters' feet in px (hide them behind the hero), cap = letter height in px, to = when it whips away (default: 1.1 s)
-const IN = .24, OUT = .15, CAP = .72;
-export function makeGiants(list, cue, measure, style) {
+const IN = .24, OUT = .15; let CAP = .72;   // letter height / font size, read from the font in makeGiants
+export function makeGiants(list, cue, measure, capRatio) {
+  CAP = capRatio || CAP;
   return (list || []).map((G, i) => {
     const s = cue(...G.on), cap = G.cap || 380, size = cap / CAP, w = measure(G.text, size), fit = Math.min(1, (G.maxWidth || 1000) / w);
     const [line, word] = G.on, out = G.to ? cue(...G.to) + (G.offset || 0) : s + 1.1;

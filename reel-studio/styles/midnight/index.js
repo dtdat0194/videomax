@@ -1,6 +1,6 @@
 import makeMascot from './props/mascot.js';
 /** Style kit: materials, labels and recurring props. Scenes take every surface from here so all reels match. */
-export default function ({ THREE, style, scale }) {
+export default function ({ THREE, style, scale, tr = s => s }) {
   const P = style.palette, C = c => new THREE.Color(P[c] || c);
   const phys = o => new THREE.MeshPhysicalMaterial(o);
   const mat = {
@@ -16,7 +16,7 @@ export default function ({ THREE, style, scale }) {
   };
   /** text on a plane, sized in screen pixels (100 px = 1 unit). opts: size, weight, color, font, bg, pad, radius, border, align, maxWidth */
   function label(text, { size = 62, weight = 700, color = P.white, font = 'Sans', bg = null, pad = 0, radius = 22, border = null, align = 'center', lineH = 1.15 } = {}) {
-    const k = Math.max(1.5, 2 * scale), g = document.createElement('canvas').getContext('2d'), F = `${weight} ${size}px ${font}`, L = String(text).split('\n'); g.font = F;
+    const k = Math.max(1.5, 2 * scale), g = document.createElement('canvas').getContext('2d'), F = `${weight} ${size}px ${font}`, L = String(tr(text)).split('\n'); g.font = F;
     const w = Math.ceil(Math.max(...L.map(l => g.measureText(l).width)) + pad * 2 + 8), h = Math.ceil(size * lineH * L.length + pad * 2 * .7 + 8), c = g.canvas; c.width = w * k; c.height = h * k; g.scale(k, k);
     if (bg) { g.beginPath(); g.roundRect(3, 3, w - 6, h - 6, radius); g.fillStyle = bg; g.fill(); if (border) { g.strokeStyle = border; g.lineWidth = 2; g.stroke(); } }
     g.font = F; g.fillStyle = color; g.textBaseline = 'middle'; g.textAlign = align; const x = align === 'left' ? pad + 4 : align === 'right' ? w - pad - 4 : w / 2;

@@ -1,12 +1,12 @@
 // Measured checks on a finished file. Taste is the critic's job; everything countable is counted here.
-import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import { ROOT, open } from '../browser.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import { ROOT, open } from '../browser.mjs'; import { PACE } from '../state.mjs';
 const [slug, arg] = process.argv.slice(2), V = path.join(ROOT, 'videos', slug), J = f => JSON.parse(fs.readFileSync(path.join(V, f), 'utf8'));
 const file = arg || [`out/${slug}.mp4`, 'out/draft.mp4'].map(f => path.join(V, f)).find(f => fs.existsSync(f)), words = J('voice/words.json'), R = [], add = (id, ok, v, want) => R.push({ id, ok, value: v, want });
 const s = await open(slug, { scale: .1 }), I = s.info; await s.close();
 const pr = JSON.parse(spawnSync('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', file]).stdout), v = pr.streams.find(x => x.codec_type === 'video'), a = pr.streams.find(x => x.codec_type === 'audio');
 add('size', v.width / v.height === 9 / 16, `${v.width}x${v.height}`, '9:16'); add('fps', v.r_frame_rate === '30/1', v.r_frame_rate, '30/1'); add('audio', !!a, a?.codec_name, 'present'); add('length', Math.abs(pr.format.duration - I.duration) < .1, (+pr.format.duration).toFixed(2), I.duration.toFixed(2));
 const l = spawnSync('ffmpeg', ['-hide_banner', '-i', file, '-af', 'ebur128=peak=true', '-vn', '-f', 'null', '-'], { encoding: 'utf8' }).stderr, lu = +l.match(/I:\s+(-?[\d.]+) LUFS/g)?.pop().match(/-?[\d.]+/)[0], tp = +l.match(/Peak:\s+(-?[\d.]+)/g)?.pop().match(/-?[\d.]+/)[0]; add('loudness', Math.abs(lu + 14) <= 1, lu, '-14 ±1 LUFS'); add('peak', tp <= -.9, tp, '≤ -1 dBTP');
-const wpm = words.length / (words.at(-1).e - words[0].s) * 60; add('pace', wpm >= 180 && wpm <= 225, Math.round(wpm), '180-225 wpm'); add('speech starts', words[0].s < .15, words[0].s, '< 0.15 s');
+const wpm = words.length / (words.at(-1).e - words[0].s) * 60; const [lo, hi] = PACE[J('script.json').lang || 'en'].wpm; add('pace', wpm >= lo && wpm <= hi, Math.round(wpm), `${lo}-${hi} words/min`); add('speech starts', words[0].s < .15, words[0].s, '< 0.15 s');
 let gap = 0; words.forEach((w, i) => i && (gap = Math.max(gap, w.s - words[i - 1].e))); add('longest pause', gap <= .6, gap.toFixed(2), '≤ 0.6 s');
 const b = I.pages.filter(p => p.box || p.big).length / I.pages.length; add('key words shown', b >= .3 && b <= .62, (b * 100).toFixed(0) + '%', '30-62%');
 // frame analysis at 90x160, 10 fps

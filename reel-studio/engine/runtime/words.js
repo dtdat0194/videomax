@@ -2,13 +2,13 @@
 export function makeClock(words, pages) {
   const lines = {};
   words.forEach((w, i) => { (lines[w.line] ||= []).push({ ...w, i }); });
-  const norm = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
+  const norm = s => s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}']/gu, '');
   /** cue('l3') start of line · cue('l3','bridges') start of that word · cue('l3',2) third word · edge 'e' = end */
   function cue(line, word = 0, edge = 's') {
     const L = lines[line]; if (!L) throw new Error(`cue: no line "${line}"`);
     if (word === 'end') return L[L.length - 1].e;
     if (typeof word === 'number') { if (!L[word]) throw new Error(`cue: ${line} has no word ${word}`); return L[word][edge]; }
-    const [q, nth = 1] = word.split('#'); const hit = L.filter(w => norm(w.w) === norm(q))[nth - 1];
+    const [q, nth = 1] = word.split('#'); const hit = L.find(w => w.as?.some(a => a.toLowerCase() === word.toLowerCase())) || L.filter(w => norm(w.w) === norm(q))[nth - 1];   // `as`: names from the script's cue map
     if (!hit) throw new Error(`cue: "${word}" is not in ${line}: ${L.map(w => w.w).join(' ')}`);
     return hit[edge];
   }
@@ -16,7 +16,7 @@ export function makeClock(words, pages) {
 }
 /** Build caption pages from the words: break on punctuation, width and count. `emph` = {lineId: ["word", ...]} */
 export function buildPages(words, emph, measure, C) {
-  const norm = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
+  const norm = s => s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}']/gu, '');
   const pages = []; let cur = [];
   const flush = () => { if (cur.length) pages.push(cur); cur = []; };
   words.forEach((w, i) => {

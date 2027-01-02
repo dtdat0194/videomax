@@ -1,0 +1,357 @@
+{
+ "style": "midnight",
+ "voice": "Phạm Tuyên",
+ "speed": 1.1,
+ "say": {
+  "oxit": "ô xít",
+  "gel": "gen"
+ },
+ "hooks": [
+  {
+   "text": "Pin mới rơi nghe cái bịch. Pin đã dùng thì nảy.",
+   "pattern": "two states, opposite results",
+   "score": 98
+  },
+  {
+   "text": "Viên pin này trông mới tinh. Cú nảy nói khác.",
+   "pattern": "same thing, two faces",
+   "score": 92
+  },
+  {
+   "text": "Thả viên pin rồi nghe. Bịch là mới. Nảy là đã dùng.",
+   "pattern": "small input, big tell",
+   "score": 90
+  },
+  {
+   "text": "Pin yếu đáng lẽ phải lười. Nó lại nhảy.",
+   "pattern": "it should fail, but does not",
+   "score": 88
+  },
+  {
+   "text": "Pin càng cạn càng nảy, rồi chững lại ở nửa pin.",
+   "pattern": "a law looks broken",
+   "score": 83
+  }
+ ],
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Pin mới rơi xuống nghe cái bịch.",
+   "picture": "Frame 0: Pip holds two identical AAs at the same height, about 5 cm up, button up, both cans marked ALKALINE, all swaying slightly. Left is released about 0.1 s before 'thud', lands on its flat end on 'thud', stays standing with a tiny hop.",
+   "claims": [
+    "c1",
+    "c2",
+    "c13"
+   ],
+   "pause_after": 0.12,
+   "cue": {
+    "fresh": "mới",
+    "battery": "rơi",
+    "thud": "bịch"
+   }
+  },
+  {
+   "id": "l2",
+   "text": "Pin đã_dùng thì nảy.",
+   "picture": "Same framing, same mark. Pip leans toward the right cell on 'used', lets go about 0.1 s before 'bounces' from the same 5 cm. It hits and springs straight up on 'bounces', about eight times higher than the left hop, then smaller hops. Pip is popped into the air.",
+   "claims": [
+    "c1",
+    "c12"
+   ],
+   "pause_after": 0.28,
+   "cue": {
+    "used": "đã_dùng",
+    "bounces": "nảy"
+   }
+  },
+  {
+   "id": "l3",
+   "text": "Cùng cỡ. Cùng dáng. Vậy khác ở đâu?",
+   "picture": "The two cells slide together: tops line up on 'size', outlines overlap on 'shape', then they part on 'changed' and Pip looks from one to the other.",
+   "claims": [
+    "c3"
+   ],
+   "pause_after": 0.2,
+   "cue": {
+    "size": "cỡ",
+    "shape": "dáng",
+    "so": "Vậy",
+    "changed": "khác"
+   }
+  },
+  {
+   "id": "l4",
+   "text": "Thu nhỏ lại, rồi chui vào trong.",
+   "picture": "Pip shrinks on 'Shrink'. A clean slice of the fresh can lifts away by itself (diagram, no tool) and the camera follows Pip through the gap on 'inside'.",
+   "claims": [],
+   "pause_after": 0.15,
+   "cue": {
+    "shrink": "Thu",
+    "down": "lại",
+    "step": "chui",
+    "inside": "trong"
+   }
+  },
+  {
+   "id": "l5",
+   "text": "Giữa viên pin kiềm là một lớp gel đặc, chứa đầy hạt kẽm.",
+   "picture": "Cross-section: can, dark ring and sleeve fade back. Pip presses the core on 'gel': it dents and lights up, thin brass pin visible in it. Loose grey grains pop into view on 'zinc grains'. Label: Illustration, not to scale.",
+   "claims": [
+    "c2",
+    "c4",
+    "c5"
+   ],
+   "pause_after": 0.18,
+   "cue": {
+    "middle": "Giữa",
+    "alkaline": "pin",
+    "battery": "kiềm",
+    "thick": "lớp",
+    "gel": "gel",
+    "packed": "chứa",
+    "zinc": "hạt",
+    "grains": "kẽm"
+   }
+  },
+  {
+   "id": "l6",
+   "text": "Nên pin mới rơi giống như một túi_đậu.",
+   "picture": "Fresh can is whole again and turns see-through. Pip drops a beanbag beside it from the same 5 cm. Both land together on 'beanbag'; the bag slumps, the cell stays put.",
+   "claims": [
+    "c7"
+   ],
+   "pause_after": 0.12,
+   "cue": {
+    "lands": "rơi",
+    "beanbag": "túi_đậu"
+   }
+  },
+  {
+   "id": "l7",
+   "text": "Các hạt trượt lên nhau, giúp hút bớt cú va. Bịch.",
+   "picture": "Slow motion, can whole and see-through: a ring of light (the hit) rises from the flat end, grains slide past each other on 'slide', the ring fades on 'soak up'. Real speed for 'Thud': cell stops.",
+   "claims": [
+    "c7",
+    "c1"
+   ],
+   "pause_after": 0.25,
+   "sentence_pause": 0.25,
+   "cue": {
+    "grains": "hạt",
+    "slide": "trượt",
+    "soak": "hút",
+    "up": "bớt",
+    "hit": "va",
+    "thud": "Bịch"
+   }
+  },
+  {
+   "id": "l8",
+   "text": "Nhưng khi pin cạn dần, kẽm biến thành kẽm oxit.",
+   "picture": "Charge gauge beside the cell falls on 'drains'. On 'oxide' the first grains, next to the sleeve, grow pale shells. Label: Magnified, illustration.",
+   "claims": [
+    "c6",
+    "c14"
+   ],
+   "pause_after": 0.12,
+   "cue": {
+    "drains": "cạn",
+    "zinc": "kẽm",
+    "zinc#2": "kẽm#2",
+    "oxide": "oxit"
+   }
+  },
+  {
+   "id": "l9",
+   "text": "Bắt đầu từ rìa ngoài, rồi lan vào trong.",
+   "picture": "Top view of the round core: a pale ring appears on 'edge', then closes in toward the pin on 'inward', chasing Pip.",
+   "claims": [
+    "c6"
+   ],
+   "pause_after": 0.1,
+   "cue": {
+    "starts": "đầu",
+    "edge": "ngoài",
+    "works": "lan",
+    "inward": "trong"
+   }
+  },
+  {
+   "id": "l10",
+   "text": "Rồi có những cây_cầu tí hon, nối hạt với hạt.",
+   "picture": "Close-up: short pale necks snap across the gaps, one on 'bridges', one on each 'grain'. Pip walks over one.",
+   "claims": [
+    "c8"
+   ],
+   "pause_after": 0.08,
+   "cue": {
+    "tiny": "có",
+    "bridges": "cây_cầu",
+    "grain": "hạt",
+    "grain#2": "hạt#2"
+   }
+  },
+  {
+   "id": "l11",
+   "text": "Cho đến khi các hạt rời bị khóa thành một khối_cứng.",
+   "picture": "Necks join everywhere. Grains jiggle on 'loose', freeze together on 'lock', Pip knocks on the connected core on 'block' and it flexes slightly and springs back. Gaps stay visible: porous, not solid.",
+   "claims": [
+    "c8"
+   ],
+   "pause_after": 0.25,
+   "cue": {
+    "loose": "rời",
+    "lock": "khóa",
+    "one": "một",
+    "block": "khối_cứng"
+   }
+  },
+  {
+   "id": "l12",
+   "text": "Giờ thả xuống nhé.",
+   "picture": "Camera pulls out to the used cell, can whole and see-through, held at the hook's height, about 5 cm. Pip lets go on 'drop'.",
+   "claims": [],
+   "pause_after": 0.15,
+   "cue": {
+    "drop": "thả"
+   }
+  },
+  {
+   "id": "l13",
+   "text": "Khối này hút ít hơn, nên nhiều lực dội ngược lại.",
+   "picture": "Same slow-motion shot as l7: the ring enters from below, barely fades on 'less', and returns still bright on 'back'.",
+   "claims": [
+    "c8",
+    "c1",
+    "c12"
+   ],
+   "pause_after": 0.1,
+   "cue": {
+    "block": "Khối",
+    "less": "ít",
+    "more": "nhiều",
+    "back": "lại"
+   }
+  },
+  {
+   "id": "l14",
+   "text": "Thế là nó nảy.",
+   "picture": "Real speed, can opaque again, same 5 cm drop: the used cell leaps on 'bounce', exactly the jump from the hook.",
+   "claims": [
+    "c1",
+    "c12"
+   ],
+   "pause_after": 0.35,
+   "cue": {
+    "bounce": "nảy"
+   }
+  },
+  {
+   "id": "l15",
+   "text": "Nhưng khoan vứt đi nhé.",
+   "picture": "Pip drags the used cell to the edge of a bin and freezes on 'yet', cell tipping over the rim.",
+   "claims": [
+    "c10"
+   ],
+   "pause_after": 0.12,
+   "cue": {
+    "throw": "vứt",
+    "out": "đi",
+    "yet": "nhé"
+   }
+  },
+  {
+   "id": "l16",
+   "text": "Vì độ nảy chững lại từ khoảng nửa pin.",
+   "picture": "A row of cells from full to empty, each hopping: hops grow, then stay almost level from the half mark to empty on 'half'. Only the word 'half' on the gauge.",
+   "claims": [
+    "c9"
+   ],
+   "pause_after": 0.15,
+   "cue": {
+    "bounce": "nảy",
+    "levels": "chững",
+    "off": "lại",
+    "half": "nửa",
+    "charge": "pin"
+   }
+  },
+  {
+   "id": "l17",
+   "text": "Nảy không có nghĩa là hết pin. Chỉ là đã_dùng rồi.",
+   "picture": "The saved cell makes a small bulb glow on 'dead' (illustration). On 'used' it hops back beside the fresh one and Pip lifts both to the exact held pose of frame 0.",
+   "claims": [
+    "c10",
+    "c11"
+   ],
+   "pause_after": 0,
+   "cue": {
+    "bouncy": "Nảy",
+    "mean": "nghĩa",
+    "dead": "hết",
+    "It": "Chỉ",
+    "means": "là#2",
+    "used": "đã_dùng",
+    "doesn't": "không"
+   }
+  }
+ ],
+ "emph": {
+  "l1": [
+   "bịch"
+  ],
+  "l2": [
+   "nảy"
+  ],
+  "l3": [
+   "khác"
+  ],
+  "l4": [],
+  "l5": [
+   "gel",
+   "kẽm"
+  ],
+  "l6": [
+   "túi_đậu"
+  ],
+  "l7": [
+   "trượt",
+   "Bịch"
+  ],
+  "l8": [
+   "oxit"
+  ],
+  "l9": [
+   "ngoài"
+  ],
+  "l10": [
+   "cây_cầu"
+  ],
+  "l11": [
+   "khối_cứng"
+  ],
+  "l12": [],
+  "l13": [
+   "lại"
+  ],
+  "l14": [
+   "nảy"
+  ],
+  "l15": [],
+  "l16": [
+   "nửa"
+  ],
+  "l17": [
+   "hết",
+   "đã_dùng"
+  ]
+ },
+ "lang": "vi",
+ "labels": {
+  "FRESH": "MỚI",
+  "USED": "ĐÃ DÙNG",
+  "half": "nửa",
+  "Not to scale": "Không đúng tỉ lệ",
+  "Magnified, illustration": "Phóng to, minh họa"
+ }
+}

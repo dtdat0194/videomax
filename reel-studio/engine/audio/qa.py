@@ -23,6 +23,10 @@ def norm(w):
     return re.sub(r"[^a-z' ]", " ", w).replace("'", "").split()
 
 
+def norm_vi(w):
+    return re.sub(r"[\W_]", " ", w.lower()).split()
+
+
 def edit(a, b):
     """(errors, [(i, j) exact matches])"""
     d = np.zeros((len(a) + 1, len(b) + 1), int)
@@ -82,7 +86,7 @@ def onsets(audio, sr, min_gap=0.08, drop=35):
     return np.array(out)
 
 
-def check(wav, words, rec, say=None):
+def check(wav, words, rec, say=None, norm=norm, asr=asr):
     audio, sr = load16k(wav)
     ref = [(n, i) for i, w in enumerate(words) for n in norm(spoken(w["w"], say or {}))]
     heard = asr(rec, audio, sr)
@@ -105,8 +109,13 @@ if __name__ == "__main__":
     ap.add_argument("--dir", required=True, type=Path)
     ap.add_argument("--script", help="pass it when the script uses a 'say' map")
     a = ap.parse_args()
-    say = json.loads(Path(a.script).read_text()).get("say") if a.script else None
-    r = check(a.dir / "voice.wav", json.loads((a.dir / "words.json").read_text()), parakeet(), say)
+    sc = json.loads(Path(a.script).read_text()) if a.script else {}
+    args = a.dir / "voice.wav", json.loads((a.dir / "words.json").read_text())
+    if sc.get("lang") == "vi":
+        import vietnamese as vi
+        r = check(*args, vi.recogniser(), sc.get("say"), norm_vi, vi.words)
+    else:
+        r = check(*args, parakeet(), sc.get("say"))
     r.pop("_on")
     print(json.dumps(r, ensure_ascii=False))
     sys.exit(r["wer"] > 0.05 or r["bad_spans"] > 0 or not r["asr_ms"] or r["asr_ms"]["p95_abs"] > 150)

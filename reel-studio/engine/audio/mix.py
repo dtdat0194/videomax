@@ -4,14 +4,15 @@ import json, re, subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
 V = Path(sys.argv[1]); SR = 48000; rs = np.random.default_rng(7)
-words = json.loads((V / "voice/words.json").read_text()); norm = lambda s: re.sub(r"[^a-z0-9']", "", s.lower())
+words = json.loads((V / "voice/words.json").read_text()); norm = lambda s: re.sub(r"[^\w']|_", "", s.lower())
 def when(a):
     if isinstance(a, (int, float)): return float(a)
     line, word = (a["cue"] + [0])[:2]; L = [w for w in words if w["line"] == line]
     if not L: sys.exit(f"sfx: no line {line}")
     if word == "end": return L[-1]["e"] + a.get("offset", 0)
     if isinstance(word, int): return L[word]["s"] + a.get("offset", 0)
-    q, n = (word.split("#") + ["1"])[:2]; hit = [w for w in L if norm(w["w"]) == norm(q)]
+    q, n = (word.split("#") + ["1"])[:2]; hit = [w for w in L if norm(w["w"]) == norm(q)]; named = [w for w in L if word in w.get("as", [])]
+    if named: return named[0]["s"] + a.get("offset", 0)
     if len(hit) < int(n): sys.exit(f"sfx: '{word}' is not in {line}")
     return hit[int(n) - 1]["s"] + a.get("offset", 0)
 T = lambda d: np.arange(int(d * SR)) / SR
