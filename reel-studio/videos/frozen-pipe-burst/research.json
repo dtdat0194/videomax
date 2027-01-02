@@ -1,0 +1,294 @@
+{
+ "claims": [
+  {
+   "id": "c1",
+   "claim": "A frozen pipe often splits away from the ice plug",
+   "status": "PASS",
+   "allowed": "It froze here and split over there (this pipe). In general: often where there is hardly any ice.",
+   "sources": [
+    {
+     "url": "https://www.gi.alaska.edu/alaska-science-forum/where-pipes-freeze",
+     "quote": "The pipe always burst under the insulation"
+    },
+    {
+     "url": "https://www.acg.aaa.com/connect/blogs/4c/home/prevent-frozen-pipes-how-to",
+     "quote": "often at a place where little or no ice has formed"
+    }
+   ],
+   "note": "'Always' in the Alaska quote is about one set of experiments. Alaska also says 'typically burst at locations where freezing last occurs'. Say 'often' or 'usually', never 'always'. The two are independent: 1974 Alaska experiments and insurer guidance."
+  },
+  {
+   "id": "c2",
+   "claim": "The split is caused by water pressure, not directly by ice pushing outward on the wall",
+   "status": "PASS",
+   "allowed": "Not the ice. Not directly.",
+   "sources": [
+    {
+     "url": "https://www.gi.alaska.edu/alaska-science-forum/where-pipes-freeze",
+     "quote": "results from a secondary consequence of the expansion, namely hydraulic pressure"
+    },
+    {
+     "url": "https://leancrew.com/all-this/2026/01/freezing-pipes/",
+     "quote": "not burst directly from physical pressure applied by growing ice"
+    },
+    {
+     "url": "https://www.acg.aaa.com/connect/blogs/4c/home/prevent-frozen-pipes-how-to",
+     "quote": "The ice itself isn’t what causes a pipe to burst."
+    }
+   ],
+   "note": "Keep 'not directly': the ice still starts it. leancrew is an engineer's blog quoting the Illinois report; the original was not opened."
+  },
+  {
+   "id": "c3",
+   "claim": "Once ice plugs the pipe, water is trapped between the plug and the closed faucet",
+   "status": "PASS",
+   "allowed": "Ice plugs the pipe. The water between the ice and the closed faucet is trapped.",
+   "sources": [
+    {
+     "url": "https://portal.ct.gov/cid/-/media/cid/1_consumerresources/freezingdamagepamphletresidential.pdf",
+     "quote": "water pressure buildup between the ice blockage and the closed faucet"
+    },
+    {
+     "url": "https://www.pmmag.com/articles/103261-pipe-freeze-investigations",
+     "quote": "the pressure between the ice plug and the restriction greatly increases"
+    },
+    {
+     "url": "https://www.thisoldhouse.com/plumbing/how-a-frozen-pipe-bursts",
+     "quote": "between this ice blockage and a closed faucet becomes trapped"
+    }
+   ],
+   "note": "CT pamphlet carries the Insurance Institute for Business & Home Safety name. CT, AAA and the report quoted by leancrew likely share one insurer lineage: count them as one source. PM (forensic engineering consultant) is the second."
+  },
+  {
+   "id": "c4",
+   "claim": "Ice takes up about nine percent more room than the water it came from",
+   "status": "PASS",
+   "allowed": "About nine percent more room.",
+   "sources": [
+    {
+     "url": "https://www.pmmag.com/articles/103261-pipe-freeze-investigations",
+     "quote": "an ice plug forms inside the pipe, which expands about 9%"
+    },
+    {
+     "url": "https://www.thisoldhouse.com/plumbing/how-a-frozen-pipe-bursts",
+     "quote": "it expands by approximately 9% in volume"
+    },
+    {
+     "url": "https://leancrew.com/all-this/2026/01/freezing-pipes/",
+     "quote": "Water expands about 9% as it freezes"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c5",
+   "claim": "Water barely compresses, so more ice means quickly rising pressure",
+   "status": "PASS",
+   "allowed": "Trapped water barely squeezes, so the pressure climbs.",
+   "sources": [
+    {
+     "url": "http://hyperphysics.gsu.edu/hbase/permot3.html",
+     "quote": "it is fair to say that water is nearly incompressible"
+    },
+    {
+     "url": "https://leancrew.com/all-this/2026/01/freezing-pipes/",
+     "quote": "water being an essentially incompressible fluid"
+    }
+   ],
+   "note": "Keep 'barely'."
+  },
+  {
+   "id": "c6",
+   "claim": "Pressure can reach thousands of pounds per square inch",
+   "status": "PASS",
+   "allowed": "It can hit thousands of pounds per square inch.",
+   "sources": [
+    {
+     "url": "https://leancrew.com/all-this/2026/01/freezing-pipes/",
+     "quote": "can build to thousands of pounds per square inch"
+    },
+    {
+     "url": "https://www.pmmag.com/articles/103261-pipe-freeze-investigations",
+     "quote": "Pressure in the pipe can exceed 10,000 psi"
+    },
+    {
+     "url": "https://www.gi.alaska.edu/alaska-science-forum/where-pipes-freeze",
+     "quote": "8,000 pounds per square inch"
+    }
+   ],
+   "note": "Keep 'can'. Order of magnitude only. About 4,000 psi was one copper pipe in one test, read second-hand. TOH's 25,000 psi and Alaska's 28,000 are upper limits, not typical bursts. Alaska 8,000 is a point on the melting curve, not a burst reading."
+  },
+  {
+   "id": "c7",
+   "claim": "The pipe gives way at its weakest spot in the trapped section",
+   "status": "PASS",
+   "allowed": "The weakest spot splits.",
+   "sources": [
+    {
+     "url": "https://portal.ct.gov/cid/-/media/cid/1_consumerresources/freezingdamagepamphletresidential.pdf",
+     "quote": "pipes bursting at their weakest point"
+    },
+    {
+     "url": "https://www.thisoldhouse.com/plumbing/how-a-frozen-pipe-bursts",
+     "quote": "The burst often occurs at a weak point in the pipe"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c8",
+   "claim": "A faucet left trickling gives the water a way out and relieves the pressure",
+   "status": "PASS",
+   "allowed": "Leave the faucet trickling, and that water has a way out.",
+   "sources": [
+    {
+     "url": "https://www.thisoldhouse.com/plumbing/how-a-frozen-pipe-bursts",
+     "quote": "relieves pressure in the pipes and keeps water moving"
+    },
+    {
+     "url": "https://www.acg.aaa.com/connect/blogs/4c/home/prevent-frozen-pipes-how-to",
+     "quote": "help provide relief from the excessive pressure"
+    },
+    {
+     "url": "https://leancrew.com/all-this/2026/01/freezing-pipes/",
+     "quote": "A pipe that is open on one end cannot be pressurized"
+    }
+   ],
+   "note": "Two effects: moving water freezes less easily, and the open end relieves pressure if a plug forms. Sources disagree on the flow: TOH says 'drip a little bit', CT 'slow trickle', Indiana 'pencil-size stream', AAA 'more than a slow drip'. So say 'trickling', not 'dripping'."
+  },
+  {
+   "id": "c9",
+   "claim": "With a trickle the pipe can still freeze but is less likely to burst",
+   "status": "SOFTEN",
+   "allowed": "It can still freeze. It's just less likely to burst.",
+   "sources": [
+    {
+     "url": "https://extension.usu.edu/preparedness/articles-and-research/advice-to-prevent-frozen-pipes.php",
+     "quote": "Although this technique will work, it wastes water"
+    },
+    {
+     "url": "https://leancrew.com/all-this/2026/01/freezing-pipes/",
+     "quote": "cannot be pressurized, and thus will not burst"
+    }
+   ],
+   "note": "'Less likely' is our cautious wording. USU heads that section 'Don't count on the running water technique'. Two ice plugs in one line can trap water even with the faucet open (c12)."
+  },
+  {
+   "id": "c10",
+   "claim": "If a pipe has split, shut off the main water supply first",
+   "status": "PASS",
+   "allowed": "Already split? Shut off the main water first.",
+   "sources": [
+    {
+     "url": "https://www.acg.aaa.com/connect/blogs/4c/home/prevent-frozen-pipes-how-to",
+     "quote": "immediately turn off the main water supply to your home"
+    },
+    {
+     "url": "https://secure.in.gov/oucc/watersewer/tips-and-publications/preventing-frozen-pipes",
+     "quote": "to cut the water flow to the building immediately"
+    },
+    {
+     "url": "https://extension.usu.edu/preparedness/articles-and-research/advice-to-prevent-frozen-pipes.php",
+     "quote": "shut off the main supply line first"
+    }
+   ],
+   "note": "Indiana and USU say it for a frozen pipe, before thawing; AAA says it for a burst one. Both cases point to the main valve."
+  },
+  {
+   "id": "c11",
+   "claim": "Much of the flooding comes when the ice plug melts",
+   "status": "PASS",
+   "allowed": "The flood often waits for the thaw.",
+   "sources": [
+    {
+     "url": "https://www.pmmag.com/articles/103261-pipe-freeze-investigations",
+     "quote": "most damage occurs after the ice plug melts"
+    },
+    {
+     "url": "https://extension.usu.edu/preparedness/articles-and-research/advice-to-prevent-frozen-pipes.php",
+     "quote": "when the pressurized waterline thaws, the water leak can cause substantial damage"
+    }
+   ],
+   "note": "Keep 'often': if supply water can reach the split, it leaks at once."
+  },
+  {
+   "id": "c12",
+   "claim": "Water trapped between two ice plugs can also burst a pipe",
+   "status": "PASS",
+   "allowed": "Caption only.",
+   "sources": [
+    {
+     "url": "https://www.pmmag.com/articles/103261-pipe-freeze-investigations",
+     "quote": "such as another ice plug or a closed valve"
+    },
+    {
+     "url": "https://www.jlconline.com/how-to/plumbing/understanding-how-water-pipes-freeze_o",
+     "quote": "has nowhere to release its pressure"
+    }
+   ],
+   "note": "JLC read through a page summary."
+  },
+  {
+   "id": "c13",
+   "claim": "Ice never bursts a pipe where the ice is",
+   "status": "CUT",
+   "allowed": "Use c1 with 'often'.",
+   "sources": [
+    {
+     "url": "https://www.gi.alaska.edu/alaska-science-forum/where-pipes-freeze",
+     "quote": "typically burst at locations where freezing last occurs"
+    }
+   ],
+   "note": "Too absolute."
+  },
+  {
+   "id": "c14",
+   "claim": "A dripping faucet stops pipes from freezing",
+   "status": "CUT",
+   "allowed": "Use c8 and c9.",
+   "sources": [
+    {
+     "url": "https://extension.usu.edu/preparedness/articles-and-research/advice-to-prevent-frozen-pipes.php",
+     "quote": "Don't count on the running water technique."
+    }
+   ],
+   "note": "It lowers the chance; it is no guarantee."
+  },
+  {
+   "id": "c15",
+   "claim": "Every frozen pipe bursts",
+   "status": "CUT",
+   "allowed": "Do not say.",
+   "sources": [
+    {
+     "url": "https://leancrew.com/all-this/2026/01/freezing-pipes/",
+     "quote": "does not, by itself, endanger the pipe"
+    }
+   ],
+   "note": "That sentence is about the time before a full plug forms."
+  }
+ ],
+ "picture_facts": [
+  "Supply side on the left, ice plug in the cold stretch, trapped water in the middle, closed faucet on the right. The split lies between plug and faucet.",
+  "The supply side of the plug stays open toward the main: water there can move back, so show no pressure build-up there.",
+  "Ice grows from the pipe wall inward until it closes, then lengthens along the bore toward the faucet.",
+  "The split runs lengthwise and bulges out slightly first. At the split only a little water leaks while the plug holds.",
+  "Gauge: a needle and a red zone, no numbers. Label: Illustration.",
+  "Trickle scene happens before the freeze, not as a repair of a split pipe.",
+  "No flame, boiling water or heat gun anywhere."
+ ],
+ "counter": [
+  "Common belief: the ice pushes the wall apart where it forms. Sources say water pressure does it, often elsewhere.",
+  "The split can be anywhere in the trapped section, including near the ice. Hence often.",
+  "Extension advice differs on trickling: it works but wastes water, and USU says not to count on it."
+ ],
+ "caption_notes": [
+  "Often, not always: the pipe gives way at its weakest spot.",
+  "A trickle lowers the risk but is no guarantee. Two ice plugs can trap water between them even with the faucet open.",
+  "Pipe frozen or split: shut off the main water, then call a plumber. Never thaw with an open flame. Keep away from water near outlets.",
+  "Pressure varies a lot; thousands of psi is an order of magnitude.",
+  "Illustration, not to scale.",
+  "Sources: University of Alaska Fairbanks Geophysical Institute, Connecticut Insurance Department / IBHS, Plumbing & Mechanical, AAA, Utah State University Extension, Indiana OUCC, HyperPhysics."
+ ],
+ "verification": "2 Jan 2027: quotes from Alaska, leancrew, This Old House, AAA, Plumbing & Mechanical, Indiana and USU were checked in the raw page text; CT in the extracted PDF text. HyperPhysics and JLC were opened through a page reader only (excerpts). Red Cross, Live Science and USGS refused access and are not used. The original University of Illinois report was not pursued; its words are known only as quoted on leancrew."
+}

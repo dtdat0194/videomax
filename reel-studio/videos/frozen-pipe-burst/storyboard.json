@@ -1,0 +1,1151 @@
+{
+ "hero": "One long copper water pipe crossing a low basement wall, from a cold unheated bay (left) to a closed faucet over a sink (right). It stays put all reel: it opens to a cutaway where it stands and closes again. Five small Pips stand on top of it.",
+ "tail": 0.5,
+ "shade": 0.72,
+ "rules": [
+  "One scene owns each frame (pre/post 0). Joins are same-pose joins: first and last frame match the named pose to 0.02 units and 0.5 deg. Idle sway, snow, drips, shakes and stream ripple fade to their pose value at every edge; camera default (zoom 1, tx ty 0) at every edge.",
+  "Times are word cues. Seconds in the text are durations, or offsets from the named word ('+0.3').",
+  "GIANT WORDS ARE PAINTED BEHIND ALL 3D OBJECTS. So there is no wall, lamp, window, sky plate or haze above world y 0.85 (px y 875) except the dream cloud in s8, where no giant is up. Heads and antennas of standing Pips stay under y 0.75 while a giant is up.",
+  "While a giant is up camera zoom is at most 1.08. Bigger pushes only where the text says so.",
+  "Left to right never changes: main valve, ice, trapped water, split, faucet. Water on the supply side (left of the plug) never shows pressure: no arrows, no bulge there.",
+  "Colours: ice = white-blue #DDF1FF, opaque. Water = blue #3F8FE0, clear. Pressure = coral #FF5A4F (arrows, gauge zone). Extra room = gold #FFC233. Copper #D98A4E. Never swap them.",
+  "Time moves back twice (s2 and s7), each time the same way: split heals, puddle runs back, needle back, a pale ring sweeps right to left along the pipe, and a tag says so.",
+  "Five Pips, always five, P1..P5 from left to right. They react one after another, 0.07-0.13 s apart, in the order given. Nobody rests over 1 s: blink, antenna sway, weight shift. Nobody stands at x 0.45..2.35, where the split is.",
+  "Tags: kit.label, size 44 (a pill is then about 0.8 tall) unless given, weight 700, white on a dark pill (bg rgba(22,23,26,.82), pad 16), made by the scene. In 0.12 s, out 0.1 s. Positions are world units of the pill centre. Whole pill inside x -4.9..4.9. Two tags never overlap; measure with label.userData.w.",
+  "No flame, heat gun, boiling water or mains socket anywhere. The lantern runs on a battery."
+ ],
+ "poses": {
+  "units": "100 px = 1 unit, frame centre 0,0, y up. LINE = one scene-made Group holding pipe, fill, faucet and gauge at LINE-local (0,0,0); the props carry their own offsets, all given in world units with LINE at (0,0,0).",
+  "LINE-AT": "LINE.position (0,0,0), rotation 0, scale 1. Only the swap in s8 moves x. stage at (0,0,0), always.",
+  "PIPE-GEOMETRY": "Pipe axis y -1.9, z 0, along x. Outer radius 1.0 (top y -0.9, bottom y -2.9), bore radius 0.84. Valve x -4.55. Ice zone x -3.8..-1.8 (later to -1.1). Gauge tee x -0.4. Split centre (1.4,-1.28,0.79), x 0.5..2.3. Faucet x 3.2..4.3.",
+  "HOME": "First and last frame. LINE-AT. pipe {cut 0, frost 1, bulge 0, split 1, wheel 0 (720 deg looks the same), heal 0, shake 0}. fill {grow 1, tip -1.1, water 1, push 0, spray 0, gush 0, drip 0, flow 0, chips 1}. faucet {open 0, cut 0, stream 0, bead 0, lean 0}. gauge {needle 0.04, hot 0, shake 0}. stage {pool 1, snow 0, warm 1, cloud 0}. sample and toys out of sight. ROW-HOME. No tags.",
+  "CUT-PLUG": "LINE-AT. pipe {cut 1, frost 0.7, bulge 0, split 0, wheel 0, heal 0, shake 0}. fill {grow 1, tip -1.8, water 1, all others 0}. faucet {open 0, cut 0, stream 0, bead 0, lean 0}. gauge {needle 0.1, hot 0, shake 0}. stage {pool 0, snow 0, warm 1, cloud 0}. ROW.",
+  "CUT-TRAPPED": "CUT-PLUG, but faucet.cut 1 (rubber disc visible on its seat), gauge.needle 0.15 and P3 in SWIM.",
+  "CUT-TIGHT": "CUT-TRAPPED, but fill.tip -1.1, gauge.needle 0.3, P3 back in ROW. No tray.",
+  "CUT-LIMIT": "CUT-TIGHT, but pipe {frost 1, bulge 1}, fill.push 1, gauge {needle 0.95, hot 1}, ROW-BACK.",
+  "CUT-BURST": "CUT-TIGHT, but pipe {frost 1, bulge 0, split 1}, fill {push 0, chips 1}, gauge {needle 0.04, hot 0}, stage.pool 1, ROW-BACK.",
+  "CUT-TRICKLE": "CUT-TIGHT, but pipe.frost 1, faucet {open 0.35, cut 1, stream 0} (the plug closed on 'freeze.', so nothing runs), fill.flow 0, gauge.needle low; see TRICKLE_END in s7.js, ROW. stream and flow are periodic in t: pass the same time t on both sides of the join.",
+  "ROW": "On top of the pipe: y -0.92, z -0.25, s 0.62, x = P1 -3.4, P2 -2.25, P3 -1.1, P4 -0.1, P5 2.9. turn 0 (faces us), rot, lean, squash, sway 0, arms 0.12, eyes open.",
+  "ROW-HOME": "ROW with these changes: P1 turn +0.5 eyes wide; P2 turn +0.3; P3 turn -0.5, armL 0.45 (points left at the frost); P4 turn +0.6, eyes wide; P5 turn -0.5, armL 0.42 (points left and down at the split).",
+  "ROW-BACK": "ROW with x = P1 -4.0, P2 -3.05, P3 -2.1, P4 -1.15, P5 3.0; P1-P4 turn +0.5, P5 turn -0.5; eyes wide.",
+  "SWIM": "P3 inside the bore, in front of nothing but water: position (-0.6,-2.35,0.25), s 0.42, toys.ring round its waist, turn 0, arms 0.3. The pipe opening is full height there."
+ },
+ "props": [
+  {
+   "id": "pipe",
+   "what": "HERO. Fat copper water pipe with a soft satin shine, two soldered sleeves, a few darker heat marks and pipe clips to the wall. Main valve at the left end. Much thicker than in real life (tag 'Illustration, not to scale').",
+   "parts": [
+    "tube: axis y -1.9, z 0, x -7.5..3.3 (runs out of frame left), outer radius 1.0, bore 0.84. Copper #D98A4E, brushed, warmer inside",
+    "sleeves: radius 1.08, 0.35 long, at x -4.1 and x 2.75; rounded solder bead",
+    "two clips at x -1.5 and 2.55, dark steel, behind and under the tube",
+    "WINDOW (cut): stepped opening in the front wall. Zone A, x -4.0..0.3: front open from -80 to +80 deg (0 deg = toward us, + = up), so nearly the full bore is seen. Zone B, x 0.3..2.6: open only from -75 to +15 deg; the copper shoulder above it (+15 to +90 deg) stays, and carries the split. Cut edges: bright flat copper #F2B27C, 0.16 thick, slightly rounded",
+    "SPLIT: lengthwise slit in the shoulder, x 0.5..2.3, centred at +42 deg, pointed at both ends, edges slightly torn and bent outward like lips. Open height 0.42 in the middle on screen, lips out to radius 1.22. Dark inside with a wet blue glint. It must read at 300 px tall: give the lips a bright edge",
+    "BULGE: smooth swelling at the same place, +0.16 radius, 2.0 long, with a paler stretched patch and 3 fine hairlines",
+    "FROST: white fuzzy rime on the outer copper, x -4.1..-1.5, thick in the middle, ragged ends, tiny crystals (instanced), plus 6 icicles under the pipe, 0.25..0.7 long. Nothing of it right of x -1.0",
+    "VALVE: stubby bronze body at x -4.55, stem up, round red-brown wheel radius 0.5, 5 spokes, one white paint dot on the rim. Wheel centre (-4.55,-0.3,0.4), tilted 50 deg toward us"
+   ],
+   "controls": [
+    "cut 0..1: window opens from x -4.0 to the right, edge travelling with a bright line; 1 = fully open",
+    "frost 0..1: thickness, spread from x -2.8 outward, icicle length",
+    "bulge 0..1",
+    "split 0..1: 0 = no trace at all, slit runs open from the middle to both ends, lips bend last",
+    "wheel in turns 0..2, clockwise; 2 looks exactly like 0",
+    "heal 0..1: pale ring at x = lerp(3.3,-4.2,heal), 0 and 1 = off",
+    "shake 0..1 with t: trembling up to 0.03, strongest at the bulge"
+   ],
+   "size_units": "Origin: world 0,0,0, everything built in place. px y 1050-1250 for the tube. Under 120k triangles. Nothing rises above y 0.75.",
+   "exposes": "pipe.splitAt [1.4,-1.28,0.79], pipe.wheel (Object3D on the rim at the right, for hands)"
+  },
+  {
+   "id": "fill",
+   "what": "Everything inside the pipe: water, ice, pressure arrows, and the water that leaves through the split.",
+   "parts": [
+    "all contents are sliced flat at z 0.3 so the window shows a clean lengthwise section; back half stays round",
+    "water: blue #3F8FE0, clear, fills the bore x -7.5..3.3 wherever there is no ice; a few slow specks so that stillness and flow can be told apart",
+    "ice: starts as a thin coat on the whole bore wall, x -3.8..tip, thickens inward from above and below until both sides meet on the axis. White-blue #DDF1FF, cloudy, a few bubbles and cracks. Right end = clear rounded front at x tip, lit edge",
+    "push arrows: 14 short coral arrows in the water between tip and x 3.1, pointing at the walls up, down, at the ice front and at the faucet disc; all the same length at any moment (pressure is the same everywhere)",
+    "spray: fan of about 30 drops and 2 thin sheets out of the split, up and toward us, height up to y 0.5, falls with gravity; 20 small copper flecks with it",
+    "drip: one bead rolls down from the split over the copper and falls to the floor",
+    "gush: thick steady sheet out of the split, only used in the small copy in the cloud",
+    "chips: 3 tiny ice crystals, 0.07, floating near x 0.9..2.2 ('hardly any', not 'none')",
+    "flow: row of pale chevrons drifting right through the water from tip to the faucet"
+   ],
+   "controls": [
+    "grow 0..1: 0 no ice, 0.35 thin coat with a wide open channel, 1 = closed plug",
+    "tip -1.8..-1.1: x of the ice front",
+    "water 0..1: opacity",
+    "push 0..1: length 0.1 to 0.42 and brightness; 0 = hidden",
+    "spray 0..1: progress of one burst, 0 and 1 = nothing",
+    "drip 0..1: progress of one drop, 0 and 1 = nothing",
+    "gush 0..1, with t",
+    "chips 0..1",
+    "flow 0..1 opacity, with t; whole period 0.5 s",
+    "melt 0..1: plug thins and goes clear (only in the cloud copy)"
+   ],
+   "size_units": "Origin: world 0,0,0, built in place inside the pipe. Never drawn outside the bore except spray, drip and gush. When pipe.cut is 0 only what shows through the split matters: the scene may hide the rest."
+  },
+  {
+   "id": "faucet",
+   "what": "Old-style kitchen faucet, brushed nickel, on the right end of the pipe. Plain, no brand.",
+   "parts": [
+    "flange on the pipe end at x 3.3, body x 3.3..4.0, radius 0.55, axis y -1.9",
+    "lever handle on top: pivot (3.75,-1.2,0.1), 1.0 long, ivory knob; closed = lies flat pointing right; open = tilts up 45 deg",
+    "spout: curves forward and down, mouth at (4.05,-3.1,0.9), radius 0.2",
+    "body window with a red rubber disc and a white seat: closed = disc pressed on the seat and blocking the way"
+   ],
+   "controls": [
+    "open 0..1: lever angle and disc lift together",
+    "cut 0..1: window in the body opens",
+    "stream 0..1 with t: thin steady thread from the mouth to the sink at y -4.5; 0.45 = a trickle about 0.12 wide, unbroken, not single drops. Small rings where it lands",
+    "bead 0..1: one drop swells at the mouth and hangs, never falls",
+    "lean 0..1: lever pressed down 4 deg below closed, springy"
+   ],
+   "size_units": "Origin: world 0,0,0, built in place. Right-most point x 4.8. Nothing above y -0.3.",
+   "exposes": "faucet.knob (Object3D)"
+  },
+  {
+   "id": "gauge",
+   "what": "Round pressure gauge hanging under the pipe on a short tee. The one picture of pressure.",
+   "parts": [
+    "tee and stem from (-0.4,-2.9,0) down to y -3.2",
+    "dial: centre (-0.4,-4.02,0.5), radius 0.85, thick brass rim, cream face, 9 ticks WITHOUT any digit or unit",
+    "coral zone over the last 25% of the arc",
+    "black needle 0.62 long, brass hub"
+   ],
+   "controls": [
+    "needle 0..1 over a 260 deg arc, starting lower left",
+    "hot 0..1: coral zone glows",
+    "shake 0..1 with t"
+   ],
+   "size_units": "Origin: world 0,0,0, built in place. Covers y -4.87..-2.9, x -1.25..0.45."
+  },
+  {
+   "id": "sample",
+   "what": "The nine percent: a low wooden tray with one long clear tube in it. Same water, before and after freezing.",
+   "parts": [
+    "tray: 7.4 wide, 1.95 tall, 0.35 deep, dark walnut with a plain dark back panel #22252B, two feet; hides the gauge behind it",
+    "tube: clear, axis y 1.35, radius 0.4, x -3.3..+3.35",
+    "content: starts at x -3.3, length 6.0 as water",
+    "white dashed upright line with a small tick at x 2.7 = where the water ended",
+    "gold part: the piece past the dashed line"
+   ],
+   "controls": [
+    "ice 0..1: content turns from water to ice left to right, length 6.0 to 6.54 (exactly 9%, same width). Everything past the dashed line is gold #FFC233 and glowing",
+    "slide 0..1: 0 = out of frame left (x -11), 1 = in place; small rock-back at the end"
+   ],
+   "size_units": "Origin: centre of the tray's underside. In place at world (-0.9,-5.0,1.7): px x 80-820, y 1265-1460."
+  },
+  {
+   "id": "stage",
+   "what": "The basement: low wall, floor, sink, lantern, puddle, and the small things the Pips use.",
+   "parts": [
+    "wall: x -7.5..7.5, top edge y 0.85 (timber beam 0.3 tall), bottom y -5.0, front face z -1.4. NOTHING above the top edge. Left bay, x < -1.3: rough grey-blue stone, cold blue light, a strip of snow on the beam, a low open air vent at (-3.3,-4.0) 1.5 x 0.8 with snow blown in. Right bay: warm planks #7A4E32. A brick pier 0.5 wide between them, pipe runs through it in front",
+    "floor: top y -5.0, z -1.4..3.0, front face to y -5.6, dark oiled boards; snow drift in the left corner up to y -4.4",
+    "sink: small white enamel basin, rim y -4.2, x 3.0..5.1, z 0..1.8, standing on a wooden crate",
+    "lantern: battery work lamp, steel cage, hangs on a hook at (4.75,0.15,-1.1), 0.7 tall, warm #FFB25A glow on planks, faucet and split",
+    "cold light: soft blue on the left bay, no visible source",
+    "pool: flat puddle on the floor under the split, centre (1.5,-4.99,1.3), 2.6 x 0.9, shiny rim",
+    "cloud: thought cloud, 8.8 wide, 2.9 tall, centre (0.2,2.55,0.6), fill #2B3350, solid pale outline 0.06, three small bubbles down to (2.4,0.9). Top edge y 4.0",
+    "toys: brown detective cap for s 0.62, hand magnifier (lens radius 0.42), red-white swim ring for s 0.42"
+   ],
+   "controls": [
+    "pool 0..1",
+    "snow 0..1 with t: a few flakes drifting out of the vent",
+    "warm 0..1",
+    "cold 0..1",
+    "cloud 0..1 (grows from its small bubbles), cloudPop 0..1 (bursts into 8 scraps that shrink in place)"
+   ],
+   "size_units": "Origin: world 0,0,0, built in place. Lowest point y -5.6 (px 1520).",
+   "exposes": "stage.toys.cap, .magnifier, .ring (hidden by default, scene places them); stage.cloudSlot (Group at the cloud centre)"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "from": "start",
+   "to": [
+    "l3",
+    0
+   ],
+   "lines": [
+    "l1",
+    "l2"
+   ],
+   "props": [
+    "stage",
+    "pipe",
+    "fill",
+    "faucet",
+    "gauge"
+   ],
+   "enter": "HOME. Already full at t = 0: white frost and icicles left, torn split right, faucet closed, puddle under the split, one Pip pointing at each.",
+   "action": [
+    {
+     "on": [
+      "l1",
+      0
+     ],
+     "do": "Push from t = 0: camera 1 to 1.06 on (-1.5,-1.9), slow. P1 shivers on the frost"
+    },
+    {
+     "on": [
+      "l1",
+      "here."
+     ],
+     "do": "Giant FROZE is up since 'froze', above the frost. All point left at the frost: P3, P2, P4, P5 (armL 0.5). Frost glitters once"
+    },
+    {
+     "on": [
+      "l1",
+      "split"
+     ],
+     "do": "Giant SPLIT, above the split. Camera slides to (1.2,-1.9), zoom 1.06, 0.35 s"
+    },
+    {
+     "on": [
+      "l1",
+      "there."
+     ],
+     "do": "They swing round to the split: P4, P3, P2, P1 (armR 0.5), P5 keeps pointing armL. One drop leaves the split (drip 0 to 1 in 0.5 s)"
+    },
+    {
+     "on": [
+      "l2",
+      "what"
+     ],
+     "do": "P4 puts on the detective cap, hops to the edge of the split (x 0.1) and holds the magnifier over its left end (armR 0.5)"
+    },
+    {
+     "on": [
+      "l2",
+      "broke"
+     ],
+     "do": "Camera 1.3 on (1.0,-1.5). Others stretch to see: P3, P2, P1; P5 bends over from the right"
+    },
+    {
+     "on": [
+      "l2",
+      "it?"
+     ],
+     "do": "P4 looks at us, one brow up (lean 0.15). Camera back to default, done 0.05 s before the end. P4 back at x -0.1, magnifier away, cap stays on"
+    }
+   ],
+   "exit": "HOME, but ROW (neutral arms and turns) and P4 wears the cap.",
+   "transition": "Same picture continues in s2.",
+   "mascot": "Point left, swing round to the right, P4 turns detective",
+   "camera": "1.06 left, slides right, 1.3 on the split, default",
+   "labels": [],
+   "sound": [
+    "cold wind left, faint room tone right",
+    "ice tinkle on froze",
+    "metal tick on split",
+    "one drip on there",
+    "small hm? blip on it"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s2",
+   "from": [
+    "l3",
+    0
+   ],
+   "to": [
+    "l5",
+    0
+   ],
+   "lines": [
+    "l3",
+    "l4"
+   ],
+   "props": [
+    "stage",
+    "pipe",
+    "fill",
+    "faucet",
+    "gauge"
+   ],
+   "enter": "Same as s1 exit.",
+   "action": [
+    {
+     "on": [
+      "l3",
+      0
+     ],
+     "do": "P4 marches left along the pipe to x -1.5; P3 makes room (-2.0 is free behind it: P3 steps to -2.2, P2 to -2.9, P1 to -3.8). P4 holds the magnifier to the frost"
+    },
+    {
+     "on": [
+      "l3",
+      "ice."
+     ],
+     "do": "P1, P2, P3 shake their heads: no. Camera 1.15 on (-2.2,-1.7)"
+    },
+    {
+     "on": [
+      "l3",
+      "directly."
+     ],
+     "do": "P4 narrows its eyes (effort), keeps the magnifier on the frost: still a suspect. Camera back to default"
+    },
+    {
+     "on": [
+      "l4",
+      0
+     ],
+     "do": "REWIND, 0.4 s: heal 0 to 1, split 1 to 0, pool 1 to 0, frost 1 to 0.25, needle stays 0.1. fill.grow jumps to 0 and tip to -1.8 while the copper is still closed. Tag 'Earlier that night'. Pips slide back to ROW"
+    },
+    {
+     "on": [
+      "l4",
+      "ice"
+     ],
+     "do": "cut 0 to 1, finished 0.05 s after the word. Inside: water, and a thin coat of ice at the left. Tag 'Illustration, not to scale' at (-2.2,-5.6,3.1), size 36 on the front of the floor"
+    },
+    {
+     "on": [
+      "l4",
+      "grows"
+     ],
+     "do": "grow 0.2 to 0.7: ice creeps in from the wall, above and below. frost 0.25 to 0.7. Pips bend forward and look down into the pipe: P2, P1, P3, P4, P5"
+    },
+    {
+     "on": [
+      "l4",
+      "plugs"
+     ],
+     "do": "grow reaches 1 exactly here: both sides meet, white flash on the seam, pipe nudges 0.03. Giant PLUGS. P1 and P2 jump"
+    }
+   ],
+   "exit": "CUT-PLUG. P4 without cap (it flies off at 'plugs', gone at +0.3).",
+   "transition": "Same picture continues in s3.",
+   "mascot": "Detective P4 at the frost, then all look into the pipe",
+   "camera": "1.15 on the frost, default from l4",
+   "labels": [
+    "Earlier that night at (2.4,-3.6,2.2), from l4 start to 'grows'",
+    "Illustration, not to scale at (-2.2,-5.6,3.1), size 36, from 'ice' (l4) on; stays without a pop through s7"
+   ],
+   "sound": [
+    "short reversed whoosh on l4",
+    "metal slide for the cut",
+    "fine ice crackle that grows",
+    "dull clunk on plugs"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s3",
+   "from": [
+    "l5",
+    0
+   ],
+   "to": [
+    "l7",
+    0
+   ],
+   "lines": [
+    "l5",
+    "l6"
+   ],
+   "props": [
+    "stage",
+    "pipe",
+    "fill",
+    "faucet",
+    "gauge"
+   ],
+   "enter": "CUT-PLUG.",
+   "action": [
+    {
+     "on": [
+      "l5",
+      0
+     ],
+     "do": "Camera slides right along the pipe: 1.3 on (2.6,-2.1) in 0.45 s. P5 hurries to the faucet and lands on its body at (3.3,-1.35,0.2)"
+    },
+    {
+     "on": [
+      "l5",
+      "end,"
+     ],
+     "do": "faucet.cut 0 to 1: the red disc is seen on its seat. bead 0 to 0.8: one drop swells at the mouth and hangs"
+    },
+    {
+     "on": [
+      "l5",
+      "faucet's"
+     ],
+     "do": "P5 throws its weight on the lever (both arms down, squash 0.2)"
+    },
+    {
+     "on": [
+      "l5",
+      "closed."
+     ],
+     "do": "lean 0 to 1 to 0, springy: it will not go further, it is shut. bead shrinks back to 0. Disc flashes coral. Tag 'Closed'"
+    },
+    {
+     "on": [
+      "l6",
+      0
+     ],
+     "do": "Camera back to default in 0.4 s: ice left, water, closed faucet right. P5 back to ROW"
+    },
+    {
+     "on": [
+      "l6",
+      "water"
+     ],
+     "do": "Water brightens from ice to faucet. P3 hops into the opening with the swim ring, small splash, lands in SWIM by 'between'"
+    },
+    {
+     "on": [
+      "l6",
+      "trapped."
+     ],
+     "do": "Ice front and disc flash together, water specks stop dead. Giant TRAPPED. P3 looks left at the ice, right at the faucet. needle 0.1 to 0.15"
+    }
+   ],
+   "exit": "CUT-TRAPPED.",
+   "transition": "Same picture continues in s4.",
+   "mascot": "P5 tests the lever, P3 goes swimming and is locked in",
+   "camera": "1.3 on the faucet, default from l6",
+   "labels": [
+    "Closed at (2.5,-3.55,2.2), from 'closed' to l6",
+    "Illustration, not to scale at (-2.2,-5.6,3.1), size 36"
+   ],
+   "sound": [
+    "quick footsteps",
+    "rubber squeak on closed",
+    "plop on water",
+    "double thud left and right on trapped"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s4",
+   "from": [
+    "l7",
+    0
+   ],
+   "to": [
+    "l8",
+    0
+   ],
+   "lines": [
+    "l7"
+   ],
+   "props": [
+    "stage",
+    "pipe",
+    "fill",
+    "faucet",
+    "gauge",
+    "sample"
+   ],
+   "enter": "CUT-TRAPPED. Tray out of frame.",
+   "action": [
+    {
+     "on": [
+      "l7",
+      "ice"
+     ],
+     "do": "fill.tip starts to move right, slow. P3 sees it coming, paddles away from it"
+    },
+    {
+     "on": [
+      "l7",
+      "growing."
+     ],
+     "do": "tip at -1.1 (from -1.8), crackle at the front. P3 pops out with a drop on its head and lands in ROW. needle 0.15 to 0.3"
+    },
+    {
+     "on": [
+      "l7",
+      "It"
+     ],
+     "do": "Tray slides in from the left, slide 0 to 1 in 0.3 s, in front of the gauge. In it: a long tube of water up to the dashed line. Camera 1.1 on (-0.9,-2.9). Tag 'same water'"
+    },
+    {
+     "on": [
+      "l7",
+      "about"
+     ],
+     "do": "sample.ice 0 to 1 begins: the water freezes left to right"
+    },
+    {
+     "on": [
+      "l7",
+      "nine"
+     ],
+     "do": "The end pushes past the dashed line, the extra piece glows gold. Giant +9%. Tag 'about 9% more'. Pips lean down to look: P1, P2, P3, P4, P5"
+    },
+    {
+     "on": [
+      "l7",
+      "room."
+     ],
+     "do": "Gold piece pulses once. +0.2: tray slides out left in 0.2 s, camera default"
+    }
+   ],
+   "exit": "CUT-TIGHT.",
+   "transition": "The tray leaves and uncovers the gauge for s5.",
+   "mascot": "P3 flees from the ice, all bend over the tray",
+   "camera": "1.1 on the tray, default",
+   "labels": [
+    "same water at (-2.9,-4.6,2.2), from 'It' to 'about'",
+    "about 9% more at (0.9,-4.6,2.2), under the gold piece, from 'nine' until the tray leaves",
+    "Illustration, not to scale at (-2.2,-5.6,3.1), size 36"
+   ],
+   "sound": [
+    "slow ice creak",
+    "pop on growing",
+    "wood slide in and out",
+    "rising glassy stretch that ends on nine"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s5",
+   "from": [
+    "l8",
+    0
+   ],
+   "to": [
+    "l10",
+    0
+   ],
+   "lines": [
+    "l8",
+    "l9"
+   ],
+   "props": [
+    "stage",
+    "pipe",
+    "fill",
+    "faucet",
+    "gauge"
+   ],
+   "enter": "CUT-TIGHT.",
+   "action": [
+    {
+     "on": [
+      "l8",
+      0
+     ],
+     "do": "P3 and P4 stand over the water and stamp on the pipe, in turn"
+    },
+    {
+     "on": [
+      "l8",
+      "squeezes,"
+     ],
+     "do": "Ice front shoves right by 0.06 and is thrown back: the water does not give. Push arrows appear, all equally long (push 0 to 0.3). needle to 0.4"
+    },
+    {
+     "on": [
+      "l8",
+      "pressure"
+     ],
+     "do": "Arrows grow (0.3 to 0.6), needle climbs 0.4 to 0.7, reaching it on 'climbs'. Giant PRESSURE. Camera 1 to 1.06 on (0.3,-2.6). pipe.shake 0.3"
+    },
+    {
+     "on": [
+      "l8",
+      "climbs."
+     ],
+     "do": "Pips feel the pipe hum and hold on, arms out: P3, P4, P2, P5, P1"
+    },
+    {
+     "on": [
+      "l9",
+      "thousands"
+     ],
+     "do": "Needle slams into the coral zone, 0.7 to 0.95, hot 1. push 1. Tag 'thousands of psi' beside the gauge. frost to 1"
+    },
+    {
+     "on": [
+      "l9",
+      "pounds"
+     ],
+     "do": "Copper swells at the place of the later split (bulge 0 to 1 in 0.7 s), pale and stretched. No ice near it. Camera 1.15 on (0.8,-2.3)"
+    },
+    {
+     "on": [
+      "l9",
+      "square"
+     ],
+     "do": "Pips see the swelling and back away: P4, P3, P2, P1 to the left, P5 to the right"
+    },
+    {
+     "on": [
+      "l9",
+      "inch."
+     ],
+     "do": "Needle and bulge tremble, shake 1. Camera default, shake 0 at the edge. ROW-BACK"
+    }
+   ],
+   "exit": "CUT-LIMIT.",
+   "transition": "Same picture, one breath before the split.",
+   "mascot": "Stamp, hold on, back away",
+   "camera": "1.06, 1.15 on the swelling, default",
+   "labels": [
+    "thousands of psi at (2.25,-4.0,2.2), size 40, right of the gauge, from 'thousands' to the end",
+    "Illustration, not to scale at (-2.2,-5.6,3.1), size 36"
+   ],
+   "sound": [
+    "two dull stamps, no give",
+    "rising low hum from pressure",
+    "ping of the needle on thousands",
+    "copper creak, then almost silence before l10"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s6",
+   "from": [
+    "l10",
+    0
+   ],
+   "to": [
+    "l11",
+    0
+   ],
+   "lines": [
+    "l10"
+   ],
+   "props": [
+    "stage",
+    "pipe",
+    "fill",
+    "faucet",
+    "gauge"
+   ],
+   "enter": "CUT-LIMIT. Tag 'thousands of psi' is gone.",
+   "action": [
+    {
+     "on": [
+      "l10",
+      "weakest"
+     ],
+     "do": "Bulge pulses, hairlines on it light up. Camera 1.08 on (1.2,-1.8). Pips cover their eyes: P4, P3, P5, P2, P1"
+    },
+    {
+     "on": [
+      "l10",
+      "splits."
+     ],
+     "do": "THE BIG MOMENT. split 0 to 1 in 0.1 s, bulge to 0, spray 0 to 1 over 0.8 s with copper flecks, camera shake 0.12 decaying in 0.4 s. Arrows vanish at once, needle drops 0.95 to 0.04 in 0.25 s, hot 0. Giant SPLITS. Pips thrown back (lean 0.3): P5, P4, P3, P2, P1"
+    },
+    {
+     "on": [
+      "l10",
+      "Often,"
+     ],
+     "do": "Spray is down to single drops, puddle forms (pool 0 to 1). The ice plug at the left has not moved. Pips peep out one by one"
+    },
+    {
+     "on": [
+      "l10",
+      "hardly"
+     ],
+     "do": "Camera 1.2 on (0.6,-2.0), so that ice AND split stay in the picture. Right of the plug everything is blue: only 3 tiny chips drift under the split (chips 0 to 1). Tag 'hardly any ice' under the split"
+    },
+    {
+     "on": [
+      "l10",
+      "ice"
+     ],
+     "do": "P4 points left at the plug (armL 0.5), P5 points at the split (armL 0.42): far apart"
+    },
+    {
+     "on": [
+      "l10",
+      "there."
+     ],
+     "do": "Camera back to default, arms down to ROW-BACK"
+    }
+   ],
+   "exit": "CUT-BURST.",
+   "transition": "Time runs back in s7.",
+   "mascot": "Hide, get blown back, compare both places",
+   "camera": "1.08, shake, 1.2, default",
+   "labels": [
+    "hardly any ice at (1.9,-3.4,2.2), from 'hardly' to the end",
+    "Illustration, not to scale at (-2.2,-5.6,3.1), size 36"
+   ],
+   "sound": [
+    "half a second of near silence",
+    "crack and burst on splits, the loudest sound of the reel",
+    "falling drops, last copper tink",
+    "soft two-note question on there"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s7",
+   "from": [
+    "l11",
+    0
+   ],
+   "to": [
+    "l13",
+    0
+   ],
+   "lines": [
+    "l11",
+    "l12"
+   ],
+   "props": [
+    "stage",
+    "pipe",
+    "fill",
+    "faucet",
+    "gauge"
+   ],
+   "enter": "CUT-BURST.",
+   "action": [
+    {
+     "on": [
+      "l11",
+      0
+     ],
+     "do": "REWIND as in s2, 0.35 s: heal, split 1 to 0, pool to 0, chips to 0, frost to 0.3, grow 1 to 0.35 (channel open again), tip -1.8. Tag 'Back to that night'. Pips to ROW"
+    },
+    {
+     "on": [
+      "l11",
+      "leave"
+     ],
+     "do": "P5 hops to the lever (place as in s3), both hands under the knob"
+    },
+    {
+     "on": [
+      "l11",
+      "trickling,"
+     ],
+     "do": "open 0 to 0.35, disc lifts off its seat, stream 0 to 0.45: thin steady thread into the sink. Giant TRICKLE. flow 0 to 1. Camera 1.08 on (1.6,-2.4)"
+    },
+    {
+     "on": [
+      "l11",
+      "that"
+     ],
+     "do": "Ice closes all the same: grow 0.35 to 1, tip to -1.1 by 'out'. The pushed water does not stop: chevrons run from the ice to the faucet"
+    },
+    {
+     "on": [
+      "l11",
+      "way"
+     ],
+     "do": "Chevrons pass the open disc. P2, P3, P4 follow them with their heads, left to right. needle 0.1 to 0.12, no arrows, copper stays flat"
+    },
+    {
+     "on": [
+      "l11",
+      "out."
+     ],
+     "do": "A small extra swell leaves the mouth (stream 0.45 to 0.7 to 0.45). Tag 'way out' next to the stream. Camera to default"
+    },
+    {
+     "on": [
+      "l12",
+      "freeze."
+     ],
+     "do": "frost 0.3 to 1, icicles grow, plug stays closed. P1 shivers, teeth chattering. flow to 0.5"
+    },
+    {
+     "on": [
+      "l12",
+      "less"
+     ],
+     "do": "Needle twitches to 0.25 and falls back to 0.12: below the coral zone, not dead. P4 holds the magnifier to the place that split before: smooth. Camera 1.08 on (0.4,-2.6)"
+    },
+    {
+     "on": [
+      "l12",
+      "likely"
+     ],
+     "do": "Tag 'Not a guarantee' beside the gauge. P3 keeps a worried eye on the needle and crosses its fingers (both arms 0.9)"
+    },
+    {
+     "on": [
+      "l12",
+      "burst."
+     ],
+     "do": "P5 wipes its brow. All to ROW, magnifier away, camera default"
+    }
+   ],
+   "exit": "CUT-TRICKLE with the illustration tag.",
+   "transition": "This pipe slides away, another one comes.",
+   "mascot": "P5 opens the faucet, three follow the water, P3 does not trust it",
+   "camera": "1.08 on the faucet, default, 1.08 on the gauge, default",
+   "labels": [
+    "Back to that night at (2.4,-3.6,2.2), from l11 start to 'faucet'",
+    "way out at (2.35,-3.75,2.2), from 'out' to 'freeze'",
+    "Not a guarantee at (2.25,-3.75,2.2), size 40, from 'less' to 'burst' +0.3",
+    "Illustration, not to scale at (-2.2,-5.6,3.1), size 36, gone at the very end of s7 (out 0.1 s before the edge)"
+   ],
+   "sound": [
+    "reversed whoosh",
+    "lever click, thin water trickle that stays",
+    "soft bubbling run to the right",
+    "ice crackle on freeze",
+    "one nervous needle tick on less"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s8",
+   "from": [
+    "l13",
+    0
+   ],
+   "to": [
+    "l15",
+    0
+   ],
+   "lines": [
+    "l13",
+    "l14"
+   ],
+   "props": [
+    "stage",
+    "pipe x3",
+    "fill x3",
+    "faucet x2",
+    "gauge x2"
+   ],
+   "enter": "CUT-TRICKLE without tags (LINE A). LINE B = HOME state, waiting at x +11.",
+   "action": [
+    {
+     "on": [
+      "l13",
+      0
+     ],
+     "do": "ANOTHER PIPE: LINE A slides x 0 to -11, LINE B x 11 to 0, in 0.35 s, pushed along. stage stays. Stream off before it moves (0.05 s). Pips jump, 0.03 s apart, and land on the new pipe in ROW. pool 0 to 1 as B arrives"
+    },
+    {
+     "on": [
+      "l13",
+      "split?"
+     ],
+     "do": "P5 and P4 point at the split: armL / armR 0.42. One drop falls (drip)"
+    },
+    {
+     "on": [
+      "l13",
+      "Shut"
+     ],
+     "do": "P1 grabs the right rim of the valve wheel (stands at x -3.75), P2 holds P1 from behind (x -3.0). Giant SHUT OFF. Camera 1.06 on (-1.5,-1.6). Tag 'Main valve'"
+    },
+    {
+     "on": [
+      "l13",
+      "off"
+     ],
+     "do": "They haul: wheel 0 to 2 turns in 0.75 s, in three heaves"
+    },
+    {
+     "on": [
+      "l13",
+      "first."
+     ],
+     "do": "Wheel stops hard at 2, both fall on their bottoms (squash 0.3). Tag changes to 'Main water off'. Camera default"
+    },
+    {
+     "on": [
+      "l14",
+      "flood"
+     ],
+     "do": "Three small bubbles rise from P4's head, the cloud opens in the empty sky (0.25 s). In it a small copy of pipe and fill, scale 0.55, cut 1, split 1, plug closed (in cloudSlot, shifted so that the pipe axis is at the cloud centre y -0.25 and x +0.6; it must stay inside the outline). Tag 'If left open' inside the cloud. P4 looks up, then the others: P3, P5, P2, P1"
+    },
+    {
+     "on": [
+      "l14",
+      "waits"
+     ],
+     "do": "In the cloud: the plug thins and clears (melt 0 to 1 until 'thaw')"
+    },
+    {
+     "on": [
+      "l14",
+      "thaw."
+     ],
+     "do": "In the cloud: supply water rushes through to the right, gush 0 to 1 out of the split, water line rises along the cloud's floor. Pips flinch: P3, P4, P5, P2, P1. +0.35: cloud pops, real pipe below is calm and dry. Pips to ROW-HOME"
+    }
+   ],
+   "exit": "HOME (wheel at 2 turns = 0). LINE A and cloud gone.",
+   "transition": "Same picture continues in s9.",
+   "mascot": "P1 and P2 shut the valve, P4 imagines the flood",
+   "camera": "1.06 on the valve, default",
+   "labels": [
+    "Main valve at (-3.3,-3.6,1.6), from 'Shut' to 'first'",
+    "Main water off at (-3.0,-3.6,1.6), from 'first' to 'flood'",
+    "If left open at (-2.6,3.55,1.4), inside the cloud, from the open cloud to the pop"
+   ],
+   "sound": [
+    "sliding metal, thump",
+    "three ratchet heaves, iron clunk on first",
+    "bubble pops",
+    "muffled rush of water on thaw, cut off by one round pop"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s9",
+   "from": [
+    "l15",
+    0
+   ],
+   "to": "end",
+   "lines": [
+    "l15"
+   ],
+   "props": [
+    "stage",
+    "pipe",
+    "fill",
+    "faucet",
+    "gauge"
+   ],
+   "enter": "HOME.",
+   "action": [
+    {
+     "on": [
+      "l15",
+      "Ice"
+     ],
+     "do": "All look and point left at the frost: P3, P2, P4, P5, as in s1. Frost glitters"
+    },
+    {
+     "on": [
+      "l15",
+      "Trouble"
+     ],
+     "do": "All swing to the split: P4, P3, P2, P1, P5. Giant TROUBLE above it. One drop leaves the split (drip 0 to 1 in 0.5 s)"
+    },
+    {
+     "on": [
+      "l15",
+      "other."
+     ],
+     "do": "+0.25: arms and turns settle into ROW-HOME, done 0.05 s before the last frame"
+    }
+   ],
+   "exit": "HOME, the pose of frame 0.",
+   "transition": "Loops into s1.",
+   "mascot": "Same two pointing moves as the opening",
+   "camera": "1.05 on (0.6,-1.9) from 'Trouble', default before the end",
+   "labels": [],
+   "sound": [
+    "ice tinkle left",
+    "metal tick and one drip right",
+    "wind from the opening fades in for the loop"
+   ],
+   "pre": 0,
+   "post": 0
+  }
+ ],
+ "giants": [
+  {
+   "on": [
+    "l1",
+    "froze"
+   ],
+   "text": "FROZE",
+   "base": 880,
+   "cap": 330,
+   "x": 345,
+   "to": [
+    "l1",
+    "It"
+   ],
+   "offset": 0,
+   "keep": true,
+   "maxWidth": 600
+  },
+  {
+   "on": [
+    "l1",
+    "split"
+   ],
+   "text": "SPLIT",
+   "base": 880,
+   "cap": 330,
+   "x": 735,
+   "to": [
+    "l2",
+    0
+   ],
+   "offset": 0,
+   "keep": true,
+   "maxWidth": 600
+  },
+  {
+   "on": [
+    "l4",
+    "plugs"
+   ],
+   "text": "PLUGS",
+   "base": 880,
+   "cap": 330,
+   "x": 430,
+   "to": [
+    "l5",
+    0
+   ],
+   "offset": 0.1,
+   "keep": true,
+   "maxWidth": 760
+  },
+  {
+   "on": [
+    "l6",
+    "trapped."
+   ],
+   "text": "TRAPPED",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l7",
+    0
+   ],
+   "offset": 0.25,
+   "keep": false,
+   "maxWidth": 1000
+  },
+  {
+   "on": [
+    "l7",
+    "nine"
+   ],
+   "text": "+9%",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l7",
+    "room."
+   ],
+   "offset": 0.35,
+   "keep": true,
+   "maxWidth": 1000
+  },
+  {
+   "on": [
+    "l8",
+    "pressure"
+   ],
+   "text": "PRESSURE",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l9",
+    "thousands"
+   ],
+   "offset": -0.05,
+   "keep": true,
+   "maxWidth": 1000
+  },
+  {
+   "on": [
+    "l10",
+    "splits."
+   ],
+   "text": "SPLITS",
+   "base": 880,
+   "cap": 330,
+   "x": 600,
+   "to": [
+    "l10",
+    "there's"
+   ],
+   "offset": 0.1,
+   "keep": false,
+   "maxWidth": 860
+  },
+  {
+   "on": [
+    "l11",
+    "trickling,"
+   ],
+   "text": "TRICKLE",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l11",
+    "way"
+   ],
+   "offset": 0,
+   "keep": true,
+   "maxWidth": 1000
+  },
+  {
+   "on": [
+    "l13",
+    "Shut"
+   ],
+   "text": "SHUT OFF",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l14",
+    0
+   ],
+   "offset": -0.02,
+   "keep": true,
+   "maxWidth": 1000
+  },
+  {
+   "on": [
+    "l15",
+    "Trouble"
+   ],
+   "text": "TROUBLE",
+   "base": 880,
+   "cap": 330,
+   "x": 640,
+   "to": [
+    "l15",
+    "end"
+   ],
+   "offset": -0.1,
+   "keep": true,
+   "maxWidth": 800
+  }
+ ],
+ "ownership": {
+  "animator A": "s1, s2, s9 (HOME, rewind, loop)",
+  "animator B": "s3, s4, s5 (faucet, swim, tray, pressure)",
+  "animator C": "s6, s7, s8 (burst, trickle, swap and cloud)",
+  "shared": "Each scene builds its own copies with S.prop(). Nobody edits a prop file: ask the modeler. Write one helper for the crew, the LINE group and the tags (in s1.js or s3.js) and import it, so that ROW and tags are identical at the joins.",
+  "edges": "At every edge only stage, LINE and five Pips are visible, plus the illustration tag s2/s3 to s6/s7."
+ },
+ "notes": [
+  "Muted story: frost left, split right -> ice closes the pipe -> faucet shut -> water locked between -> ice takes more room -> arrows and needle rise -> pipe splits where it is all water -> open faucet lets the pushed water leave -> shut the main valve.",
+  "c1: 'often'. The reel shows one pipe; the tag says 'hardly any ice', never 'no ice', and three ice chips are drawn. The plug is never shown bulging the copper around it.",
+  "c6: no digits on the gauge. 'thousands of psi' is an order of magnitude, carried by voice and tag; the post caption says it varies.",
+  "c8/c9: in s7 the ice still closes and the frost still grows, the needle still twitches, and 'Not a guarantee' is on screen. s8 uses a DIFFERENT pipe, so nobody reads that the trickling one burst or that a split heals.",
+  "c11: the flood lives only in the cloud, with the tag 'If left open'. The real valve is shut by then.",
+  "The wheel makes 2 whole turns, so it can stay shut and still match frame 0.",
+  "9% is drawn true along the tube (6.0 to 6.54 at the same width). Ice front in the pipe (0.7 units) is not to scale, and water is drawn as unchanged because it barely squeezes.",
+  "Pipe, frost and split are far thicker and closer together than in a house: 'Illustration, not to scale' stays on screen through the whole cutaway.",
+  "Changed from the script's pictures: no handcuffs (reads as police, not as cold); no lens over the split, because the stepped window already shows water under it; the lever is pushed but was closed all along; the pipe of l13 arrives by a swap.",
+  "Skipped giants on purpose: l3 (ICE would say the opposite), l5 (camera push), l12 (LESS alone above the pipe reads wrong; the tag does the job), l14 (the cloud fills the sky).",
+  "'keep' is true wherever the caption would change its meaning or break without the word. Only TRAPPED and SPLITS, each at the end of its sentence, leave the caption.",
+  "Not rendered yet: check first that SPLIT (px x 435-1035) and FROZE (45-645) are readable above the Pips, that the split reads at 300 px, and that the faucet (px x 870-1020) is clear of the Instagram buttons."
+ ]
+}

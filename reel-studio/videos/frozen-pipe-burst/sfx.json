@@ -1,0 +1,560 @@
+{
+ "events": [
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l1",
+     0
+    ],
+    "offset": 0
+   },
+   "gain": -19,
+   "pitch": 0.6,
+   "dur": 2.0,
+   "why": "cold wind over the frozen end"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l1",
+     "here."
+    ],
+    "offset": -0.06
+   },
+   "gain": -24,
+   "pitch": 2.4,
+   "dur": 0.5,
+   "why": "frost glitters: ice tinkle"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l1",
+     "split"
+    ],
+    "offset": 0.05
+   },
+   "gain": -16,
+   "pitch": 0.7,
+   "why": "metal tick: attention jumps to the torn copper"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l1",
+     "there."
+    ],
+    "offset": 0.33
+   },
+   "gain": -20,
+   "pitch": 1.9,
+   "dur": 0.09,
+   "why": "drop leaves the split and lands in the puddle"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l2",
+     "it?"
+    ],
+    "offset": 0.13
+   },
+   "gain": -25,
+   "pitch": 0.42,
+   "dur": 0.5,
+   "why": "question motif, note 1 (A)"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l2",
+     "it?"
+    ],
+    "offset": 0.28
+   },
+   "gain": -23,
+   "pitch": 0.5,
+   "dur": 0.7,
+   "why": "question motif, note 2 (C): left open"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l4",
+     "grows"
+    ],
+    "offset": 0
+   },
+   "gain": -19,
+   "pitch": 1.8,
+   "dur": 0.62,
+   "why": "ice creeps in from the wall"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l4",
+     "plugs"
+    ],
+    "offset": -0.05
+   },
+   "gain": -12.5,
+   "pitch": 1.6,
+   "dur": 0.3,
+   "why": "both sides of the ice meet: dull clunk"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l5",
+     "closed."
+    ],
+    "offset": -0.03
+   },
+   "gain": -14,
+   "pitch": 0.8,
+   "dur": 0.2,
+   "why": "lever springs back, it is shut"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l6",
+     "trapped."
+    ],
+    "offset": -0.05
+   },
+   "gain": -13,
+   "pitch": 1.35,
+   "dur": 0.28,
+   "why": "shut on the left (ice)"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l6",
+     "trapped."
+    ],
+    "offset": 0.08
+   },
+   "gain": -14.5,
+   "pitch": 1.7,
+   "dur": 0.24,
+   "why": "shut on the right (faucet)"
+  },
+  {
+   "type": "rise",
+   "at": {
+    "cue": [
+     "l7",
+     "about"
+    ],
+    "offset": -0.03
+   },
+   "gain": -20,
+   "pitch": 1.6,
+   "dur": 0.5,
+   "why": "water stretches as it freezes, ends on nine"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l7",
+     "nine"
+    ],
+    "offset": 0.14
+   },
+   "gain": -17,
+   "pitch": 1.45,
+   "dur": 0.5,
+   "why": "end passes the dashed line, gold piece"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l8",
+     "squeezes,"
+    ],
+    "offset": -0.06
+   },
+   "gain": -13,
+   "pitch": 2.2,
+   "dur": 0.18,
+   "why": "last stamp: the water does not give"
+  },
+  {
+   "type": "rise",
+   "at": {
+    "cue": [
+     "l8",
+     "pressure"
+    ],
+    "offset": -0.05
+   },
+   "gain": -20,
+   "pitch": 0.7,
+   "dur": 1.49,
+   "why": "hum climbs with the needle, ends at the slam"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l9",
+     "thousands"
+    ],
+    "offset": 0.05
+   },
+   "gain": -15,
+   "pitch": 1.9,
+   "dur": 0.5,
+   "why": "needle slams into the coral zone"
+  },
+  {
+   "type": "rise",
+   "at": {
+    "cue": [
+     "l9",
+     "thousands"
+    ],
+    "offset": 0.1
+   },
+   "gain": -22,
+   "pitch": 1.1,
+   "dur": 1.62,
+   "why": "second, higher hum; stops dead before the split"
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l10",
+     "splits."
+    ],
+    "offset": -0.07
+   },
+   "gain": -2,
+   "pitch": 0.6,
+   "dur": 0.12,
+   "why": "crack, just before the word"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l10",
+     "splits."
+    ],
+    "offset": -0.06
+   },
+   "gain": -9,
+   "pitch": 0.6,
+   "dur": 0.35,
+   "why": "copper tears: metal ring"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l10",
+     "splits."
+    ],
+    "offset": -0.06
+   },
+   "gain": 0,
+   "pitch": 0.95,
+   "dur": 0.6,
+   "why": "burst: the one big hit"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l10",
+     "splits."
+    ],
+    "offset": 0.0
+   },
+   "gain": -12,
+   "pitch": 1.1,
+   "dur": 0.8,
+   "why": "water sprays out and falls"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l11",
+     "trickling,"
+    ],
+    "offset": -0.03
+   },
+   "gain": -13,
+   "pitch": 0.6,
+   "why": "lever lifts"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l11",
+     "out."
+    ],
+    "offset": 0.2
+   },
+   "gain": -24,
+   "pitch": 0.5,
+   "dur": 0.5,
+   "why": "answer to the motif (C)"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l11",
+     "out."
+    ],
+    "offset": 0.35
+   },
+   "gain": -22,
+   "pitch": 0.667,
+   "dur": 0.9,
+   "why": "answer to the motif (F): resolved, relief"
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l11",
+     "trickling,"
+    ],
+    "offset": 0.02
+   },
+   "gain": -18,
+   "pitch": 0.8,
+   "dur": 1.6,
+   "why": "thin steady stream, part 1"
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l11",
+     "water"
+    ],
+    "offset": -0.1
+   },
+   "gain": -18,
+   "pitch": 0.85,
+   "dur": 1.6,
+   "why": "stream, part 2"
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l12",
+     "freeze."
+    ],
+    "offset": -0.9
+   },
+   "gain": -19,
+   "pitch": 0.8,
+   "dur": 1.2,
+   "why": "stream, part 3, thins out and stops where the picture stops"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l12",
+     "freeze."
+    ],
+    "offset": 0.55
+   },
+   "gain": -18,
+   "pitch": 2.0,
+   "dur": 0.09,
+   "why": "second last drop lands"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l12",
+     "freeze."
+    ],
+    "offset": 0.75
+   },
+   "gain": -20,
+   "pitch": 1.75,
+   "dur": 0.09,
+   "why": "last drop lands"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l13",
+     "off"
+    ],
+    "offset": -0.05
+   },
+   "gain": -14,
+   "pitch": 0.6,
+   "dur": 0.17,
+   "why": "heave 1 on the valve"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l13",
+     "off"
+    ],
+    "offset": 0.22
+   },
+   "gain": -14,
+   "pitch": 0.68,
+   "dur": 0.17,
+   "why": "heave 2"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l13",
+     "off"
+    ],
+    "offset": 0.5
+   },
+   "gain": -13.5,
+   "pitch": 0.76,
+   "dur": 0.2,
+   "why": "heave 3"
+  },
+  {
+   "type": "lock",
+   "at": {
+    "cue": [
+     "l13",
+     "first."
+    ],
+    "offset": -0.06
+   },
+   "gain": -11,
+   "pitch": 0.85,
+   "why": "valve is shut: iron clunk"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l14",
+     "thaw."
+    ],
+    "offset": -0.32
+   },
+   "gain": -13,
+   "pitch": 0.45,
+   "dur": 0.75,
+   "why": "flood in the cloud: first rush"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l15",
+     0
+    ],
+    "offset": -0.9
+   },
+   "gain": -13,
+   "pitch": 0.4,
+   "dur": 0.87,
+   "why": "flood at full strength, gone with the cloud"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l14",
+     "thaw."
+    ],
+    "offset": -0.3
+   },
+   "gain": -19,
+   "pitch": 0.9,
+   "dur": 1.05,
+   "why": "bright edge of the flood, for small speakers"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l15",
+     "Ice"
+    ],
+    "offset": -0.03
+   },
+   "gain": -22,
+   "pitch": 2.4,
+   "dur": 0.5,
+   "why": "ice tinkle, as in the hook"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l15",
+     "one"
+    ],
+    "offset": 0
+   },
+   "gain": -19,
+   "pitch": 0.6,
+   "dur": 2.0,
+   "why": "the wind of the opening returns"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l15",
+     "Trouble"
+    ],
+    "offset": -0.05
+   },
+   "gain": -13,
+   "pitch": 0.7,
+   "why": "metal tick, as in the hook"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l15",
+     "Trouble"
+    ],
+    "offset": 0.49
+   },
+   "gain": -17,
+   "pitch": 1.9,
+   "dur": 0.09,
+   "why": "one drop, as in the hook"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "stage": "final",
+ "round": 2,
+ "verdict": "pass",
+ "score": 88,
+ "findings": [
+  {"severity": "minor", "where": "s6, 21.2-21.6 s", "problem": "New: in the close-up the tag 'Illustration, not to scale' lies across the gauge, over the needle and hub, for about 14 frames. It looks like an accident.", "fix": "Hide the gauge-side clash by fading this tag out at 'there's' +0.1 s and back in at 'ice'; or move it to y 1680 px during the close-up only if the bottom area may be used. The fade is the safer one.", "owner": "animator"},
+  {"severity": "minor", "where": "s6, 21.2-21.6 s", "problem": "New: the close view of the split is steady for only about 11 frames (0.37 s), between a 5-frame push and a 5-frame pull. It reads as a punch-in, but the three ice chips and the tag get little time.", "fix": "Hold until 'any' +0.1 s and land the pull-back at 'ice' +0.15 s: about 0.2 s more.", "owner": "animator"},
+  {"severity": "minor", "where": "whole reel", "problem": "Two real close-ups now break the sameness, but every shot is still the same frontal angle and 9.0-17.4 s stays near zoom 1.0-1.1.", "fix": "No change needed for this reel. Next board: plan at least one shot from another angle before the halfway point.", "owner": "storyboard"}
+ ],
+ "previous": [
+  {"finding": "s7 full stream behind a closed plug", "status": "fixed"},
+  {"finding": "s8 tag 'If left open' ambiguous", "status": "fixed"},
+  {"finding": "s8 flood too short, contents vanish in one frame", "status": "fixed"},
+  {"finding": "s7 trickle under the buttons", "status": "fixed"},
+  {"finding": "framings too alike", "status": "partly fixed, now minor"},
+  {"finding": "s5 arrows too small", "status": "fixed"},
+  {"finding": "s6 chips look like bubbles", "status": "fixed"},
+  {"finding": "illustration tag too small", "status": "fixed"},
+  {"finding": "s5 'thousands of psi' in the button area", "status": "fixed"}
+ ],
+ "best": [
+  "Ice closes on 'freeze', the stream thins to drops: cause and effect in one look.",
+  "Bulge close-up in s5 gives the climax a build-up.",
+  "All eight joins and the loop are clean in frame triples.",
+  "No promise about the trickle: 'can still freeze', 'less likely', 'Not a guarantee'."
+ ],
+ "notes": {
+  "sound": "New mix measured in the file: -14.1 LUFS, true peak -4.4 dBFS, LRA 1.4 LU. Nobody here can hear it; a person must listen before posting.",
+  "instagram": "Button area is an assumption (right 120 px from y 980 to 1600, bottom 320 px), not a measured overlay."
+ }
+}

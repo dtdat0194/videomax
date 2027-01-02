@@ -1,0 +1,79 @@
+{
+ "stage": "final",
+ "round": 1,
+ "verdict": "pass",
+ "score": 88,
+ "findings": [
+  {
+   "severity": "major",
+   "where": "s8, 29.2-30.5 s",
+   "problem": "The cover is on for about 0.7 s and off again under the same sky, with no sign that a night passed. With sound off it reads 'put a sheet on, take it off'. Clean glass then shows for only about 0.5 s before frost grows. The label 'Another night, no cover' rescues the contrast, but the proof that the cover worked is weak.",
+   "fix": "Pop a label 'Next morning' (size 48, same place as 'Another night, no cover') when the sheet comes off, about 29.9 s, and hold it to 30.4 s. Let the stars drift about 0.3 units sideways while the sheet is on (29.3-29.8 s), so time visibly passes.",
+   "owner": "animator"
+  },
+  {
+   "severity": "major",
+   "where": "s8, 30.3-32.5 s",
+   "problem": "The kettle, the only picture of hot water, is about 100 px wide (x 830-930, y 1410-1535): about 28 px on a 300 px phone view. Its steam is a faint wisp, and it sits at the edge of the area where Instagram's right buttons and bottom text usually lie; the Pip holding it (to x about 1010) is likely partly covered. Muted, DON'T is clear but 'hot water' depends on the caption.",
+   "fix": "Scale the kettle 1.7x, move it and P5 about 120 px left (kettle centre x about 760, bottom at y 1500 or higher), close up P1-P4 to make room, and make the steam 2x taller and near white. It still never tips.",
+   "owner": "animator"
+  },
+  {
+   "severity": "minor",
+   "where": "giants in s5 and s6 (BELOW 32 19.1-20.3 s, NO FROST 23.4-25.7 s); slightly HEAT, COLDER, COVER, CLEAR",
+   "problem": "The carport roof (top edge about y 800 in the close view) covers the last 35 px of the right-hand letters. Worst is the 2 in BELOW 32: its base bar is gone, on the one number that matters. All words can still be read.",
+   "fix": "storyboard.json giants: BELOW 32 and NO FROST base 835 to 798 and cap 330 to 305 (top stays near y 493, clear of the caption). The others can stay.",
+   "owner": "storyboarder"
+  },
+  {
+   "severity": "minor",
+   "where": "s5, 19.4-19.9 s",
+   "problem": "The tag '32 °F / 0 °C' is up for only about 0.45 s before the dial shrinks, while BELOW 32, the Glass tag and the needle also move. Nobody reads the Celsius value.",
+   "fix": "Show the tag from 'slip' (18.82 s), before the needle crosses the mark, so it is up for about 1 s.",
+   "owner": "animator"
+  },
+  {
+   "severity": "minor",
+   "where": "s5, 16.8-19.9 s",
+   "problem": "The tag 'Air 37 °F / 3 °C' ends at x about 1042, y about 1047. Instagram's button column may touch the '3 °C' end. Not tested in the app.",
+   "fix": "Move the tag about 80 px left and 60 px up, so that it ends at x 960 or less and still touches the red needle tip.",
+   "owner": "animator"
+  },
+  {
+   "severity": "minor",
+   "where": "s6, 23.0-23.4 s",
+   "problem": "The label 'Too dry' pops while the glass is still fully white, then the frost disappears. For a moment it says dry air gives frost, or that dry air removes it. The claim (c6) is that frost never forms.",
+   "fix": "Start the frost's retreat at the end of 'grow' (22.9 s) and pop 'Too dry' only when the glass is at least 80% bare, about 23.25 s.",
+   "owner": "animator"
+  },
+  {
+   "severity": "minor",
+   "where": "s3, 11.2-11.7 s",
+   "problem": "The swipe through the heat does not read: the arrows start above the Pips' heads and the raised hand barely touches one. It looks like two Pips hopping on the bonnet.",
+   "fix": "Raise both hops by 0.35 units at the swipe, or start the ribbons 0.35 units lower on the glass, so the whole arm crosses an arrow for at least 4 frames.",
+   "owner": "animator"
+  }
+ ],
+ "muted_test": {
+  "s1": "One car is frosted, the thermometer says above 32.",
+  "s2": "Same air, the car under the roof is clear. Why?",
+  "s3": "Look up: heat rises off the glass into the sky.",
+  "s4": "A lot goes up, less comes back; the glass drops below the air on the dial.",
+  "s5": "Air 37, glass below 32.",
+  "s6": "Drops land and turn to ice; too dry or a breeze, no frost.",
+  "s7": "A cloud and the carport roof send heat back.",
+  "s8": "Cover the glass; no cover, frost; don't use the kettle, it can crack. The 'cover worked' step is weak.",
+  "s9": "Heat to the sky again, thermometer still above 32.",
+  "cause_understood": true,
+  "cold_from_sky": "No. Everything that travels is amber; the return arrows are amber, thin and labelled 'Less comes back'."
+ },
+ "facts": "No conflict with research.json found. Air needle stays above 32; 37 and 32 are marked 'Example'; no number on the Glass needle; 'Illustration' and 'Enlarged' are shown; kettle never pours; crack only in the thought bubble. The side-by-side cars are staged (c12): the post caption must say so.",
+ "sound": "Scored only on qa/measured.json of the current mix: -14.1 LUFS, peak -4.4 dBTP, 215 words/min, longest pause 0.32 s, all in range. Nobody here can hear it, and the effects are being thinned, so the numbers must be measured again after the new mix.",
+ "not_checked": "Instagram overlay positions are estimated, not tested in the app. The sound was not heard.",
+ "best": [
+  "Frame 1 states the mystery without words: same car, same air, one white glass, one clear.",
+  "s4-s5: two needles on one dial make 'glass colder than air' visible, and it survives at 300 px.",
+  "s7 answers the carport question from s2 with the same picture language.",
+  "Joins and loop are clean: no pop found at the eight scene changes, and last to first frame differs by 0.65 of 255 on average."
+ ]
+}

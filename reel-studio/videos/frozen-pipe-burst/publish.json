@@ -1,0 +1,59 @@
+{
+ "caption": "Why does a frozen pipe split where there's hardly any ice?\n\nBecause water pressure splits it, not the ice directly. Ice plugs the pipe and traps water between the plug and a closed faucet. Ice takes up about 9% more room than the water it came from, and trapped water barely squeezes. So the pressure climbs, sometimes to thousands of psi, and the weakest spot gives way. That is often, not always, away from the ice.\n\nA trickling faucet gives that water a way out. It lowers the risk, but it is no guarantee: the pipe can still freeze, and two ice plugs can trap water between them.\n\nPipe already frozen or split? Shut off the main water before it thaws, then call a plumber. The flood often waits for the thaw.\nNever thaw a pipe with an open flame.\n\nThe picture is an illustration, not to scale.\n\nSources: University of Alaska Fairbanks Geophysical Institute, Connecticut Insurance Department, Plumbing & Mechanical, This Old House, AAA, American Red Cross, Utah State University Extension, Indiana OUCC, HyperPhysics.\n\nSend this to someone whose pipes run along a cold wall.\n\n#frozenpipes #plumbing #winter #physics #howthingswork",
+ "cover_time": 1.7,
+ "cover_text": "SPLIT",
+ "alt_text": "A thick copper pipe runs across a wooden wall. Its left end is packed in white frost with icicles. Near the closed faucet on the right, the pipe is torn open along its top. The word SPLIT stands behind it. Five small yellow mascots stand on the pipe, and a pressure gauge without numbers hangs below.",
+ "hashtags": [
+  "#frozenpipes",
+  "#plumbing",
+  "#winter",
+  "#physics",
+  "#howthingswork"
+ ],
+ "sources": [
+  {
+   "name": "University of Alaska Fairbanks Geophysical Institute",
+   "url": "https://www.gi.alaska.edu/alaska-science-forum/where-pipes-freeze"
+  },
+  {
+   "name": "Connecticut Insurance Department / IBHS pamphlet",
+   "url": "https://portal.ct.gov/cid/-/media/cid/1_consumerresources/freezingdamagepamphletresidential.pdf"
+  },
+  {
+   "name": "Plumbing & Mechanical",
+   "url": "https://www.pmmag.com/articles/103261-pipe-freeze-investigations"
+  },
+  {
+   "name": "This Old House",
+   "url": "https://www.thisoldhouse.com/plumbing/how-a-frozen-pipe-bursts"
+  },
+  {
+   "name": "AAA",
+   "url": "https://www.acg.aaa.com/connect/blogs/4c/home/prevent-frozen-pipes-how-to"
+  },
+  {
+   "name": "Utah State University Extension",
+   "url": "https://extension.usu.edu/preparedness/articles-and-research/advice-to-prevent-frozen-pipes.php"
+  },
+  {
+   "name": "Indiana OUCC",
+   "url": "https://secure.in.gov/oucc/watersewer/tips-and-publications/preventing-frozen-pipes"
+  },
+  {
+   "name": "HyperPhysics, Georgia State University",
+   "url": "http://hyperphysics.gsu.edu/hbase/permot3.html"
+  },
+  {
+   "name": "American Red Cross advice on thawing pipes, as reported by Auburn Reporter",
+   "url": "https://www.auburn-reporter.com/?p=6681"
+  }
+ ],
+ "ai_label": true,
+ "checks_before_posting": [
+  "Listen to the whole reel on a phone (nobody in the studio can hear).",
+  "Turn on Instagram's AI label (the voice is synthetic).",
+  "Set the cover at 1.7 s and check the 3:4 grid preview: SPLIT, the frost and the tear must all be visible.",
+  "Keep the no-guarantee line and the main-water line in the caption: they are the safety limits of the reel.",
+  "Watch the full video once at normal speed (the publisher looked at still frames only)."
+ ]
+}

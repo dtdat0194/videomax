@@ -1,0 +1,52 @@
+{
+ "caption": "Why is there frost on your windshield if it never froze?\n\nOn a clear, calm night the glass gives off heat you can't see, and an open sky doesn't send enough back. So the glass can get colder than the air around it. With the air at 37 °F (3 °C), it can slip below 32 °F (0 °C). If the air is damp enough, ice crystals grow on it.\n\n\"Never froze\" means the measured air. Weather stations measure it a few feet above the ground, and glass can be colder than that.\n\nThe two cars are a staged example, not a measured test. Clouds or a carport roof send heat back down, so the glass stays warmer.\n\nA cover or a roof helps, but it is no guarantee, least of all in a hard frost.\nNever pour hot water on the glass. It can crack.\n\nThe heat ribbons are an illustration. Real infrared is invisible.\n\nSources: US National Weather Service, University of Illinois Physics Van, University of Waikato, Farmers' Almanac, The Conversation, AAA.\n\nSend this to someone who scrapes their windshield every morning.\n\n#frost #winter #physics #science #howthingswork",
+ "cover_time": 1.3,
+ "cover_text": "FROST",
+ "alt_text": "Two red cartoon cars face us at night. The left one stands in the open and its windshield is white with frost. The right one is under a wooden carport and its glass is clear. Between them a round thermometer reads above 32. The word FROST stands behind the left car, and five small yellow mascots stand in front.",
+ "hashtags": [
+  "#frost",
+  "#winter",
+  "#physics",
+  "#science",
+  "#howthingswork"
+ ],
+ "sources": [
+  {
+   "name": "US National Weather Service, dew and frost training page",
+   "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/fog_stuff/Dew_Frost/Dew_Frost.htm"
+  },
+  {
+   "name": "US National Weather Service, La Crosse, Why frost",
+   "url": "https://www.weather.gov/arx/why_frost"
+  },
+  {
+   "name": "University of Illinois Physics Van",
+   "url": "https://van.physics.illinois.edu/ask/listing/21088"
+  },
+  {
+   "name": "University of Waikato, Physics Stop",
+   "url": "https://blog.waikato.ac.nz/physicsstop/?p=291"
+  },
+  {
+   "name": "Farmers' Almanac",
+   "url": "https://www.farmersalmanac.com/windshield-frost-above-freezing"
+  },
+  {
+   "name": "The Conversation",
+   "url": "https://theconversation.com/how-can-i-get-ice-off-my-car-an-engineer-who-studies-airborne-particles-shares-some-quick-and-easy-techniques-220818"
+  },
+  {
+   "name": "AAA",
+   "url": "https://ww1.aaa.com/autorepair/articles/how-to-deice-your-cars-windshield"
+  }
+ ],
+ "ai_label": true,
+ "checks_before_posting": [
+  "Listen to the whole reel on a phone (nobody in the studio can hear).",
+  "Turn on Instagram's AI label (the voice is synthetic).",
+  "Set the cover at 1.3 s and check the 3:4 grid preview: FROST starts close to the left edge and must not be cut.",
+  "Check in the Instagram app that the buttons do not cover the kettle near 30-32 s; the hot water warning depends on it.",
+  "Keep the line about the staged example in the caption: no source shows a measured side-by-side pair of cars.",
+  "Watch the full video once at normal speed (the publisher looked at still frames only)."
+ ]
+}

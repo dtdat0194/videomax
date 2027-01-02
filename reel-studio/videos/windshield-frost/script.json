@@ -1,0 +1,238 @@
+{
+ "style": "midnight",
+ "lang": "en",
+ "voice": "am_fenrir",
+ "speed": 1.3,
+ "say": {
+  "Look": "Look,"
+ },
+ "hooks": [
+  {
+   "text": "Your windshield's covered in frost. But the air never hit freezing.",
+   "pattern": "two true facts that clash",
+   "score": 97
+  },
+  {
+   "text": "Two windshields, same street, same air. Only one is covered in frost.",
+   "pattern": "same thing, two opposite results",
+   "score": 91
+  },
+  {
+   "text": "Your windshield froze last night. Your thermometer says that never happened.",
+   "pattern": "witness against evidence",
+   "score": 89
+  },
+  {
+   "text": "Your windshield can get colder than the air it is sitting in.",
+   "pattern": "it should not be possible",
+   "score": 84
+  },
+  {
+   "text": "Your windshield has ice on it, and the cold air is not to blame.",
+   "pattern": "the usual suspect is innocent",
+   "score": 82
+  }
+ ],
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Your windshield's covered in frost.",
+   "picture": "Frame 0: one car, front three-quarter view, parked under a starry sky, already frosted white; it stays for most of the reel (the stage). A carport with a second car stands beside it, half in frame. Five small Pips in a row on the curb. On \"frost\" the white glints from edge to edge and the nearest Pip shivers.",
+   "claims": [
+    "c1"
+   ],
+   "pause_after": 0.05,
+   "speed": 1.22
+  },
+  {
+   "id": "l2",
+   "text": "But the air never hit freezing.",
+   "picture": "Same framing. A round thermometer on a post at chest height beside the car lights up; its needle sinks toward a marked 32 line on \"never\" and stops clearly above it on \"freezing\". The Pips look from dial to glass, one after another.",
+   "claims": [
+    "c1"
+   ],
+   "pause_after": 0.15,
+   "speed": 1.22
+  },
+  {
+   "id": "l3",
+   "text": "Under the carport? Same air, clear glass.",
+   "picture": "Small slide right: the second car comes fully into frame. On \"Same\" its own dial shows the same reading. On \"clear\" a Pip wipes the clean glass with a squeak and sees its reflection. Both cars stay in view.",
+   "claims": [
+    "c12"
+   ],
+   "pause_after": 0.1
+  },
+  {
+   "id": "l4",
+   "text": "It's a clear, calm night. So what froze it?",
+   "picture": "The view widens. On \"clear\" the stars switch on, on \"calm\" a small flag on the thermometer post drops limp. On \"froze\" a Pip knocks on the frosted glass.",
+   "claims": [
+    "c1",
+    "c8"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l5",
+   "text": "Look up. That's where its heat went.",
+   "picture": "The Pips tip their heads back 2-4 frames apart on \"up\". The camera tilts with them from glass to open sky. On \"heat\" one warm ribbon lifts off the glass and shrinks away among the stars.",
+   "claims": [
+    "c2",
+    "c3"
+   ],
+   "pause_after": 0.15,
+   "speed": 1.0
+  },
+  {
+   "id": "l6",
+   "text": "All night, the glass gives off heat you can't see.",
+   "picture": "Back at the car; frost rewinds off the glass: it is early evening. On \"gives\" soft warm ribbons rise from the whole windshield. On \"see\" a Pip swipes at one and its hand goes through. Label: Illustration, infrared is invisible.",
+   "claims": [
+    "c2"
+   ],
+   "pause_after": 0.08
+  },
+  {
+   "id": "l7",
+   "text": "And an open sky doesn't send enough back.",
+   "picture": "Many ribbons go up; on \"back\" only a few thin ones drift down. A Pip holds out a basket for them, looks in and turns it over: too few. No blue rays from the sky.",
+   "claims": [
+    "c3"
+   ],
+   "pause_after": 0.1
+  },
+  {
+   "id": "l8",
+   "text": "So the glass gets colder than the air around it.",
+   "picture": "A second needle, marked Glass, appears on the dial beside the one marked Air. They start together. On \"colder\" the Glass needle slides down and leaves the Air needle standing; the windshield shifts from warm to cool tint.",
+   "claims": [
+    "c3",
+    "c4"
+   ],
+   "pause_after": 0.12
+  },
+  {
+   "id": "l9",
+   "text": "Air at thirty-seven Fahrenheit? The glass can slip below thirty-two.",
+   "picture": "The dial fills the frame. The Air needle clicks to 37 on \"thirty-seven\". On \"slip\" the Glass needle slides past the marked line on \"thirty-two\" and the line flashes. Labels: 37 °F / 3 °C and 32 °F / 0 °C. Label: Example.",
+   "claims": [
+    "c5"
+   ],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l10",
+   "text": "Now damp air touches it, and ice crystals grow.",
+   "picture": "A lens slides over the glass. On \"damp\" floating dots drift in and stick on \"touches\". On \"crystals\" flat six-armed stars snap open one after another and spread out of the lens over the whole windshield (the burst of the reel). Pips cheer, then shiver.",
+   "claims": [
+    "c7"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l11",
+   "text": "Too dry? No frost. A breeze can stop it, too.",
+   "picture": "Two dashed frames drop in over the stage. Left, \"dry\": cold glass, no dots, it stays clean. Right, \"breeze\": the flag lifts, warm air streams across and the Glass needle climbs back. A Pip holds its hat.",
+   "claims": [
+    "c6",
+    "c8"
+   ],
+   "pause_after": 0.12
+  },
+  {
+   "id": "l12",
+   "text": "Clouds send heat back down. So does the carport roof.",
+   "picture": "The frames fold away. On \"Clouds\" a cloud slab slides over the car and the rising ribbons return, thick, to the glass. On \"roof\" the view slides to the second car: ribbons go up, meet the roof, and warm ones come down. The clear glass from the start is now explained.",
+   "claims": [
+    "c10",
+    "c11"
+   ],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l13",
+   "text": "No roof? Cover the glass tonight.",
+   "picture": "Open car again, glass still clean. On \"Cover\" four Pips run a sheet over the windshield and it drops flat; on \"tonight\" they tuck it under the wipers.",
+   "claims": [
+    "c14"
+   ],
+   "pause_after": 0.3
+  },
+  {
+   "id": "l14",
+   "text": "Just don't pour hot water on it. It can crack.",
+   "picture": "A Pip walks in with a steaming kettle. On \"don't\" the other four block it with crossed arms; the kettle never tips. On \"crack\" a dashed crack outline flickers in a thought bubble, not on the real glass.",
+   "claims": [
+    "c15"
+   ],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l15",
+   "text": "And check the sky, not just the thermometer.",
+   "picture": "Cloud, cover and kettle are gone. On \"sky\" the Pips look up at the stars, on \"thermometer\" at the dial, still above 32. Frost creeps back over the open car's glass and the camera settles on the exact framing of frame 0.",
+   "claims": [
+    "c1",
+    "c3"
+   ],
+   "pause_after": 0,
+   "speed": 1.22
+  }
+ ],
+ "emph": {
+  "l1": [
+   "frost"
+  ],
+  "l2": [
+   "never"
+  ],
+  "l3": [
+   "clear"
+  ],
+  "l4": [
+   "calm",
+   "froze"
+  ],
+  "l5": [
+   "up",
+   "heat"
+  ],
+  "l6": [
+   "heat"
+  ],
+  "l7": [
+   "enough"
+  ],
+  "l8": [
+   "colder"
+  ],
+  "l9": [
+   "thirty-seven",
+   "thirty-two"
+  ],
+  "l10": [
+   "damp",
+   "crystals"
+  ],
+  "l11": [
+   "dry",
+   "breeze"
+  ],
+  "l12": [
+   "Clouds",
+   "roof"
+  ],
+  "l13": [
+   "Cover"
+  ],
+  "l14": [
+   "don't",
+   "crack"
+  ],
+  "l15": [
+   "sky",
+   "thermometer"
+  ]
+ }
+}
