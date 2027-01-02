@@ -1,0 +1,337 @@
+{
+ "events": [
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l2",
+     "Microwaves"
+    ],
+    "offset": 0.46
+   },
+   "gain": -10,
+   "pitch": 0.86,
+   "dur": 0.24,
+   "why": "wave hits the screen, first bounce (rubbery, low)"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l2",
+     "Almost"
+    ],
+    "offset": 0.27
+   },
+   "gain": -11,
+   "pitch": 0.91,
+   "dur": 0.22,
+   "why": "second bounce, other side"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l4",
+     "glass"
+    ],
+    "offset": -0.03
+   },
+   "gain": -21,
+   "pitch": 1.25,
+   "dur": 0.4,
+   "why": "inner glass pane slides out"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l4",
+     "glass#2"
+    ],
+    "offset": 0.262
+   },
+   "gain": -12,
+   "pitch": 0.97,
+   "dur": 0.22,
+   "why": "wave passed the glass and turns back at the metal behind it"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l5",
+     "screen"
+    ],
+    "offset": -0.04
+   },
+   "gain": -9,
+   "pitch": 1.08,
+   "dur": 0.34,
+   "why": "metal screen lights up and throws the wave back: steel ring"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l6",
+     "Get"
+    ],
+    "offset": -0.05
+   },
+   "gain": -18,
+   "dur": 0.35,
+   "why": "the lens rolls in"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l6",
+     "about"
+    ],
+    "offset": 0.22
+   },
+   "gain": -8,
+   "pitch": 0.8,
+   "why": "ruler snaps across the hole"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l7",
+     "crest"
+    ],
+    "offset": -0.06
+   },
+   "gain": -16,
+   "pitch": 0.9,
+   "dur": 0.12,
+   "why": "flag 1 pops up on a crest"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l7",
+     "crest#2"
+    ],
+    "offset": -0.06
+   },
+   "gain": -16,
+   "pitch": 1.15,
+   "dur": 0.12,
+   "why": "flag 2 pops up, one step higher"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l8",
+     "hundred"
+    ],
+    "offset": 0.03
+   },
+   "gain": -12,
+   "pitch": 1.6,
+   "dur": 0.78,
+   "why": "120 tiny holes fill the tape"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l9",
+     "keyhole"
+    ],
+    "offset": 0.05
+   },
+   "gain": -9,
+   "pitch": 0.45,
+   "dur": 0.26,
+   "why": "ball jams in the keyhole: soft boing"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l9",
+     "keyhole"
+    ],
+    "offset": 0.43
+   },
+   "gain": -11,
+   "pitch": 1.05,
+   "dur": 0.14,
+   "why": "thought bubble bursts"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l10",
+     "screen"
+    ],
+    "offset": -0.04
+   },
+   "gain": -11,
+   "pitch": 1.02,
+   "dur": 0.26,
+   "why": "wave 1 on the plate"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l10",
+     "metal"
+    ],
+    "offset": -0.04
+   },
+   "gain": -9,
+   "pitch": 0.94,
+   "dur": 0.4,
+   "why": "wave 2 on solid metal: the biggest ring"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l11",
+     "bounce"
+    ],
+    "offset": -0.06
+   },
+   "gain": -13,
+   "pitch": 1.05,
+   "dur": 0.24,
+   "why": "wave 3 bounces down into the soup"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l12",
+     "light"
+    ],
+    "offset": -0.1
+   },
+   "gain": -18,
+   "dur": 0.35,
+   "why": "the lens rolls in again"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l12",
+     "huge"
+    ],
+    "offset": -0.2
+   },
+   "gain": -15,
+   "pitch": 0.75,
+   "dur": 0.42,
+   "why": "the gap grows huge"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l13",
+     "out"
+    ],
+    "offset": -0.03
+   },
+   "gain": -7,
+   "pitch": 1.5,
+   "dur": 0.9,
+   "why": "light bursts out of every hole: brightest sound of the reel"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l14",
+     "microwaves"
+    ],
+    "offset": 0.18
+   },
+   "gain": -13,
+   "pitch": 0.88,
+   "dur": 0.2,
+   "why": "wave inside, soft"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l14",
+     "still"
+    ],
+    "offset": -0.05
+   },
+   "gain": -13.5,
+   "pitch": 0.93,
+   "dur": 0.2,
+   "why": "wave inside, softer"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l15",
+     "firmly"
+    ],
+    "offset": 0.04
+   },
+   "gain": -9,
+   "pitch": 1.7,
+   "dur": 0.22,
+   "why": "bent door bumps and does not shut"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l15",
+     "Stop"
+    ],
+    "offset": 0.02
+   },
+   "gain": -12,
+   "pitch": 0.7,
+   "dur": 0.14,
+   "why": "plug comes out of the socket"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l16",
+     "Metal"
+    ],
+    "offset": -0.05
+   },
+   "gain": -9,
+   "pitch": 1.4,
+   "dur": 0.28,
+   "why": "sound oven slides in and stops"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l16",
+     "waves"
+    ],
+    "offset": -0.04
+   },
+   "gain": -11,
+   "pitch": 0.9,
+   "dur": 0.26,
+   "why": "last wave bounces back, same voice as the hook"
+  }
+ ]
+}

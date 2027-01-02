@@ -1,6 +1,6 @@
 import { clamp, ease, seg } from './motion.js';
 /** Draw the word-synced caption for time t on a 1080x1920 2D context. */
-export function drawCaptions(g, t, pages, C) {
+export function drawCaptions(g, t, pages, C, shade = .72) {
   const p = pages.find(p => t >= p.s - 0.001 && t < p.out); if (!p) return;
   const F = w => `${w} ${C.size}px Sans`;
   g.save(); g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.lineJoin = 'round';
@@ -12,8 +12,8 @@ export function drawCaptions(g, t, pages, C) {
   const k = ease.out(clamp((t - p.ws[a].s) / 0.1)), width = a ? at(a) + (at(a + 1) - at(a)) * k : at(1);
   const fade = 1 - seg(t, p.out - C.outSec, p.out, ease.linear);
   let x = 540 - width / 2; const base = C.y + C.size * 0.355;
-  // soft dark ellipse keeps the text readable over bright objects
-  const r = g.createRadialGradient(0, 0, 0, 0, 0, 1); r.addColorStop(0, 'rgba(24,24,24,.72)'); r.addColorStop(.55, 'rgba(26,26,26,.4)'); r.addColorStop(1, 'rgba(32,32,32,0)');
+  // soft dark ellipse keeps the text readable over bright objects; storyboard.json `shade` (0..1) makes it stronger when a bright prop sits behind the words
+  const r = g.createRadialGradient(0, 0, 0, 0, 0, 1); r.addColorStop(0, `rgba(24,24,24,${shade})`); r.addColorStop(.55, `rgba(26,26,26,${Math.max(.4, shade * 1.7 - .82)})`); r.addColorStop(1, 'rgba(32,32,32,0)');
   g.save(); g.globalAlpha = fade; g.translate(540, C.y); g.scale(Math.max(260, width * .75), 120); g.fillStyle = r; g.fillRect(-1, -1, 2, 2); g.restore();
   for (let i = 0; i < shown; i++) {
     const w = p.ws[i], q = clamp((t - w.s) / C.inSec), bold = i === a || i === p.box;

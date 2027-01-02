@@ -1,0 +1,241 @@
+{
+ "style": "midnight",
+ "lang": "en",
+ "voice": "am_fenrir",
+ "speed": 1.3,
+ "say": {},
+ "hooks": [
+  {
+   "text": "Your microwave door is full of holes. Light gets out. Microwaves? Almost none.",
+   "pattern": "same thing, two opposite results",
+   "score": 96
+  },
+  {
+   "text": "Your microwave door is full of holes, and almost all the microwaves stay in.",
+   "pattern": "it should fail, but does not",
+   "score": 92
+  },
+  {
+   "text": "Your microwave door has glass in it. The glass isn't what stops the microwaves.",
+   "pattern": "the part you thought mattered does not",
+   "score": 88
+  },
+  {
+   "text": "Your microwave lets you look in. It lets almost no microwaves out.",
+   "pattern": "one way open, one way shut",
+   "score": 85
+  },
+  {
+   "text": "The holes in this door are a millimeter wide, and microwaves almost never get through.",
+   "pattern": "small thing, big job",
+   "score": 80
+  }
+ ],
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Your microwave door is full of holes.",
+   "picture": "Frame 0: one big closed oven, front view, fills the lower half and stays there for the whole reel (the stage). Lamp on, soup bowl turning inside. The metal sheet in the window is full of round holes. Five small Pips stand in a row on the counter at the foot of the door, backs to us. On 'holes' the holes light up in a ripple from the centre out. No brand on the oven.",
+   "claims": [
+    "c3"
+   ],
+   "pause_after": 0.1,
+   "speed": 1.22
+  },
+  {
+   "id": "l2",
+   "text": "Light gets out. Microwaves? Almost none.",
+   "picture": "Same framing, door stays closed. On 'out' thin warm rays come through the holes and dot the Pips' faces; they shade their eyes one after another. On 'Microwaves' a wide blue ribbon swings at the sheet from inside and bounces back. The Pips duck 2-4 frames apart, then peek on 'none'. Colour of the wave is an illustration.",
+   "claims": [
+    "c9",
+    "c5",
+    "c11"
+   ],
+   "pause_after": 0.2,
+   "speed": 1.22
+  },
+  {
+   "id": "l3",
+   "text": "So what's stopping them?",
+   "picture": "Small push in on the door. The middle Pip steps forward and presses its nose to the window on 'stopping'; the other four lean in behind it.",
+   "claims": [],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l4",
+   "text": "It isn't the glass. Microwaves go right through glass.",
+   "picture": "The oven turns to a three-quarter view and becomes a cutaway where it stands, door still closed. The layers of the closed door spread slightly as a diagram: inner glass, then metal sheet. A Pip knocks on the glass on the first 'glass'. On 'through' the ribbon crosses the glass without slowing and reaches the sheet behind it. Label: Illustration.",
+   "claims": [
+    "c7"
+   ],
+   "pause_after": 0.08
+  },
+  {
+   "id": "l5",
+   "text": "It's this thin metal screen.",
+   "picture": "Same cutaway. The glass fades to an outline. The flat sheet lights up along its edge on 'metal' and the ribbon bounces off its inside face on 'screen'. The Pips shiver as it rings.",
+   "claims": [
+    "c7",
+    "c6"
+   ],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l6",
+   "text": "Get closer. Each hole's only about a millimeter.",
+   "picture": "Two Pips roll a big round magnifier along the counter and lean it on the door on 'closer'. Inside the lens the sheet becomes a few large round holes. On 'millimeter' a small ruler snaps across one hole. Labels: about 1 mm, and Not to scale.",
+   "claims": [
+    "c3"
+   ],
+   "pause_after": 0.1
+  },
+  {
+   "id": "l7",
+   "text": "But crest to crest, these waves are about twelve centimeters.",
+   "picture": "The lens rolls aside. In the cutaway, door closed, the ribbon freezes. A flag pops onto one crest on the first 'crest' and onto the next crest on the second. A tape measure pulls out between them ALONG the travel direction and clicks on 'centimeters'. Label: about 12 cm. Never measure the ribbon's height.",
+   "claims": [
+    "c2"
+   ],
+   "pause_after": 0.08
+  },
+  {
+   "id": "l8",
+   "text": "That's about a hundred times the hole.",
+   "picture": "True scale on one strip: the 12 cm tape lies flat on the counter and one hole lands beside it as a tiny dot on 'hole'. A Pip gets down on its belly and squints to find it. Label: True scale to each other.",
+   "claims": [
+    "c4"
+   ],
+   "pause_after": 0.1
+  },
+  {
+   "id": "l9",
+   "text": "It's like pushing a beach ball through a keyhole.",
+   "picture": "A dashed thought bubble opens above the Pips, so it reads as a comparison. In it one Pip shoves a striped beach ball at the keyhole of a plain standalone wooden door (not the oven) on 'pushing'. The ball squashes on 'keyhole', springs back and rolls over the Pip. The bubble pops. Label: Just a comparison.",
+   "claims": [],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l10",
+   "text": "To those waves, the screen acts almost like solid metal.",
+   "picture": "Back in the cutaway. As the ribbon comes near, the holes fade over and the sheet looks like one plain plate on 'solid': what the wave meets, labelled Illustration. A faint outline of the holes stays, because it is 'almost'.",
+   "claims": [
+    "c5"
+   ],
+   "pause_after": 0.1
+  },
+  {
+   "id": "l11",
+   "text": "They bounce back, and heat your soup.",
+   "picture": "The ribbon hits the plate on 'bounce' and swings back across the cavity. On 'soup' the bowl glows and puffs steam. The holes return to the sheet. The Pips sniff, one after another.",
+   "claims": [
+    "c6",
+    "c16"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l12",
+   "text": "But light waves are tiny. To them, that hole's huge.",
+   "picture": "The lens rolls back over one hole. On 'light' the oven lamp flares. On 'tiny' a hair-thin golden ripple wiggles toward the hole. On 'huge' the camera pushes in until the hole's rim nearly fills the lens, with empty space all around the ripple. Label: Not to scale.",
+   "claims": [
+    "c8",
+    "c9"
+   ],
+   "pause_after": 0.08
+  },
+  {
+   "id": "l13",
+   "text": "So light slips out, and you see your soup.",
+   "picture": "The golden ripple slides through on 'slips'. The lens swings away and rays burst out of every hole at once on 'out' (the single burst of the reel), only through the holes, never through the metal. The bowl turns into clear view on 'see'. The five Pips jump and cheer 2-4 frames apart.",
+   "claims": [
+    "c9"
+   ],
+   "pause_after": 0.23
+  },
+  {
+   "id": "l14",
+   "text": "A few microwaves still leak, usually far below the limit.",
+   "picture": "Door closed. A very faint blue haze shows just outside the centre of the sheet on 'leak' and fades within a finger's width, never a beam. Beside it a gauge with one marked line labelled Limit: the needle barely lifts on 'below'. No numbers on the gauge.",
+   "claims": [
+    "c11"
+   ],
+   "pause_after": 0.1
+  },
+  {
+   "id": "l15",
+   "text": "Door bent, or won't close firmly? Stop using it.",
+   "picture": "The oven is off: no waves, no lamp. On 'bent' one corner of the door bows out. On 'firmly' it swings a little and will not seat. On 'Stop' one Pip pulls the plug from the wall and the other four hold up crossed arms.",
+   "claims": [
+    "c15"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l16",
+   "text": "Metal for the waves. Holes for your eyes.",
+   "picture": "A sound oven again: door flat and closed, lamp on, bowl turning. One last ribbon bounces off inside on 'waves'. On 'Holes' the holes glint from the centre out; on 'eyes' the Pips shuffle back into their row and lean in, backs to us, in the exact pose and framing of frame 0.",
+   "claims": [
+    "c6",
+    "c9"
+   ],
+   "pause_after": 0,
+   "speed": 1.22
+  }
+ ],
+ "emph": {
+  "l1": [
+   "holes"
+  ],
+  "l2": [
+   "Light",
+   "none"
+  ],
+  "l3": [
+   "stopping"
+  ],
+  "l4": [
+   "through"
+  ],
+  "l5": [
+   "metal"
+  ],
+  "l6": [
+   "millimeter"
+  ],
+  "l7": [
+   "crest",
+   "twelve"
+  ],
+  "l8": [
+   "hundred"
+  ],
+  "l9": [
+   "keyhole"
+  ],
+  "l10": [
+   "solid"
+  ],
+  "l11": [
+   "bounce"
+  ],
+  "l12": [
+   "tiny",
+   "huge"
+  ],
+  "l13": [
+   "out",
+   "soup"
+  ],
+  "l14": [
+   "leak",
+   "below"
+  ],
+  "l15": [
+   "Stop"
+  ],
+  "l16": [
+   "Metal",
+   "eyes"
+  ]
+ }
+}

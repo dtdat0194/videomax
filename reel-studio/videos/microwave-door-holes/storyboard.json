@@ -1,0 +1,1251 @@
+{
+ "hero": "One closed microwave oven on a kitchen worktop. It never leaves the stage: it turns and becomes a cutaway where it stands, then closes again. Five small Pips on the ledge in front are the audience.",
+ "tail": 0.5,
+ "rules": [
+  "One scene owns each frame (pre/post 0). Joins are same-pose joins: first and last frame match the named pose to 0.02 units and 0.5 deg. Idle sway must be 0 at every edge, camera default (zoom 1, tx ty 0) at every edge.",
+  "Times are word cues. Seconds in the text are durations, or offsets from the named word ('+0.3').",
+  "Waves only while the door is closed: wave.glow must be 0 whenever oven.swing, oven.bend are not 0 or oven.power is 0.",
+  "The sky above the oven (px y 530-880) belongs to the giant words. No object, Pip or label goes above y = 0.75 while a giant is up.",
+  "Five Pips, always five, named P1..P5 from left to right. They react one after another, 2-4 frames (0.07-0.13 s) apart, in the order given. No two start a move on the same frame. No Pip rests over 1 s: blink, sway of the antenna or a shift of weight.",
+  "Microwave = blue #4F8FE6, wide, slow. Light = gold #FFC233, hair-thin. Never swap these colours.",
+  "Labels: kit.label, size 44, weight 700, white on a dark pill (bg rgba(22,23,26,.82), pad 16). Made by the scene, not by props. Pop in 0.12 s. Positions are world units of the pill centre."
+ ],
+ "poses": {
+  "units": "100 px = 1 unit, frame centre 0,0, y up. Oven-local: origin = centre of the footprint at the underside, +z = out through the door, x right, y up. 1 cm = 0.2 units on the oven, so 12 cm = 2.4.",
+  "OVEN-AT": "oven.position (0,-4.4,-4.2), scale 1, always (only the swap in s9 moves x). kitchen at (0,0,0), always.",
+  "FRONT": "OVEN-AT, rotation.y 0. cut 0, explode 0, glass 1, solid 0, edge 0, ripple 0, rays 0, haze 0, see 0, bend 0, swing 0, lamp 1, power 1, plug 1.",
+  "CUT": "OVEN-AT, rotation.y +70 deg (door faces right, sawn side faces us), cut 1, everything else as FRONT. Screen x of an oven-local point = 0.342x + 0.94z; the metal screen meets the wave at screen x 1.88.",
+  "SPIN": "Turntable angle in EVERY scene = 2*PI*3*t/S.duration, so the loop closes. Only the unplugged oven in s9 slows down.",
+  "ROW": "Feet on the ledge: y -5.2, z 2.5, s 0.62, x = P1 -3.9, P2 -2.45, P3 -1.0, P4 0.45, P5 1.9. rot, lean, squash, sway 0, arms 0.12.",
+  "ROW-HOME": "ROW, turn PI (backs to us), eyes open.",
+  "ROW-CUT": "ROW, turn P1 +0.9, P2 +0.7, P3 +0.3, P4 -0.5, P5 -0.9 (three-quarter faces, we see their eyes), eyes open.",
+  "ROW-LENS": "The Pips make room for the lens. P1 (-4.5,-5.2,3.1), P2 (-3.7,-5.2,2.7), P3 (-2.9,-5.2,3.1), P4 (-2.1,-5.2,2.7) right hand on the rim, P5 (4.5,-5.2,2.7) left hand on the rim. s 0.62. Turn P1-P4 +0.9, P5 -0.9.",
+  "LENS-HOLD": "lens.position (1.2,-2.6,1.85), scale 1. It stands on the ledge like a wheel. Nobody stands in front of it.",
+  "LENS-OFF": "lens.position (8.6,-2.6,1.85), out of frame right. Roll angle of the rim = -(x-1.2)/2.6 rad, contents stay upright.",
+  "WAVE-STRAIGHT": "wave is a child of oven. A (-2.6,3.1,-2.75), H (-2.6,3.1,2.9), B (-2.25,3.1,-2.75), amp 0.6. Length A to H = 5.65. Distance of the glass from A = 5.5 at explode 0, 4.0 at explode 1.",
+  "WAVE-FROZEN": "WAVE-STRAIGHT, head 5.65, len 5.5, glow 1. Crests then sit at oven-local z = -0.1 and +2.3, exactly 2.4 (12 cm) apart along the travel direction.",
+  "WAVE-VEE": "For the front view: A (-4.0,2.9,-2.6), H (-1.25,2.9,2.85), B (1.5,2.9,-2.6), amp 0.45. Comes from the back left, meets the screen in the middle, leaves to the back right at the same angle. Leg = 6.1.",
+  "WAVE-SOUP": "A (-2.85,4.45,-2.75), H (-2.05,2.95,2.9), B (-1.54,1.99,-0.7), amp 0.3. Bounces off the screen down into the bowl at equal angles. Legs 5.9 and 3.8.",
+  "WAVE-OFF": "glow 0 (object hidden).",
+  "TAPE-WAVE": "tape position (-0.98,-0.25,-1.79), rotation.y -20 deg, scale 1. Runs from crest to crest above the ribbon, parallel to the travel direction.",
+  "TAPE-BANNER": "tape position (-3.12,-4.85,2.9), rotation 0, scale 2.6 (6.24 long)."
+ },
+ "props": [
+  {
+   "id": "oven",
+   "what": "HERO. Rounded countertop microwave, 47 x 26.5 x 32 cm. Muted mint enamel (#A9CDBB), pale grey enamel cavity, dark door frame, one vertical bar handle. Invented brand 'MUMBLO' small on the control panel. No real brand, no readable clock digits (a soft amber bar is enough).",
+   "parts": [
+    "body shell: 9.4 wide, 5.3 tall including 0.2 feet, 6.4 deep (local x -4.7..4.7, y 0..5.3, z -3.2..3.2), corner radius 0.35",
+    "cavity: x -4.35..1.85, y 0.75..4.9, z -2.9..2.6, lamp in the ceiling at (-1.25,4.8,-1)",
+    "door: x -4.7..2.05, y 0.3..5.1, z 2.65..3.2, hinge line x -4.7, z 2.65. Window opening x -4.0..1.5, y 0.95..4.45. Handle at x 1.78, sticks out 0.35",
+    "three window layers, from inside to outside: inner glass z 2.75, METAL SCREEN z 2.92 (one flat dark-steel sheet 0.03 thick), outer glass z 3.12",
+    "screen holes: round, square grid 22 x 14, centres x = -1.25+(i-10.5)*0.25, y = 2.7+(j-6.5)*0.25, diameter 0.17. Alpha texture at 64 px per hole or better, or a real perforated shape; it must look like metal, not like a dot print",
+    "control panel: x 2.05..4.7, amber bar, 6 buttons, one dial, brand",
+    "section faces at local x = -2.9: shell, door frame, both glasses and the screen shown as clean sawn edges (light cream #F3EBDD for the shell, bright steel line for the screen, pale blue lines for the glass)",
+    "cord and plug: leaves the back right corner and ends at the socket, world (4.55,-4.1,0.6) in FRONT. Hide the cord when rotation.y or position.x is not 0",
+    "rays: one thin gold cone per hole (308, instanced), starting at the hole, direction = from point (-1.25,2.7,-6) through the hole, so they fan out toward us. Length 3.5 at rays 1, additive, fades to nothing at the tip. NEVER from metal",
+    "haze: soft blue disc radius 0.9 on the outer face of the screen, centre (-1.25,2.7,3.25)"
+   ],
+   "controls": [
+    "cut 0..1: a clipping plane travels from local x -4.75 to -2.9 and removes everything in front of it (shell, door and window layers together). Section faces fade in during the last 20%. The door stays seated in the body. Planes follow the oven's matrix: recompute them inside set(), scenes call set() after moving the oven",
+    "explode 0..1: ONLY the inner glass moves, 1.5 into the cavity (z 2.75 to 1.25). Door frame, screen and outer glass never move, so the door can never look open. Two thin guide lines join glass and door",
+    "glass 0..1: 1 normal, 0 = only the outline of both panes",
+    "glassRing {x,y,k 0..1}: pale ring spreading on the inner glass where the wave crosses it",
+    "edge 0..1: the sawn edge and rim of the metal screen light up white-blue",
+    "hit {x,y,k 0..1}: ring of light spreading over the screen from a point, drawn on both faces, r 0 to 1.6, gone at k 1",
+    "solid 0..1: holes close from the rim inward to a plain plate; at 1 a faint outline of every hole stays (12%)",
+    "ripple 0..1: holes brighten gold in a ring that travels from the window centre outward (0 and 1 = off)",
+    "rays 0..1: length and brightness of the rays",
+    "see 0..1: screen metal darkens and thins to 35% opacity, cavity light up, the bowl becomes clear",
+    "haze 0..1: at 1 opacity 0.18 only, edge fully soft, never a beam",
+    "lamp 0..1.6, power 0..1 (amber bar)",
+    "bend 0..1: top free corner of the door (x 2.05, y 5.1) bows out 0.7 along +z, smooth curve over the right third",
+    "swing 0..25: door angle in degrees round the hinge",
+    "plug 0..1: 1 in the socket, 0 pulled out 0.6 toward +z and hanging",
+    "dim 0..1: whole oven to 35% brightness"
+   ],
+   "exposes": "oven.cavity (Group, same coordinates as oven-local; soup and wave are added here), oven.holes (array of [x,y,z])",
+   "size_units": "Origin: centre of the footprint, underside. In FRONT it fills px x 80-1000, y 870-1390. Under 150k triangles."
+  },
+  {
+   "id": "soup",
+   "what": "Bowl of orange soup on a glass turntable. Cream bowl with one wide dark-blue stripe and a spoon-free rim; three green herb leaves and two swirls on the surface so that turning is visible.",
+   "parts": [
+    "turntable glass disc radius 1.6, 0.12 thick, on a 0.13 hub",
+    "bowl radius 1.2 at the rim, 1.1 tall",
+    "soup surface 0.15 below the rim, slightly domed",
+    "steam: 3 soft ribbons, up to 1.5 above the rim"
+   ],
+   "controls": [
+    "spin in radians",
+    "heat 0..1: surface glows warm from inside, small bubbles",
+    "steam 0..1 with time t passed in: height and opacity",
+    "still 0..1: 1 = no steam motion"
+   ],
+   "size_units": "Origin: bottom of the hub. Sits at oven-local (-1.25,0.75,-0.7): soup surface at local y 1.95, rim at 2.1, front edge of the disc at z 0.9."
+  },
+  {
+   "id": "wave",
+   "what": "The microwave as one wide blue ribbon with a round edge (a flat tube 0.34 wide across x, 0.10 thick), soft glow, slight transparency. An illustration, never a light beam.",
+   "parts": [
+    "ribbon, at least 160 segments",
+    "soft outer glow"
+   ],
+   "controls": [
+    "A, H, B: three points [x,y,z] in oven-local units; path = A to H, then H to B",
+    "head: distance travelled along the path by the front end; len: length of the visible piece behind it. Visible piece = max(0,head-len)..min(head, full path)",
+    "amp: height of a crest above the path. Displacement is always along y = amp*cos(2*PI*(s-head+0.6)/2.4), s = distance along the path. Wavelength is FIXED at 2.4 and not a control",
+    "glow 0..1 (0 = hidden); tint of a crest: crests 15% brighter than troughs",
+    "ends taper in width over 0.5, except an end that touches H (cut flat at the screen)"
+   ],
+   "size_units": "Origin = oven-local origin. Test: with WAVE-FROZEN two neighbouring crests are 2.4 apart in z. Nothing may be drawn beyond z = H.z."
+  },
+  {
+   "id": "lens",
+   "what": "Big round magnifier without handle, like a wheel: brushed steel rim with a rubber tyre, four small bolts so that rolling is visible. Inside it an enlarged piece of the screen on a plain dark blue-grey ground (#2A3038).",
+   "parts": [
+    "rim: outer radius 2.6, inner 2.35, 0.4 deep",
+    "glass: slight sheen, one highlight",
+    "view A: flat steel sheet with round holes, square grid, seen face-on",
+    "view B: the same sheet cut through the middle of one hole: an upright steel plate at x 0, 0.3 x hole size thick, gap in the middle = the hole, half round wall of the hole visible behind the cut",
+    "ruler: small steel scale with two end jaws",
+    "ripple: hair-thin gold wave lines",
+    "everything inside is clipped to radius 2.35 (24 clipping planes in a circle, or a radius test in the shader) and stays between 0.3 behind and 0.3 in front of the wheel centre in depth (worktop behind, Pips in front)"
+   ],
+   "controls": [
+    "roll in radians: rim and bolts only, contents stay upright",
+    "zoom 0..1: view A: hole diameter 0.17 to 1.6, pitch 0.25 to 2.35, one hole exactly in the centre. View B: gap 0.9 to 3.3",
+    "view 0..1: 0 = A, 1 = B; between: the sheet turns on its upright axis to its edge",
+    "ruler 0..1: jaws close on the left and right rim of the centre hole (x -0.8 and +0.8), snaps with overshoot. View A only",
+    "rimGlow 0..1: edge of the hole lights up",
+    "ripple {head -2.3..2.3, len, n 1..5, k 0..1}: gold waves travelling left to right, wavelength 0.16, height 0.06, lines 0.25 apart, all of them inside the gap"
+   ],
+   "size_units": "Origin: centre of the wheel, face toward +z. Outer diameter 5.2."
+  },
+  {
+   "id": "dream",
+   "what": "The comparison in a thought bubble: a striped beach ball and a small free-standing wooden door with a keyhole. Must not look like the oven.",
+   "parts": [
+    "bubble: one soft cloud-shaped plate 9.2 wide, 4.6 tall, z 0, fill #2B3350, solid pale outline 0.06 (not dashed), three small round bubbles overlapping its lower edge, the lowest at (-1.0,-2.1)",
+    "floor line at y -1.75",
+    "ball radius 1.15: white, red, blue and yellow panels, valve",
+    "door: 1.9 wide, 3.5 tall, 0.18 thick, warm oak with two panels and a simple frame, standing on the floor at (2.4,-1.75,1.0), rotation.y -50 deg so its face looks left and toward us",
+    "brass keyhole plate 0.5 x 0.8 in the middle of the door at y -0.5, hole 0.16 x 0.34, a little light shining through"
+   ],
+   "controls": [
+    "open 0..1: bubble grows from the small bubbles, with overshoot; ball and door scale with it",
+    "pop 0..1: plate bursts into 8 soft scraps that shrink to nothing in place; ball and door shrink with it",
+    "ball {x,y,z,roll,squash}: squash 0..1 = flattened along the door's normal to 55%, wider to match. Ball at the door = (1.52,-0.55,1.74), resting place (-0.9,-0.6,1.25)",
+    "keyGlow 0..1"
+   ],
+   "size_units": "Origin: centre of the plate. Used at world (0,-1.7,0), so it covers world y -4.0..0.6."
+  },
+  {
+   "id": "kitchen",
+   "what": "Everything that stands still or is handled: worktop, ledge, socket, tape measure, leak gauge. Warm dark walnut worktop, ledge in the same wood one tone lighter.",
+   "parts": [
+    "worktop: top face world y -4.4, x -5.6..5.6, z -9..1.5",
+    "ledge: a pulled-out board, top face world y -5.2, z 1.5..3.6, x -5.6..5.6, front face 0.5 tall with a light bevel",
+    "socket block 0.5 x 0.3 x 0.5 on the worktop at (4.55,-4.4,0.6)",
+    "soft contact shadow under the oven",
+    "tape: white steel tape, origin at its left end, runs along +x, 2.4 long at scale 1, 0.18 high, small yellow case at the left end, hook at the right end, 12 dark cm ticks, no digits",
+    "two small red flags for the crests, 0.45 tall",
+    "gauge: round-topped dial 2.3 wide, 2.2 tall, white face, one needle, one red mark at 75% of the arc, no digits"
+   ],
+   "controls": [
+    "tape.pull 0..1: length pulled out of the case (right end moves)",
+    "tape.dots 0..120: dark blue round holes on the tape, each 0.02 wide at scale 1 (1 mm where the tape is 12 cm), touching side by side from the left end; 1 = only the first one",
+    "tape.show 0..1",
+    "flagA, flagB {x,y,z,k 0..1}: pop up with overshoot",
+    "gauge.rise 0..1: stands up from behind the ledge at world (3.2,-4.4,0)",
+    "gauge.needle 0..1 of the arc, gauge.mark 0..1: red mark glows",
+    "shadow 0..1"
+   ],
+   "exposes": "kitchen.tape, kitchen.flags, kitchen.gauge as groups the scene can place in world units",
+   "size_units": "Origin: world 0,0,0. All static parts are already in place."
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "from": "start",
+   "to": [
+    "l3",
+    0
+   ],
+   "lines": [
+    "l1",
+    "l2"
+   ],
+   "props": [
+    "kitchen",
+    "oven",
+    "soup",
+    "wave"
+   ],
+   "enter": "HOME = FRONT + ROW-HOME + WAVE-OFF + SPIN. Also the last frame of the reel. Already full at t = 0: lamp on, bowl turning, holes clearly visible, five backs at the door.",
+   "action": [
+    {
+     "on": [
+      "l1",
+      0
+     ],
+     "do": "From t = 0 the Pips rock on their feet, sines starting at 0 with different speeds. Bowl turns"
+    },
+    {
+     "on": [
+      "l1",
+      "door"
+     ],
+     "do": "P3 points at the door (arm R 0.8), P2 and P4 turn their heads to P3, then back"
+    },
+    {
+     "on": [
+      "l1",
+      "holes"
+     ],
+     "do": "ripple 0 to 1 in 0.55 s from the window centre outward. Giant HOLES. Pips lean in: P3, P2, P4, P1, P5"
+    },
+    {
+     "on": [
+      "l2",
+      "Light"
+     ],
+     "do": "Lamp flares to 1.5. Gold points appear in all holes (rays 0.05)"
+    },
+    {
+     "on": [
+      "l2",
+      "out"
+     ],
+     "do": "rays 0.05 to 0.4 in 0.2 s, warm dots on the Pips. They throw an arm over their eyes and turn half to us, eyes shut: P3, P4, P2, P5, P1"
+    },
+    {
+     "on": [
+      "l2",
+      "Microwaves"
+     ],
+     "do": "rays to 0 in 0.2 s, lamp to 1. WAVE-VEE starts: head 0 to 6.1 in 0.5 s, len 4.5. At head 6.1 it meets the screen (+0.5): hit ring at (-1.25,2.9), camera shake 0.06, and it runs off to the back right. Pips duck (squash 0.45, eyes wide) at +0.35: P3, P2, P4, P1, P5"
+    },
+    {
+     "on": [
+      "l2",
+      "Almost"
+     ],
+     "do": "Second ribbon from the other side (swap A and B), meets the screen at +0.3, second ring. Camera zoom 1 to 1.1 on (-1.2,-2)"
+    },
+    {
+     "on": [
+      "l2",
+      "none"
+     ],
+     "do": "Ribbon is gone. Pips come up one by one and look at us, puzzled: P5, P1, P4, P2, P3. Camera back to default, done 0.1 s before the end"
+    }
+   ],
+   "exit": "FRONT + WAVE-OFF. Pips in ROW-CUT, eyes open.",
+   "transition": "Same picture continues in s2.",
+   "mascot": "Audience: point, lean in, shade their eyes, duck, peek",
+   "camera": "Default; 1.1 push from 'Almost', back before the end",
+   "labels": [],
+   "sound": [
+    "low oven hum under everything while power is 1",
+    "soft glassy run on holes",
+    "warm shimmer on out",
+    "two rubbery low hits on the screen",
+    "five tiny squeaks when they duck"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s2",
+   "from": [
+    "l3",
+    0
+   ],
+   "to": [
+    "l5",
+    0
+   ],
+   "lines": [
+    "l3",
+    "l4"
+   ],
+   "props": [
+    "kitchen",
+    "oven",
+    "soup",
+    "wave"
+   ],
+   "enter": "Same as s1 exit: FRONT + WAVE-OFF. Pips in ROW-CUT, eyes open.",
+   "action": [
+    {
+     "on": [
+      "l3",
+      0
+     ],
+     "do": "P3 hops from the ledge to the worktop, lands at (-1.0,-4.4,-0.5)"
+    },
+    {
+     "on": [
+      "l3",
+      "stopping"
+     ],
+     "do": "P3 presses its face to the window (turn PI, squash 0.1, both hands up on the glass, feet tiptoe). Others stretch toward the window: P2, P4, P1, P5. Camera 1.12 on (-1,-2.5)"
+    },
+    {
+     "on": [
+      "l3",
+      "them"
+     ],
+     "do": "P3 looks back at us, shrugs, hops back to its ROW place, landed 0.05 s before l4. Camera back to default"
+    },
+    {
+     "on": [
+      "l4",
+      0
+     ],
+     "do": "Oven turns in place 0 to 70 deg in 0.45 s while cut goes 0 to 1 (from 30% of the turn). Door stays shut. Pips turn their heads along with it: P1 to P5"
+    },
+    {
+     "on": [
+      "l4",
+      "glass"
+     ],
+     "do": "Inner glass slides out of the door into the cavity (explode 0 to 1, 0.3 s), flashes, then shakes 'no' 3 times by 0.05. Label GLASS. P4 wags a finger"
+    },
+    {
+     "on": [
+      "l4",
+      "Microwaves"
+     ],
+     "do": "WAVE-STRAIGHT starts at the back wall, len 4.5; reaches the glass (distance 4.0) exactly on 'through', constant speed"
+    },
+    {
+     "on": [
+      "l4",
+      "through"
+     ],
+     "do": "Ribbon crosses the glass without slowing. glassRing at the crossing, no kick of the pane. Giant THROUGH. P2 and P3 lean along with it"
+    },
+    {
+     "on": [
+      "l4",
+      "glass#2"
+     ],
+     "do": "Same speed: reaches the metal screen at +0.26, hit ring, turns back; glow to 0 by 0.08 s before the end. Pips jerk: P5, P4, P3, P2, P1"
+    }
+   ],
+   "exit": "CUT with explode 1, WAVE-OFF, ROW-CUT.",
+   "transition": "Same picture; the glass folds back in s3.",
+   "mascot": "P3 investigates at the window; P4 says no for the glass",
+   "camera": "1.12 push on l3, default from l4",
+   "labels": [
+    "Glass at (0.35,0.3,1.6), from 'glass' to 'Microwaves'",
+    "Illustration at (-2.9,0.3,1.6), from 'Microwaves' to the end"
+   ],
+   "sound": [
+    "wet little nose press",
+    "stone-on-wood turn",
+    "glass ping on glass and a softer one on through",
+    "no impact on the glass, only on the metal"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s3",
+   "from": [
+    "l5",
+    0
+   ],
+   "to": [
+    "l7",
+    0
+   ],
+   "lines": [
+    "l5",
+    "l6"
+   ],
+   "props": [
+    "kitchen",
+    "oven",
+    "soup",
+    "wave",
+    "lens"
+   ],
+   "enter": "Same as s2 exit: CUT with explode 1, WAVE-OFF, ROW-CUT. Lens at LENS-OFF, view 0, zoom 0, ruler 0.",
+   "action": [
+    {
+     "on": [
+      "l5",
+      0
+     ],
+     "do": "Glass slides home (explode 1 to 0, 0.25 s) and turns to an outline (glass 0)"
+    },
+    {
+     "on": [
+      "l5",
+      "thin"
+     ],
+     "do": "Edge line of the metal screen draws itself from bottom to top (edge 0 to 1, 0.25 s). New ribbon starts at the back wall, WAVE-STRAIGHT, len 4.5"
+    },
+    {
+     "on": [
+      "l5",
+      "metal"
+     ],
+     "do": "Whole sheet gleams. Giant METAL. P4 and P5 point at it"
+    },
+    {
+     "on": [
+      "l5",
+      "screen"
+     ],
+     "do": "Ribbon meets the screen exactly here: hit ring, bounces straight back, gone at +0.45. Pips shiver left-right from the ring: P5, P4, P3, P2, P1"
+    },
+    {
+     "on": [
+      "l6",
+      0
+     ],
+     "do": "Lens rolls in from the right, LENS-OFF to LENS-HOLD in 0.4 s, small rock-back at the end. P5 pushes it from behind: P5 first runs right along the front of the ledge (z 2.7) to x 4.5, its hands meet the wheel as it stops. P1 to P4 scurry left into ROW-LENS. edge to 0, glass to 1"
+    },
+    {
+     "on": [
+      "l6",
+      "Each"
+     ],
+     "do": "Lens zoom 0 to 1 in 0.5 s: hundreds of small holes become a few large ones. Label NOT TO SCALE appears with it"
+    },
+    {
+     "on": [
+      "l6",
+      "only"
+     ],
+     "do": "Centre hole's rim lights up (rimGlow). P4 stretches to look, P3 climbs on tiptoe"
+    },
+    {
+     "on": [
+      "l6",
+      "millimeter"
+     ],
+     "do": "Ruler snaps onto the centre hole. Giant 1 MM. Label about 1 mm. Pips blink one by one"
+    },
+    {
+     "on": [
+      "l6",
+      "millimeter"
+     ],
+     "do": "+0.4: P5 and P4 give the lens a shove, it rolls back to LENS-OFF in 0.3 s. Behind it the ribbon is already standing in the oven (WAVE-FROZEN, fades in behind the lens). Pips slide back to ROW-CUT"
+    }
+   ],
+   "exit": "CUT + WAVE-FROZEN + ROW-CUT. Lens at LENS-OFF.",
+   "transition": "The lens rolls away and uncovers the frozen wave.",
+   "mascot": "Shiver, roll the lens in, push it out",
+   "camera": "Slow push 1 to 1.05 on (0.8,-2.2) during l6, back with the lens leaving",
+   "labels": [
+    "Metal screen at (2.75,0.3,1.6), from 'metal' to l6",
+    "Not to scale at (1.2,-4.55,2.5), inside the lens at the bottom, from 'Each' until the lens leaves",
+    "about 1 mm at (1.2,-3.95,2.5), just under the ruler, from 'millimeter' until the lens leaves"
+   ],
+   "sound": [
+    "bright steel ring on screen",
+    "rolling rubber wheel in and out",
+    "zoom whirr",
+    "ruler click on millimeter"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s4",
+   "from": [
+    "l7",
+    0
+   ],
+   "to": [
+    "l9",
+    0
+   ],
+   "lines": [
+    "l7",
+    "l8"
+   ],
+   "props": [
+    "kitchen",
+    "oven",
+    "soup",
+    "wave"
+   ],
+   "enter": "Same as s3 exit: CUT + WAVE-FROZEN + ROW-CUT. Lens at LENS-OFF. Tape and flags hidden.",
+   "action": [
+    {
+     "on": [
+      "l7",
+      "crest"
+     ],
+     "do": "Flag A pops onto the crest at world (-0.98,-0.7,-1.79). Ribbon breathes only in brightness, it does not move. P1, P2 look up"
+    },
+    {
+     "on": [
+      "l7",
+      "crest#2"
+     ],
+     "do": "Flag B pops onto the next crest at world (1.27,-0.7,-0.97). P3, P4, P5 turn to it"
+    },
+    {
+     "on": [
+      "l7",
+      "these"
+     ],
+     "do": "A light runs along the ribbon from flag A to flag B, showing the direction of travel"
+    },
+    {
+     "on": [
+      "l7",
+      "about"
+     ],
+     "do": "Tape in TAPE-WAVE, pull 0 to 1 from crest to crest, lands on 'centimeters'. Giant 12 CM comes on 'twelve'"
+    },
+    {
+     "on": [
+      "l7",
+      "centimeters"
+     ],
+     "do": "Hook clicks on flag B, both flags wag. Label about 12 cm. P2 and P4 jump"
+    },
+    {
+     "on": [
+      "l8",
+      0
+     ],
+     "do": "Oven dims (dim 1), flags and label go. Tape flies out of the oven, arc over the worktop, TAPE-WAVE to TAPE-BANNER in 0.4 s, still the same 12 cm. P1 and P5 run to x -3.75 and 3.75 and catch its ends (z 2.5). P2, P3, P4 stand behind it at z 2.2, eyes above the tape. Camera 1.1 on (0,-2.4)"
+    },
+    {
+     "on": [
+      "l8",
+      "a"
+     ],
+     "do": "ONE dark dot lands on the left end of the tape (tape.dots 1) with a pulsing ring of radius 0.3 round it. Labels one hole and Same scale. P2 bends down and squints at it"
+    },
+    {
+     "on": [
+      "l8",
+      "hundred"
+     ],
+     "do": "Dots run along the tape, 1 to 120, done on the word 'hole', slow start then fast. P2, P3, P4 follow with their heads, left to right"
+    },
+    {
+     "on": [
+      "l8",
+      "hole"
+     ],
+     "do": "Last dot reaches the right end: tape full. P3 falls on its bottom, eyes wide"
+    },
+    {
+     "on": [
+      "l8",
+      "hole"
+     ],
+     "do": "+0.22: tape snaps back into its case and shrinks away at P1, wave glow to 0, oven dim to 0, camera to default, Pips back to ROW-CUT"
+    }
+   ],
+   "exit": "CUT + WAVE-OFF + ROW-CUT. No tape, no flags.",
+   "transition": "The dimmed oven lights up again; a thought starts over P3.",
+   "mascot": "Two hold the tape, three count the dots",
+   "camera": "Default on l7; 1.1 on (0,-2.4) during l8",
+   "labels": [
+    "about 12 cm at (0.15,0.35,1.6), from 'centimeters' to l8",
+    "one hole at (-2.6,-3.35,3.0) with a thin line down to the dot, from 'a' (third word)",
+    "Same scale at (2.2,-3.35,3.0), from 'a' (third word)"
+   ],
+   "sound": [
+    "two flag pops, second higher",
+    "tape zip and click",
+    "tick run that speeds up with the dots",
+    "tape snap back"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s5",
+   "from": [
+    "l9",
+    0
+   ],
+   "to": [
+    "l10",
+    0
+   ],
+   "lines": [
+    "l9"
+   ],
+   "props": [
+    "kitchen",
+    "oven",
+    "soup",
+    "dream"
+   ],
+   "enter": "Same as s4 exit: CUT + WAVE-OFF + ROW-CUT. No tape, no flags. dream at (0,-1.7,0), open 0.",
+   "action": [
+    {
+     "on": [
+      "l9",
+      0
+     ],
+     "do": "Three small bubbles rise from P3's head, the cloud opens over the oven (open 0 to 1, 0.25 s), ball at rest left of the middle, wooden door right. Oven dim 1. Label JUST A COMPARISON from the first frame of the open cloud. P3 hops up into it, feet at world (-2.7,-3.45,1.25)"
+    },
+    {
+     "on": [
+      "l9",
+      "pushing"
+     ],
+     "do": "P3 puts both hands on the ball and leans (lean -0.3), the ball starts to roll to the door, slow"
+    },
+    {
+     "on": [
+      "l9",
+      "ball"
+     ],
+     "do": "keyGlow pulses: the keyhole is seen next to the huge ball. P1, P2, P4, P5 cheer P3 on, one after another"
+    },
+    {
+     "on": [
+      "l9",
+      "keyhole"
+     ],
+     "do": "Ball hits the keyhole: squash 0 to 1 in 0.1 s, P3's feet slip. Giant KEYHOLE"
+    },
+    {
+     "on": [
+      "l9",
+      "keyhole"
+     ],
+     "do": "+0.22: ball springs back, rolls left over P3 (P3 squash 0.7, pops up dizzy)"
+    },
+    {
+     "on": [
+      "l9",
+      "keyhole"
+     ],
+     "do": "+0.48: the cloud pops (pop 0 to 1 in 0.15 s), P3 drops back onto its ledge place with a squash, others flinch. dim to 0"
+    }
+   ],
+   "exit": "CUT + WAVE-OFF + ROW-CUT. dream gone.",
+   "transition": "The cloud pops and the oven is still standing there.",
+   "mascot": "P3 pushes and gets rolled over, four cheer",
+   "camera": "Locked. 0.06 shake at the squash",
+   "labels": [
+    "Just a comparison at (0,-3.72,2.0), inside the cloud at the bottom"
+   ],
+   "sound": [
+    "bubble pops rising",
+    "rubber squeak while pushing",
+    "boing on keyhole",
+    "one round pop"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s6",
+   "from": [
+    "l10",
+    0
+   ],
+   "to": [
+    "l12",
+    0
+   ],
+   "lines": [
+    "l10",
+    "l11"
+   ],
+   "props": [
+    "kitchen",
+    "oven",
+    "soup",
+    "wave"
+   ],
+   "enter": "Same as s5 exit: CUT + WAVE-OFF + ROW-CUT. dream gone.",
+   "action": [
+    {
+     "on": [
+      "l10",
+      0
+     ],
+     "do": "Oven turns 70 to 56 deg in 0.4 s, so the perforated sheet shows more of its face beside the sawn side. P3 shakes itself, others look at the oven"
+    },
+    {
+     "on": [
+      "l10",
+      "those"
+     ],
+     "do": "WAVE-STRAIGHT, len 4.5, sets off from the back wall, constant speed, to arrive on 'screen'"
+    },
+    {
+     "on": [
+      "l10",
+      "screen"
+     ],
+     "do": "It meets the screen, hit ring, bounces. Gone at +0.45"
+    },
+    {
+     "on": [
+      "l10",
+      "almost"
+     ],
+     "do": "Holes start to close from their rims inward, from the middle of the sheet outward"
+    },
+    {
+     "on": [
+      "l10",
+      "solid"
+     ],
+     "do": "solid = 1: a plain plate with faint ghosts of the holes. Giant SOLID. P5, who left on 'almost' (jump over the worktop edge), lands right at the door face, (3.7,-4.4,-2.7), turn -2.16, and raps on it"
+    },
+    {
+     "on": [
+      "l10",
+      "metal"
+     ],
+     "do": "Second ribbon meets the plate: louder ring, edge flash 1 to 0. P5 is rattled and hops back to ROW, there by 'heat'"
+    },
+    {
+     "on": [
+      "l11",
+      "bounce"
+     ],
+     "do": "Third ribbon, WAVE-SOUP, len 3.2: meets the screen exactly here, ring"
+    },
+    {
+     "on": [
+      "l11",
+      "back"
+     ],
+     "do": "It runs down into the bowl, glow to 0 as it sinks in (reaches the soup on 'heat'). Oven turns 56 to 70. Holes open again (solid 1 to 0)"
+    },
+    {
+     "on": [
+      "l11",
+      "heat"
+     ],
+     "do": "Soup lights up from inside, heat 0 to 1, bubbles"
+    },
+    {
+     "on": [
+      "l11",
+      "soup"
+     ],
+     "do": "Steam 0 to 1. Giant SOUP. Pips sniff, chin up, eyes happy: P4, P3, P5, P2, P1"
+    }
+   ],
+   "exit": "CUT + WAVE-OFF + ROW-CUT with eyes happy. soup heat 1, steam 1 (they stay 1 until s9's unplugging).",
+   "transition": "Steam keeps rising while the oven turns back in s7.",
+   "mascot": "P5 tests the plate, all sniff the soup",
+   "camera": "Slow push 1 to 1.05 on l10, default before the end",
+   "labels": [
+    "Illustration at (-2.9,0.3,1.6), whole l10"
+   ],
+   "sound": [
+    "three steel rings, the one on metal biggest",
+    "holes closing: quick zip",
+    "knock-knock",
+    "soup bubbling, soft sniffs"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s7",
+   "from": [
+    "l12",
+    0
+   ],
+   "to": [
+    "l14",
+    0
+   ],
+   "lines": [
+    "l12",
+    "l13"
+   ],
+   "props": [
+    "kitchen",
+    "oven",
+    "soup",
+    "lens"
+   ],
+   "enter": "Same as s6 exit: CUT + WAVE-OFF + ROW-CUT with eyes happy. soup heat 1, steam 1 (they stay 1 until s9's unplugging). Lens at LENS-OFF, view 1, zoom 0, ruler 0.",
+   "action": [
+    {
+     "on": [
+      "l12",
+      0
+     ],
+     "do": "Oven turns 70 to 0 deg and closes (cut 1 to 0) in 0.4 s. At the same time the lens rolls in, LENS-OFF to LENS-HOLD, pushed by P5. P1 to P4 into ROW-LENS"
+    },
+    {
+     "on": [
+      "l12",
+      "waves"
+     ],
+     "do": "Lens stands. In it: the sheet cut through one hole. Lamp flares to 1.5, warm light on the left inside the lens. Labels"
+    },
+    {
+     "on": [
+      "l12",
+      "tiny"
+     ],
+     "do": "One gold ripple, hair-thin, wiggles in from the left (n 1, head -2.3 to -0.6, slow). Pips squeeze their eyes to see it: P4, P3, P2, P1, P5"
+    },
+    {
+     "on": [
+      "l12",
+      "that"
+     ],
+     "do": "rimGlow: both edges of the hole light up, ripple waits in front, wiggling. P4 points at the gap"
+    },
+    {
+     "on": [
+      "l12",
+      "huge"
+     ],
+     "do": "Lens zoom 0 to 1, starts 0.2 s before the word, done on it with overshoot: the hole is now far taller than the ripple. Giant HUGE. Pips lean back with wide eyes. Camera 1.08 on (1.2,-2.6)"
+    },
+    {
+     "on": [
+      "l13",
+      "light"
+     ],
+     "do": "Four more ripples join (n 1 to 5), lined up with lots of room above and below"
+    },
+    {
+     "on": [
+      "l13",
+      "slips"
+     ],
+     "do": "All slide through the gap untouched, head to 2.3 in 0.28 s"
+    },
+    {
+     "on": [
+      "l13",
+      "out"
+     ],
+     "do": "THE BURST: rays 0 to 1 in 0.12 s out of every hole at once. In the same moment the lens rolls off to LENS-OFF (0.3 s), camera to default. Warm light sweeps over the Pips"
+    },
+    {
+     "on": [
+      "l13",
+      "see"
+     ],
+     "do": "rays fall to 0.15, see 0 to 1: the bowl turns clear behind the screen. Camera 1.12 on (-1.2,-2)"
+    },
+    {
+     "on": [
+      "l13",
+      "soup"
+     ],
+     "do": "Steam curls. Pips jump and cheer with both arms: P3, P4, P2, P5, P1. rays to 0, see to 0, camera default during the last 0.25 s. They land in ROW-HOME places"
+    }
+   ],
+   "exit": "FRONT + WAVE-OFF + ROW-HOME, lens at LENS-OFF, soup heat 1, steam 1.",
+   "transition": "Same picture continues in s8.",
+   "mascot": "Roll the lens, search for the tiny wave, cheer in the light",
+   "camera": "1.08 on the lens, default at the burst, 1.12 on the bowl, default",
+   "labels": [
+    "Light wave at (-0.1,-1.35,2.5), from 'waves' to 'huge'",
+    "Not to scale at (1.2,-4.55,2.5), inside the lens, as long as the lens is there"
+   ],
+   "sound": [
+    "wheel roll",
+    "very high fine trill for the ripple",
+    "deep widening whoosh on huge",
+    "bright chord and sparkle on out (the biggest sound of the reel)",
+    "small cheers"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s8",
+   "from": [
+    "l14",
+    0
+   ],
+   "to": [
+    "l15",
+    0
+   ],
+   "lines": [
+    "l14"
+   ],
+   "props": [
+    "kitchen",
+    "oven",
+    "soup",
+    "wave"
+   ],
+   "enter": "Same as s7 exit: FRONT + WAVE-OFF + ROW-HOME, lens at LENS-OFF, soup heat 1, steam 1.",
+   "action": [
+    {
+     "on": [
+      "l14",
+      "few"
+     ],
+     "do": "WAVE-VEE inside, head 0 to 6.1 in 0.45 s, hit ring on the screen, runs off"
+    },
+    {
+     "on": [
+      "l14",
+      "still"
+     ],
+     "do": "Second ribbon from the other side, hit at +0.25. Pips turn round to us with a raised finger: P2, P4"
+    },
+    {
+     "on": [
+      "l14",
+      "leak"
+     ],
+     "do": "haze 0 to 1 in 0.25 s on the centre of the screen: barely there, soft, hugging the window. Label tiny leak. P3 leans toward it, head tilted, calm"
+    },
+    {
+     "on": [
+      "l14",
+      "usually"
+     ],
+     "do": "Gauge stands up on the worktop right (rise 0 to 1, overshoot). P5 presents it with one arm. Needle on 0"
+    },
+    {
+     "on": [
+      "l14",
+      "below"
+     ],
+     "do": "Needle lifts to 0.02 with a clear quiver and stays. Red mark far above it"
+    },
+    {
+     "on": [
+      "l14",
+      "limit"
+     ],
+     "do": "Red mark glows, label Limit. haze fades to 0. Pips nod, relaxed: P5, P4, P3, P2, P1. Gauge sinks away in the last 0.2 s"
+    }
+   ],
+   "exit": "FRONT + WAVE-OFF + ROW-HOME, soup heat 1, steam 1. No gauge, haze 0.",
+   "transition": "Same picture; the lamp goes out in s9.",
+   "mascot": "P3 inspects, P5 shows the gauge, all nod",
+   "camera": "1.08 on (0,-2.4) from 'leak', back in the last 0.25 s",
+   "labels": [
+    "tiny leak at (-1.25,-0.3,0.5), from 'leak' to 'limit'",
+    "Limit at (4.0,-1.75,0.6), next to the red mark, from 'usually'"
+   ],
+   "sound": [
+    "two soft hits",
+    "faint airy hiss, very quiet",
+    "gauge pop, single tick of the needle"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s9",
+   "from": [
+    "l15",
+    0
+   ],
+   "to": "end",
+   "lines": [
+    "l15",
+    "l16"
+   ],
+   "props": [
+    "kitchen",
+    "oven x2",
+    "soup x2",
+    "wave"
+   ],
+   "enter": "Same as s8 exit: FRONT + WAVE-OFF + ROW-HOME, soup heat 1, steam 1. No gauge, haze 0. Second oven (sound, identical) waits at x +11.",
+   "action": [
+    {
+     "on": [
+      "l15",
+      0
+     ],
+     "do": "Lamp, amber bar, steam and turntable of this oven go out and stop in 0.2 s. No waves anywhere. Pips freeze for 0.1 s, then turn to us"
+    },
+    {
+     "on": [
+      "l15",
+      "bent"
+     ],
+     "do": "bend 0 to 1 with a creak: the top right corner of the door bows out. Pips recoil: P5, P4, P3, P2, P1"
+    },
+    {
+     "on": [
+      "l15",
+      "close"
+     ],
+     "do": "Door swings out (swing 0 to 16 deg)"
+    },
+    {
+     "on": [
+      "l15",
+      "firmly"
+     ],
+     "do": "Door falls back, bumps, springs open again and stays at 7 deg: it will not seat"
+    },
+    {
+     "on": [
+      "l15",
+      "Stop"
+     ],
+     "do": "P5, already on the worktop at (4.0,-4.4,0.9) since 'firmly', rips the plug out (plug 1 to 0). Giant STOP in red. P1 to P4 face us with arms crossed in front of the chest (both hands aimed at the opposite side), shaking heads, 2 frames apart"
+    },
+    {
+     "on": [
+      "l15",
+      "it"
+     ],
+     "do": "P5 hops down to its place. From +0.1: the broken oven slides out to the left (x 0 to -11) and a NEW, sound one slides in from the right (x 11 to 0), pushed along in 0.4 s, lands on 'Metal' with a small stop. Its lamp and amber bar are on, plug 1"
+    },
+    {
+     "on": [
+      "l16",
+      "waves"
+     ],
+     "do": "WAVE-VEE in the new oven, set off 0.1 s after 'Metal' (the oven stands still by then), meets the closed screen exactly here, hit ring, runs off and is gone by 'Holes'"
+    },
+    {
+     "on": [
+      "l16",
+      "Holes"
+     ],
+     "do": "ripple 0 to 1 from the centre outward, lamp 1.2 to 1"
+    },
+    {
+     "on": [
+      "l16",
+      "eyes"
+     ],
+     "do": "Small gold glow on the Pips (rays 0.12, then 0). They shuffle round, backs to us, lean to the window: P3, P2, P4, P1, P5"
+    },
+    {
+     "on": [
+      "l16",
+      "end"
+     ],
+     "do": "Lean and sway settle to exactly HOME on the last frame"
+    }
+   ],
+   "exit": "HOME, the pose of frame 0: FRONT + ROW-HOME + WAVE-OFF + SPIN. New soup: heat 0, steam 0.",
+   "transition": "Loops into s1.",
+   "mascot": "P5 pulls the plug, four refuse, then all lean in again",
+   "camera": "Default. 0.05 shake when the new oven stops",
+   "labels": [],
+   "sound": [
+    "oven hum winds down on Door, back on Metal",
+    "metal creak",
+    "two dull door bumps, no click",
+    "plug pop",
+    "sliding wood, thump",
+    "one soft steel ring, then the glassy run from s1"
+   ],
+   "pre": 0,
+   "post": 0
+  }
+ ],
+ "giants": [
+  {
+   "on": [
+    "l1",
+    "holes"
+   ],
+   "text": "HOLES",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l2",
+    0
+   ],
+   "offset": 0.05,
+   "keep": true
+  },
+  {
+   "on": [
+    "l4",
+    "through"
+   ],
+   "text": "THROUGH",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l5",
+    0
+   ],
+   "offset": 0
+  },
+  {
+   "on": [
+    "l5",
+    "metal"
+   ],
+   "text": "METAL",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l6",
+    0
+   ],
+   "offset": -0.05
+  },
+  {
+   "on": [
+    "l6",
+    "millimeter"
+   ],
+   "text": "1 MM",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l7",
+    0
+   ],
+   "offset": 0,
+   "keep": true
+  },
+  {
+   "on": [
+    "l7",
+    "twelve"
+   ],
+   "text": "12 CM",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l8",
+    0
+   ],
+   "offset": -0.1,
+   "keep": true
+  },
+  {
+   "on": [
+    "l8",
+    "hundred"
+   ],
+   "text": "100X",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l9",
+    0
+   ],
+   "offset": 0,
+   "keep": true
+  },
+  {
+   "on": [
+    "l9",
+    "keyhole"
+   ],
+   "text": "KEYHOLE",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l10",
+    0
+   ],
+   "offset": 0
+  },
+  {
+   "on": [
+    "l10",
+    "solid"
+   ],
+   "text": "SOLID",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l11",
+    0
+   ],
+   "offset": -0.05
+  },
+  {
+   "on": [
+    "l11",
+    "soup"
+   ],
+   "text": "SOUP",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l12",
+    0
+   ],
+   "offset": 0.12
+  },
+  {
+   "on": [
+    "l12",
+    "huge"
+   ],
+   "text": "HUGE",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l13",
+    0
+   ],
+   "offset": 0.1
+  },
+  {
+   "on": [
+    "l15",
+    "Stop"
+   ],
+   "text": "STOP",
+   "base": 880,
+   "cap": 330,
+   "x": 540,
+   "to": [
+    "l16",
+    0
+   ],
+   "offset": -0.3,
+   "color": "#FF5A4F",
+   "foot": "#8A2F29"
+  }
+ ],
+ "ownership": {
+  "animator A": "s9, s1, s2 (front view, loop, turn into the cutaway, two-oven swap)",
+  "animator B": "s3, s4, s7 (everything with the lens and the tape)",
+  "animator C": "s5, s6, s8 (comparison, solid plate, leak)",
+  "shared props": "Each scene builds its own copies with S.prop(). Nobody edits a prop file: ask the modeler. Oven, soup, kitchen are in every scene; wave is not in s5 and s7. Lens lives only in s3 and s7 (one animator) and is out of frame at every edge. Tape and flags only in s4, gauge only in s8, dream only in s5.",
+  "edges": "At every edge only oven, soup, kitchen and five Pips are visible, plus the frozen wave at s3/s4 and the spread glass at s2/s3. Soup heat and steam: 0 in s1-s5, rise in s6, 1 in s7-s8, cut off in s9."
+ },
+ "notes": [
+  "Holes on the oven are drawn about 8 times too large (0.17 units = 8.5 mm) so that a phone shows them. Say so in the post caption; the enlarged lens views carry 'Not to scale' on screen. The s4 tape is true: 1 mm dots on a 12 cm tape.",
+  "120 dots fit on the tape because 12 cm / 1 mm = 120. The voice says 'about a hundred' because holes vary (c4). Do not print a number.",
+  "The 12 cm is measured along the travel direction only. Ribbon height, width and colour are illustration choices. Real fields inside an oven form a standing pattern; single travelling ribbons are a simplification.",
+  "The cutaway saws through oven and door together while the door stays seated. Only the inner glass moves, and inward, so no picture shows waves with a door that looks open.",
+  "The waves pass the glass and turn back at the metal, never at the glass, and never pile up in the holes.",
+  "The leak is drawn faint and close to the window (18% opacity). Needle at 2% of the arc with the limit at 75%: about 3% of the limit, the top of the average found in tests (1 to 3%). Make it noticeable with a quiver, not a larger reading.",
+  "Damaged door: lamp off, no waves, plug pulled. A different, sound oven replaces it, so nobody reads it as 'repaired itself'.",
+  "Writer's wishes changed: brand is an invented one (MUMBLO) instead of none; thought bubble has a solid outline, not dashed, to stay apart from the foil reel; the 12 cm strip is held up by two Pips instead of lying flat, and holes fill it one by one.",
+  "Skipped giants on purpose: l2 (two opposite ideas in 2 s), l8 (camera push fills the sky), l14 (a giant LEAK would say the opposite of the sentence).",
+  "Crossed arms, hands on glass or rim: aim the arms with a reach helper like pipRig in battery-bounce-v2/scenes/s1.js. Copy it into your own scene, do not import across reels."
+ ]
+}

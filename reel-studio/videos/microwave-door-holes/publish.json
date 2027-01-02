@@ -1,0 +1,52 @@
+{
+ "caption": "Why don't microwaves pour out of a door full of holes?\n\nThe holes are about 1 mm wide. The waves are about 12 cm from crest to crest. To waves that long, the metal screen acts almost like solid metal, so they bounce back inside. Light waves are far smaller than the holes, so light gets out and you can see your soup.\n\nThe glass isn't what stops them. The metal screen is.\n\nAlmost all is not all: a tiny bit still leaks, usually far below the limit.\nThe limit: US rules allow at most 5 mW/cm² at about 5 cm from the oven's surface, over the oven's life.\n\nDoor bent, broken or not closing firmly? Stop using it. Don't poke the screen or tamper with the latch.\nThe holes are drawn larger than life, and the wave colors are an illustration. Real hole size varies by oven.\n\nSources: HyperPhysics (Georgia State University), University of Illinois Physics Van, FDA, 21 CFR 1030.10, Health Canada, BfS, NASA.\n\nSend this to someone who watches their soup go round.\n\n#microwave #physics #science #howthingswork #stem",
+ "cover_time": 1.6,
+ "cover_text": "HOLES",
+ "alt_text": "A mint-green microwave oven on a wooden counter, its door window covered by a metal screen full of round holes that glow in a ring. The word HOLES stands behind the oven. Five small yellow mascots stand in a row in front, looking in at the door.",
+ "hashtags": [
+  "#microwave",
+  "#physics",
+  "#science",
+  "#howthingswork",
+  "#stem"
+ ],
+ "sources": [
+  {
+   "name": "HyperPhysics, Georgia State University",
+   "url": "https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html"
+  },
+  {
+   "name": "University of Illinois Physics Van",
+   "url": "https://van.physics.illinois.edu/ask/listing/12217"
+  },
+  {
+   "name": "FDA, Microwave Oven Radiation",
+   "url": "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-oven-radiation"
+  },
+  {
+   "name": "21 CFR 1030.10 (Cornell LII)",
+   "url": "https://www.law.cornell.edu/cfr/text/21/1030.10"
+  },
+  {
+   "name": "Health Canada, microwave oven leakage survey, 2000",
+   "url": "https://www.canada.ca/en/health-canada/services/environmental-workplace-health/reports-publications/radiation/radiation-leakage-before-sale-used-microwave-ovens-health-canada-2000.html"
+  },
+  {
+   "name": "BfS (German Federal Office for Radiation Protection)",
+   "url": "https://www.bfs.de/EN/topics/emf/hff/sources/microwave/microwave.html"
+  },
+  {
+   "name": "NASA, Visible Light",
+   "url": "https://science.nasa.gov/ems/09_visiblelight/"
+  }
+ ],
+ "ai_label": true,
+ "checks_before_posting": [
+  "Listen to the whole reel on a phone (nobody in the studio can hear).",
+  "Turn on Instagram's AI label (the voice is synthetic).",
+  "Render the cover again at 1.6 s after the last picture fixes: HOLES must be sharp and the holes lit. Check the 3:4 grid preview.",
+  "The oven carries the made-up name MUMBLO. Confirm it is not a real appliance brand; research.json asks for no brand on the oven.",
+  "Open 21 CFR 1030.10 and confirm the limit line: 5 mW/cm2 at about 5 cm, over the oven's life. It was read at Cornell LII, not on eCFR.",
+  "Watch the full video once at normal speed (the publisher looked at still frames only)."
+ ]
+}

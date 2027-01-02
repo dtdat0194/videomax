@@ -41,7 +41,7 @@ async function boot() {
     const st = stage.render(t, n, 0.5 / style.canvas.fps, upd); stage.resetCam();
     g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(gl, 0, 0); g.setTransform(scale, 0, 0, scale, 0, 0);
     for (const s of scenes) if (t >= s.a && t < s.b && s.api.hud) { g.save(); g.fillText = (x, ...a) => CanvasRenderingContext2D.prototype.fillText.call(g, tr(x), ...a); s.api.hud(g, t); delete g.fillText; g.restore(); }
-    if (q.get('captions') !== '0') drawCaptions(g, t, shown, style.caption); return st;
+    if (q.get('captions') !== '0') drawCaptions(g, t, shown, style.caption, sb.shade); return st;
   };
   window.__frame = async (t, n, type = 'image/jpeg', quality = .97) => { window.__draw(t, n); const b = await new Promise(r => out.toBlob(r, type, quality)); const u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); };
   if (q.get('play')) { const a = new Audio(`${V}/voice/mix.wav`); a.controls = true; document.body.append(a); out.style.height = '92vh'; (function f() { window.__draw(a.currentTime, 1); requestAnimationFrame(f); })(); }
