@@ -1,0 +1,251 @@
+{
+ "style": "midnight",
+ "voice": "am_fenrir",
+ "speed": 1.25,
+ "say": {},
+ "hooks": [
+  {
+   "text": "A fresh battery lands with a thud. A used one bounces.",
+   "pattern": "two states, opposite results",
+   "score": 98
+  },
+  {
+   "text": "This battery looks brand new. The bounce says it isn't.",
+   "pattern": "same thing, two faces",
+   "score": 92
+  },
+  {
+   "text": "Drop a battery and listen. A thud means fresh. A bounce means used.",
+   "pattern": "small input, big tell",
+   "score": 90
+  },
+  {
+   "text": "A drained battery should be the lazy one. It's the one that jumps.",
+   "pattern": "it should fail, but does not",
+   "score": 88
+  },
+  {
+   "text": "A battery gets bouncier as it runs down, and levels off around half charge.",
+   "pattern": "a law looks broken",
+   "score": 83
+  }
+ ],
+ "lines": [
+  {
+   "id": "l1",
+   "text": "A fresh battery lands with a thud.",
+   "picture": "Frame 0: Pip holds two identical AAs at the same height, about 5 cm up, button up, both cans marked ALKALINE, all swaying slightly. Left is released about 0.1 s before 'thud', lands on its flat end on 'thud', stays standing with a tiny hop.",
+   "claims": [
+    "c1",
+    "c2",
+    "c13"
+   ],
+   "pause_after": 0.12,
+   "speed": 1.15
+  },
+  {
+   "id": "l2",
+   "text": "A used one bounces.",
+   "picture": "Same framing, same mark. Pip leans toward the right cell on 'used', lets go about 0.1 s before 'bounces' from the same 5 cm. It hits and springs straight up on 'bounces', about eight times higher than the left hop, then smaller hops. Pip is popped into the air.",
+   "claims": [
+    "c1",
+    "c12"
+   ],
+   "pause_after": 0.28,
+   "speed": 1.15
+  },
+  {
+   "id": "l3",
+   "text": "Same size. Same shape. So what changed?",
+   "picture": "The two cells slide together: tops line up on 'size', outlines overlap on 'shape', then they part on 'changed' and Pip looks from one to the other.",
+   "claims": [
+    "c3"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l4",
+   "text": "Shrink down, and step inside.",
+   "picture": "Pip shrinks on 'Shrink'. A clean slice of the fresh can lifts away by itself (diagram, no tool) and the camera follows Pip through the gap on 'inside'.",
+   "claims": [],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l5",
+   "text": "In the middle of an alkaline battery is a thick gel, packed with zinc grains.",
+   "picture": "Cross-section: can, dark ring and sleeve fade back. Pip presses the core on 'gel': it dents and lights up, thin brass pin visible in it. Loose grey grains pop into view on 'zinc grains'. Label: Illustration, not to scale.",
+   "claims": [
+    "c2",
+    "c4",
+    "c5"
+   ],
+   "pause_after": 0.18
+  },
+  {
+   "id": "l6",
+   "text": "So a fresh one lands a bit like a beanbag.",
+   "picture": "Fresh can is whole again and turns see-through. Pip drops a beanbag beside it from the same 5 cm. Both land together on 'beanbag'; the bag slumps, the cell stays put.",
+   "claims": [
+    "c7"
+   ],
+   "pause_after": 0.12
+  },
+  {
+   "id": "l7",
+   "text": "The grains slide, and help soak up the hit. Thud.",
+   "picture": "Slow motion, can whole and see-through: a ring of light (the hit) rises from the flat end, grains slide past each other on 'slide', the ring fades on 'soak up'. Real speed for 'Thud': cell stops.",
+   "claims": [
+    "c7",
+    "c1"
+   ],
+   "pause_after": 0.25,
+   "sentence_pause": 0.25
+  },
+  {
+   "id": "l8",
+   "text": "But as it drains, the zinc turns into zinc oxide.",
+   "picture": "Charge gauge beside the cell falls on 'drains'. On 'oxide' the first grains, next to the sleeve, grow pale shells. Label: Magnified, illustration.",
+   "claims": [
+    "c6",
+    "c14"
+   ],
+   "pause_after": 0.12
+  },
+  {
+   "id": "l9",
+   "text": "It starts at the outer edge, and works inward.",
+   "picture": "Top view of the round core: a pale ring appears on 'edge', then closes in toward the pin on 'inward', chasing Pip.",
+   "claims": [
+    "c6"
+   ],
+   "pause_after": 0.1
+  },
+  {
+   "id": "l10",
+   "text": "And it builds tiny bridges, grain to grain.",
+   "picture": "Close-up: short pale necks snap across the gaps, one on 'bridges', one on each 'grain'. Pip walks over one.",
+   "claims": [
+    "c8"
+   ],
+   "pause_after": 0.08
+  },
+  {
+   "id": "l11",
+   "text": "Until those loose grains lock into one stiff block.",
+   "picture": "Necks join everywhere. Grains jiggle on 'loose', freeze together on 'lock', Pip knocks on the connected core on 'block' and it flexes slightly and springs back. Gaps stay visible: porous, not solid.",
+   "claims": [
+    "c8"
+   ],
+   "pause_after": 0.25
+  },
+  {
+   "id": "l12",
+   "text": "Now drop it.",
+   "picture": "Camera pulls out to the used cell, can whole and see-through, held at the hook's height, about 5 cm. Pip lets go on 'drop'.",
+   "claims": [],
+   "pause_after": 0.15,
+   "speed": 1.15
+  },
+  {
+   "id": "l13",
+   "text": "That block soaks up less, so more of the hit comes back.",
+   "picture": "Same slow-motion shot as l7: the ring enters from below, barely fades on 'less', and returns still bright on 'back'.",
+   "claims": [
+    "c8",
+    "c1",
+    "c12"
+   ],
+   "pause_after": 0.1
+  },
+  {
+   "id": "l14",
+   "text": "There's your bounce.",
+   "picture": "Real speed, can opaque again, same 5 cm drop: the used cell leaps on 'bounce', exactly the jump from the hook.",
+   "claims": [
+    "c1",
+    "c12"
+   ],
+   "pause_after": 0.35,
+   "speed": 1.15
+  },
+  {
+   "id": "l15",
+   "text": "But don't throw it out yet.",
+   "picture": "Pip drags the used cell to the edge of a bin and freezes on 'yet', cell tipping over the rim.",
+   "claims": [
+    "c10"
+   ],
+   "pause_after": 0.12
+  },
+  {
+   "id": "l16",
+   "text": "Because the bounce levels off around half charge.",
+   "picture": "A row of cells from full to empty, each hopping: hops grow, then stay almost level from the half mark to empty on 'half'. Only the word 'half' on the gauge.",
+   "claims": [
+    "c9"
+   ],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l17",
+   "text": "So bouncy doesn't mean dead. It just means used.",
+   "picture": "The saved cell makes a small bulb glow on 'dead' (illustration). On 'used' it hops back beside the fresh one and Pip lifts both to the exact held pose of frame 0.",
+   "claims": [
+    "c10",
+    "c11"
+   ],
+   "pause_after": 0,
+   "speed": 1.15
+  }
+ ],
+ "emph": {
+  "l1": [
+   "thud"
+  ],
+  "l2": [
+   "bounces"
+  ],
+  "l3": [
+   "changed"
+  ],
+  "l4": [],
+  "l5": [
+   "gel",
+   "grains"
+  ],
+  "l6": [
+   "beanbag"
+  ],
+  "l7": [
+   "slide",
+   "Thud"
+  ],
+  "l8": [
+   "oxide"
+  ],
+  "l9": [
+   "edge"
+  ],
+  "l10": [
+   "bridges"
+  ],
+  "l11": [
+   "block"
+  ],
+  "l12": [],
+  "l13": [
+   "back"
+  ],
+  "l14": [
+   "bounce"
+  ],
+  "l15": [],
+  "l16": [
+   "half"
+  ],
+  "l17": [
+   "dead",
+   "used"
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "reel-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "reel": "node engine/cli.mjs" },
+  "dependencies": { "playwright": "1.63.0", "three": "0.188.0" }
+}

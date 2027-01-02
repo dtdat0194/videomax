@@ -1,0 +1,32 @@
+{
+ "caption": "Why does a used battery bounce?\n\nIn an alkaline battery, zinc oxide builds bridges between the zinc grains in the gel. The core turns stiff and soaks up less of the hit.\n\nTry it: same brand of alkaline AA, one new and one used. Drop each flat end down, a few centimetres, onto a hard surface.\n\nA bounce means not fresh, not necessarily dead. It levels off around half charge, so it can't tell you how much is left.\nNever cut a battery open. Do not drop lithium batteries.\nIllustration, not to scale.\n\nSources: Bhadra et al., Journal of Materials Chemistry A, 2015; Princeton University news, 30 March 2015.\n\nSend this to whoever keeps a drawer of loose AAs.\n\n#battery #science #chemistry #howthingswork #stem",
+ "cover_time": 2.5,
+ "cover_text": "one bounces.",
+ "alt_text": "Two identical teal AA alkaline batteries on a grey bench, tagged FRESH and USED. The fresh one stands still while the used one is in the air after bouncing. A small yellow mascot is popped up between them.",
+ "hashtags": [
+  "#battery",
+  "#science",
+  "#chemistry",
+  "#howthingswork",
+  "#stem"
+ ],
+ "sources": [
+  {
+   "name": "Bhadra et al., J. Mater. Chem. A, 2015 (author copy, Rutgers)",
+   "url": "https://www.physics.rutgers.edu/~croft/papers/206a-Bhadra-bounce-bat2015.pdf"
+  },
+  {
+   "name": "Princeton University news, 30 March 2015",
+   "url": "https://www.princeton.edu/news/2015/03/30/battery-bounce-test-often-bounces-target"
+  }
+ ],
+ "ai_label": true,
+ "checks_before_posting": [
+  "Do the home drop test: same brand, one fresh and one used alkaline AA, flat end down, hard floor, about 4 cm. If the used one does not clearly bounce higher, do not post.",
+  "Listen to the whole reel on a phone (nobody in the studio can hear).",
+  "Turn on Instagram's AI label (the voice is synthetic).",
+  "Cover at 2.5 s: the FRESH/USED tags fall outside the profile grid's 3:4 crop. Check the cover preview.",
+  "Open the two sources in a browser and spot-check them; research quotes were read through a summarizer.",
+  "Watch the full video once at normal speed (it was checked from still frames only)."
+ ]
+}

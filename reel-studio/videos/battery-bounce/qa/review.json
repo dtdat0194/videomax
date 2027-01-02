@@ -1,0 +1,101 @@
+{
+ "stage": "draft",
+ "round": 2,
+ "verdict": "pass",
+ "score": 87,
+ "findings": [
+  {
+   "severity": "major",
+   "where": "scenes/s6.js + props/core.js, 21.70-21.77 s and 26.63-26.67 s",
+   "problem": "New, caused by the caption fix. The full disc (about 870 px wide) collapses in one frame to a tiny island (about 300 px) and grows again, with Pip floating over nothing. On the way out the tiny island jumps back to the full disc in one frame. Both read as a pop.",
+   "fix": "Tie the visible radius to the zoom so the on-screen size never shrinks: visible local radius = max(1.0, 4.4 / core scale), with the cut-out centre moving from (0,0) to F on the same curve. Then the edge stays about 440 px from centre, clear of the caption, for the whole zoom. Mirror it on the way out.",
+   "owner": "modeler (radius control on core), then animator"
+  },
+  {
+   "severity": "major",
+   "where": "scenes/s1.js 1.2-3.05 s and bouncePush (also s7, 30.7-31.45 s)",
+   "problem": "This is what the failed 'below y=1600' check catches. In the close view the FRESH / USED tags drop to y about 1705, where the Instagram name and caption cover them during the thud and the bounce. At 2.53 s Pip's antenna also ends about 8 px under the 'bounces.' box (y 413).",
+   "fix": "Thud view: zoom at most 1.15 with the held cell's button at y 470. Bounce view: keep 1.35, but sink the seat 5.5 to 4.0 between 2.11 and 2.37 and halve Pip's pop (0.5 to 0.25), then shift the camera so the tags sit at y <= 1570 and the antenna at y >= 470. Seat back at 5.5 by 3.26. Same for s7.",
+   "owner": "animator"
+  },
+  {
+   "severity": "minor",
+   "where": "s4.js:62 (y 1672) and s6.js:50 (y 1650)",
+   "problem": "The label 'Magnified, illustration' sits under the app's own text in these two scenes, so the honesty note is hidden. Nothing else down there is essential.",
+   "fix": "s4: put it on the slab front to the right of FRESH, centre x 790, y 1577. s6: macro scale 5 to 4.6 and label at y 1575.",
+   "owner": "animator"
+  }
+ ],
+ "previous": [
+  {
+   "n": 1,
+   "what": "levels off",
+   "status": "fixed",
+   "note": "Flat part is drawn 33.75-34.28 on 'levels off'; chart holds to 35.35; guide line helps."
+  },
+  {
+   "n": 2,
+   "what": "invented data points",
+   "status": "fixed",
+   "note": "Full, half, empty only; gauge at half in s9."
+  },
+  {
+   "n": 3,
+   "what": "core behind caption",
+   "status": "fixed",
+   "note": "Caption is clear, but the fix made a pop, see findings."
+  },
+  {
+   "n": 4,
+   "what": "small payoff",
+   "status": "fixed",
+   "note": "Bounce is bigger, marks readable; framing too low, see findings."
+  },
+  {
+   "n": 5,
+   "what": "blue gel",
+   "status": "fixed",
+   "note": "Cloudy grey, grains stand out. Label reads only 'Not to scale', acceptable."
+  },
+  {
+   "n": 6,
+   "what": "s9 clutter",
+   "status": "fixed",
+   "note": "Saved cell's hop is unobstructed."
+  },
+  {
+   "n": 7,
+   "what": "label size",
+   "status": "partly",
+   "note": "40 px and lighter; position still too low in s4 and s6."
+  },
+  {
+   "n": 8,
+   "what": "lamp without power",
+   "status": "fixed",
+   "note": "Hand and sparks stay on the used cell until the lamp goes out."
+  },
+  {
+   "n": 9,
+   "what": "lid under caption",
+   "status": "fixed",
+   "note": ""
+  },
+  {
+   "n": 10,
+   "what": "lift on 'hit'",
+   "status": "fixed",
+   "note": "Close view holds to 15.60."
+  }
+ ],
+ "best": [
+  "Hook: thud vs bounce is now big and obvious.",
+  "33-35.3 s reads without sound.",
+  "Half-charged cell lights Pip on 'dead'.",
+  "Loop: last frame to first differs no more than two normal frames."
+ ],
+ "not_checked": [
+  "Sound by ear.",
+  "Final 1080x1920 render; only the 432x768 draft was seen."
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "file": "videos/battery-bounce-v2/out/battery-bounce-v2.mp4",
+ "results": [
+  {
+   "id": "size",
+   "ok": true,
+   "value": "1080x1920",
+   "want": "9:16"
+  },
+  {
+   "id": "fps",
+   "ok": true,
+   "value": "30/1",
+   "want": "30/1"
+  },
+  {
+   "id": "audio",
+   "ok": true,
+   "value": "aac",
+   "want": "present"
+  },
+  {
+   "id": "length",
+   "ok": true,
+   "value": "38.87",
+   "want": "38.87"
+  },
+  {
+   "id": "loudness",
+   "ok": true,
+   "value": -14.1,
+   "want": "-14 ±1 LUFS"
+  },
+  {
+   "id": "peak",
+   "ok": true,
+   "value": -4.4,
+   "want": "≤ -1 dBTP"
+  },
+  {
+   "id": "pace",
+   "ok": true,
+   "value": 211,
+   "want": "180-225 wpm"
+  },
+  {
+   "id": "speech starts",
+   "ok": true,
+   "value": 0.055,
+   "want": "< 0.15 s"
+  },
+  {
+   "id": "longest pause",
+   "ok": true,
+   "value": "0.38",
+   "want": "≤ 0.6 s"
+  },
+  {
+   "id": "key words shown",
+   "ok": true,
+   "value": "31%",
+   "want": "30-62%"
+  },
+  {
+   "id": "longest still picture",
+   "ok": true,
+   "value": "0.0 s ending 0",
+   "want": "≤ 0.6 s"
+  },
+  {
+   "id": "empty stage",
+   "ok": true,
+   "value": [],
+   "want": "never"
+  },
+  {
+   "id": "below y=1600",
+   "ok": true,
+   "value": "51 of 389 samples 6.9,7,11.8,13.7,13.8",
+   "want": "< 20% of samples"
+  },
+  {
+   "id": "scene length",
+   "ok": true,
+   "value": "3.3 4.2 4.1 5.0 5.0 5.3 4.7 3.9 3.3",
+   "want": "≤ 6 s each"
+  }
+ ]
+}

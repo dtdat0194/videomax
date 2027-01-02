@@ -1,0 +1,274 @@
+{
+ "claims": [
+  {
+   "id": "c1",
+   "claim": "A used alkaline battery bounces more than a fresh one when dropped on its end",
+   "status": "PASS",
+   "allowed": "A fresh alkaline battery lands with a thud; a used one bounces.",
+   "sources": [
+    {
+     "url": "https://www.physics.rutgers.edu/~croft/papers/206a-Bhadra-bounce-bat2015.pdf",
+     "quote": "Table 1, intact cells: COR 0.23 at 100% SOC, 0.66 at 0%"
+    },
+    {
+     "url": "https://www.princeton.edu/news/2015/03/30/battery-bounce-test-often-bounces-target",
+     "quote": "the height rapidly increased and then leveled off"
+    }
+   ],
+   "note": "One study only (press coverage is not independent). Passes on the repeatable-at-home exception in research/02 section 3.6; run the drop test before release."
+  },
+  {
+   "id": "c2",
+   "claim": "The effect is for alkaline (zinc / manganese dioxide) cells",
+   "status": "PASS",
+   "allowed": "alkaline batteries",
+   "sources": [
+    {
+     "url": "https://www.slashgear.com/1948841/do-batteries-bounce-when-dead/",
+     "quote": "single-use alkaline batteries"
+    },
+    {
+     "url": "https://www.scientificamerican.com/article/bounce-a-battery-to-learn-if-it-is-still-good-really-video/",
+     "quote": "An alkaline battery consists of a gel zinc anode and a MnO2 cathode."
+    }
+   ],
+   "note": "Paper tested LR6 and reports similar results for alkaline AAA, C, D. Nothing established about NiMH, lithium or zinc-carbon: show none of them."
+  },
+  {
+   "id": "c3",
+   "claim": "The two cells look the same size and shape, fresh or used",
+   "status": "PASS",
+   "allowed": "Same size, same shape.",
+   "sources": [
+    {
+     "url": "https://data.energizer.com/pdfs/E91_Max_NA.pdf",
+     "quote": "50.50 mm high, 14.50 mm diameter (drawing values)"
+    },
+    {
+     "url": "https://www.princeton.edu/news/2015/03/30/battery-bounce-test-often-bounces-target",
+     "quote": "The bounce does not tell you whether the battery is dead"
+    }
+   ],
+   "note": "Obvious observation, anyone can check. Neither source states it in words."
+  },
+  {
+   "id": "c4",
+   "claim": "An AA has a steel can, an outer MnO2 cathode ring, a separator, and a zinc gel in the middle",
+   "status": "PASS",
+   "allowed": "A thick gel packed with zinc grains sits in the middle.",
+   "sources": [
+    {
+     "url": "https://micro.magnet.fsu.edu/electromag/electricity/batteries/alkaline.html",
+     "quote": "page: MnO2 cylinder inside can, separator, gelled zinc powder at center"
+    },
+    {
+     "url": "https://energizer.com/wp-content/uploads/2024/05/alkaline_appman.pdf",
+     "quote": "Anode is a gelled mixture of zinc powder and electrolyte."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c5",
+   "claim": "A brass pin runs down the middle of the zinc gel",
+   "status": "PASS",
+   "allowed": "Around a metal pin.",
+   "sources": [
+    {
+     "url": "https://energizer.com/wp-content/uploads/2024/05/alkaline_appman.pdf",
+     "quote": "Brass collector serves as the anode collector."
+    },
+    {
+     "url": "https://www.princeton.edu/news/2015/03/30/battery-bounce-test-often-bounces-target",
+     "quote": "a layer of zinc surrounds a brass core"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c6",
+   "claim": "As the cell drains, zinc turns into zinc oxide, starting at the outer edge of the gel and working inward",
+   "status": "PASS",
+   "allowed": "As it drains, zinc turns into zinc oxide, from the outside in.",
+   "sources": [
+    {
+     "url": "https://www.princeton.edu/news/2015/03/30/battery-bounce-test-often-bounces-target",
+     "quote": "The zinc oxide begins to form on the outside and it pushes its way"
+    },
+    {
+     "url": "https://www.physics.rutgers.edu/~croft/papers/206a-Bhadra-bounce-bat2015.pdf",
+     "quote": "ZnO forms at the separator before the current collector"
+    }
+   ],
+   "note": "Same research group for both; the chemistry itself is standard (SciAm, Energizer)."
+  },
+  {
+   "id": "c7",
+   "claim": "Fresh gel grains can move past each other and damp the impact",
+   "status": "SOFTEN",
+   "allowed": "In a fresh battery the grains can shift, which helps soak up the hit.",
+   "sources": [
+    {
+     "url": "https://www.princeton.edu/news/2015/03/30/battery-bounce-test-often-bounces-target",
+     "quote": "a packed bed of particles that all move very nicely past each other"
+    }
+   ],
+   "note": "Mechanism from one group. Do not say this is the only damping."
+  },
+  {
+   "id": "c8",
+   "claim": "Zinc oxide forms bridges between grains, reducing damping, so the core turns stiff and springy",
+   "status": "SOFTEN",
+   "allowed": "It builds tiny bridges between grains, until the core turns into a stiff, connected block.",
+   "sources": [
+    {
+     "url": "https://www.princeton.edu/news/2015/03/30/battery-bounce-test-often-bounces-target",
+     "quote": "the zinc oxide forms tiny bridges within the zinc material"
+    },
+    {
+     "url": "https://www.scientificamerican.com/article/bounce-a-battery-to-learn-if-it-is-still-good-really-video/",
+     "quote": "densifying the gel into a solid ceramic at approximately 50% charge"
+    },
+    {
+     "url": "https://www.physics.rutgers.edu/~croft/papers/206a-Bhadra-bounce-bat2015.pdf",
+     "quote": "a stiff ceramic core"
+    }
+   ],
+   "note": "\"Stiff\" yes; not rock solid, it is porous. \"Network of springs\" is Steingart's wording. Water loss is not the cause: dehydration left COR unchanged (Table 1)."
+  },
+  {
+   "id": "c9",
+   "claim": "Bounce rises quickly then levels off near half charge",
+   "status": "PASS",
+   "allowed": "The bounce levels off around half charge.",
+   "sources": [
+    {
+     "url": "https://www.physics.rutgers.edu/~croft/papers/206a-Bhadra-bounce-bat2015.pdf",
+     "quote": "Figure 2: COR rises at 80% SOC, levels off at 50%"
+    },
+    {
+     "url": "https://www.princeton.edu/news/2015/03/30/battery-bounce-test-often-bounces-target",
+     "quote": "the height rapidly increased and then leveled off"
+    }
+   ],
+   "note": "One study, repeatable at home in part. Values are at 280 mA discharge; other drain rates shift the capacity at which it levels off. \"Around\" is required."
+  },
+  {
+   "id": "c10",
+   "claim": "A bounce shows the battery is not fresh, not that it is dead",
+   "status": "PASS",
+   "allowed": "A bouncing battery isn't always dead. It's just not fresh.",
+   "sources": [
+    {
+     "url": "https://www.princeton.edu/news/2015/03/30/battery-bounce-test-often-bounces-target",
+     "quote": "it just tells you whether the battery is fresh"
+    },
+    {
+     "url": "https://www.slashgear.com/1948841/do-batteries-bounce-when-dead/",
+     "quote": "Used batteries with some charge left will also bounce."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c11",
+   "claim": "A half-used bouncing cell can still power a small bulb",
+   "status": "SOFTEN",
+   "allowed": "A bouncy battery can still have charge left.",
+   "sources": [
+    {
+     "url": "https://www.slashgear.com/1948841/do-batteries-bounce-when-dead/",
+     "quote": "Used batteries with some charge left will also bounce."
+    },
+    {
+     "url": "https://www.princeton.edu/news/2015/03/30/battery-bounce-test-often-bounces-target",
+     "quote": "it just tells you whether the battery is fresh"
+    }
+   ],
+   "note": "One 1.5 V cell lights only a suitable low-voltage bulb; it is an illustration. Do not claim any particular device works."
+  },
+  {
+   "id": "c12",
+   "claim": "Rebound height is about 5% of drop height when fresh and about 44% when used",
+   "status": "DERIVED",
+   "allowed": "Animation only: fresh barely hops, used hops roughly eight times higher. Do not voice the numbers.",
+   "sources": [
+    {
+     "url": "https://www.physics.rutgers.edu/~croft/papers/206a-Bhadra-bounce-bat2015.pdf",
+     "quote": "Table 1, intact cells: 0.23 fresh, 0.60 at 50%, 0.66 at 0%"
+    }
+   ],
+   "note": "h2/h1 = e^2: 0.23^2 = 0.053; 0.60^2 = 0.36; 0.66^2 = 0.44; ratio 0.44/0.053 = 8.2. Assumes flat, upright, vertical impact on a hard surface."
+  },
+  {
+   "id": "c13",
+   "claim": "Drop it flat (negative) end down from a few centimetres; fresh tends to stay standing, used tends to hop and topple",
+   "status": "SOFTEN",
+   "allowed": "A fresh one often stays standing; a used one hops and may tip over.",
+   "sources": [
+    {
+     "url": "https://petapixel.com/2013/08/15/use-this-simple-drop-test-to-see-if-your-alkaline-batteries-are-juiced",
+     "quote": "negative end down, a couple of inches up (paraphrase)"
+    },
+    {
+     "url": "https://www.slashgear.com/1948841/do-batteries-bounce-when-dead/",
+     "quote": "on its flat end"
+    }
+   ],
+   "note": "Not guaranteed. Only PetaPixel says fresh stands and used falls, and it later calls the test \"probably bogus\" (possible brand effect)."
+  },
+  {
+   "id": "c14",
+   "claim": "Zinc oxide is white, so oxidised grains can be drawn paler than grey zinc",
+   "status": "SOFTEN",
+   "allowed": "Picture only: grey grains turn pale. Label \"Illustration\".",
+   "sources": [
+    {
+     "url": "https://www.azom.com/article.aspx?ArticleID=5818",
+     "quote": "It is a white powder that is insoluble in water."
+    }
+   ],
+   "note": "Colour of the pure compound; we found no photo of the inside of a spent cell confirming how pale it looks. Never voice a colour."
+  },
+  {
+   "id": "c15",
+   "claim": "The bounce test alone tells you how much charge is left",
+   "status": "CUT",
+   "allowed": "Do not say or imply a bounce meter. Do not say \"you can hear if it is full\".",
+   "sources": [
+    {
+     "url": "https://www.princeton.edu/news/2015/03/30/battery-bounce-test-often-bounces-target",
+     "quote": "The bounce does not tell you whether the battery is dead or not"
+    }
+   ],
+   "note": "Also rejects alternate hook 2 as worded (\"You can hear if a battery is fresh\" is acceptable only as fresh vs not fresh)."
+  }
+ ],
+ "picture_facts": [
+  "Size (AA/LR6): 50.5 mm long incl. button, 14.5 mm diameter, about 23 g. Length:diameter about 3.5:1. [E91 datasheet]",
+  "Outside to centre in cross-section: label film, steel can, thick dark MnO2+carbon ring (hollow cylinder), thin separator sleeve, grey zinc gel core, thin brass pin on the axis. [FSU, Energizer handbook] Ring thicknesses are not sourced: draw as \"not to scale\".",
+  "Polarity: the steel can is the positive side; the small button end is positive (+). The flat end is negative (-), and the brass pin connects to it, not to the button. The pin does not touch the can or the button. [Energizer handbook: can = cathode collector, brass = anode collector; the pin-to-flat-end connection is standard construction, not quoted]",
+  "Landing: flat negative end DOWN, button UP, cell vertical, short drop of a few cm on a hard surface. Both cells identical in look, height and release time; no brand, no real logo.",
+  "Heights: rebound/drop = e^2. Fresh 0.23 -> about 5% (tiny hop, reads as thud). Half charge 0.60 -> 36%. Fully used 0.66 -> 44%. For a used cell, successive hops shrink: 44%, then about 19%, 8% (DERIVED by repeating e^2).",
+  "Upright: fresh usually thuds and stays standing; used hops and often tips over. Not guaranteed; do not make toppling the point.",
+  "Oxidation spreads from the OUTER edge of the gel (next to the separator) INWARD toward the pin. It is not uniform and does not start at the pin.",
+  "Grains: fresh = separate grey grains loosely packed in gel that can slide. Used = grains wrapped in pale shells (ZnO forms around particles), joined by short necks into a connected porous network. Not a solid plug, not long girder-like bridges. [Princeton, paper]",
+  "Pale/white for ZnO is an illustration choice (pure ZnO is white). Show scale label \"Magnified, illustration\".",
+  "Stiffening is gradual; bounce curve: flat and low near full, rises sharply from about 80% charge, flat plateau from about 50% down to empty. A gauge may fall to empty while the bounce marker stays level. No numbers on the gauge except \"half\".",
+  "Say or show \"alkaline\" once. Never draw a lithium, NiMH or button cell. Never show someone cutting a real battery; the cutaway must read as a diagram (slice appears by itself)."
+ ],
+ "counter": [
+  "PetaPixel (2013) warns the difference may be brand, not charge: \"probably bogus\". The 2015 study controlled brand and saw the rise within one type; so compare the same brand.",
+  "Partly used cells bounce as much as dead ones (plateau below about half charge): bounce is not a dead test.",
+  "Removing part of the casing lowered COR in the paper; sliced cells do not bounce like intact ones.",
+  "No independent replication of the measured bounce result was found."
+ ],
+ "caption_notes": [
+  "Alkaline AA, same brand; compare a new one with a used one.",
+  "A bounce means not fresh, not necessarily dead.",
+  "Never cut a battery open. Do not drop lithium batteries.",
+  "Illustration, not to scale.",
+  "Sources: Bhadra et al., J. Mater. Chem. A, 2015; Princeton University news, 30 March 2015."
+ ],
+ "verification": "Pages were read through a web-fetch summarizer (direct download of the paper was blocked), so quotes marked Table/Figure/page/paraphrase are not verbatim, and the others should be spot-checked in a browser before publication."
+}

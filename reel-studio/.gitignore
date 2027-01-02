@@ -1,0 +1,9 @@
+node_modules
+.venv
+engine/audio/models
+engine/audio/.cache
+videos/*/out/*
+!videos/*/out/preview.mp4
+videos/*/qa/*.jpg
+videos/_*
+__pycache__

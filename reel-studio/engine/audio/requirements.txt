@@ -1,0 +1,10 @@
+# runtime (Python 3.10-3.13, plus ffmpeg on PATH)
+kokoro-onnx==0.7.0
+numpy==2.6.0
+soundfile==0.14.0
+requests==2.34.2
+# qa.py
+sherpa-onnx==2.0.4
+num2words
+# bakeoff.py only
+praat-parselmouth
