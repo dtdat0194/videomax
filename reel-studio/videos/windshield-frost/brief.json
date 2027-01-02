@@ -1,0 +1,51 @@
+{
+ "slug": "windshield-frost",
+ "topic": "Windshield frost above freezing",
+ "language": "en",
+ "style": "midnight",
+ "target_seconds": 36,
+ "platform": "instagram-reels",
+ "object": "parked car windshield",
+ "contradiction": "The air never hit freezing, but your windshield is covered in frost.",
+ "answer": "The glass loses heat to the clear sky and gets colder than air.",
+ "score": {
+  "F": 5,
+  "C": 5,
+  "M": 4,
+  "S": 5,
+  "V": 5,
+  "N": 4,
+  "B": 4,
+  "total": 93
+ },
+ "why_now": "Peak frost season; cold spell in the UK at New Year (topics-en.json). Anyone who parks outside can check it: compare open sky with a carport.",
+ "leads": [
+  "https://www.weather.gov/source/zhu/ZHU_Training_Page/fog_stuff/Dew_Frost/Dew_Frost.htm",
+  "https://www.farmersalmanac.com/windshield-frost-above-freezing",
+  "https://theconversation.com/how-can-i-get-ice-off-my-car-an-engineer-who-studies-airborne-particles-shares-some-quick-and-easy-techniques-220818",
+  "https://van.physics.illinois.edu/ask/listing/21088",
+  "https://blog.waikato.ac.nz/physicsstop/?p=291"
+ ],
+ "geometry": [
+  "low-poly car, no brand",
+  "curved windshield plane",
+  "carport: flat roof on four posts",
+  "open night sky dome with stars",
+  "cloud slab",
+  "heat ribbons leaving the glass",
+  "damp-air dots",
+  "flat ice-crystal stars",
+  "round dial thermometer on a post",
+  "windshield cover sheet",
+  "kettle"
+ ],
+ "risks": [
+  "Say clear, calm night out loud, early. The effect depends on it.",
+  "Moisture is needed: cold glass in dry air stays clear.",
+  "Thermometers sit a few feet up; air touching the glass is cooled by it. Never imply the air right at the glass stays warm.",
+  "The sky does not send cold down: heat leaves and less comes back. No blue rays from the sky.",
+  "No exact glass-below-air figure was found in a measured car-glass study.",
+  "Carport and cover reduce or can prevent frost; no guarantee.",
+  "Hot water appears only as a clear \"no\". Never show it poured."
+ ]
+}

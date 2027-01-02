@@ -1,0 +1,51 @@
+{
+  "slug": "microwave-door-holes",
+  "topic": "Microwave door holes",
+  "language": "en",
+  "style": "midnight",
+  "target_seconds": 36,
+  "platform": "instagram-reels",
+  "object": "microwave oven door (perforated metal screen)",
+  "contradiction": "The door is full of holes: light gets out, but microwaves stay in.",
+  "answer": "Holes are far smaller than microwaves' wavelength, far bigger than light's.",
+  "score": {
+    "F": 5,
+    "C": 5,
+    "M": 4,
+    "S": 3,
+    "V": 5,
+    "N": 3,
+    "B": 5,
+    "total": 87
+  },
+  "why_now": "Evergreen kitchen object; anyone can check by looking at their own door. Weakest points: sendable and novel (3 each), so the hook must carry it.",
+  "leads": [
+    "https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html",
+    "https://van.physics.illinois.edu/ask/listing/12217",
+    "https://howeverythingworks.org/?p=811",
+    "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-oven-radiation",
+    "https://www.law.cornell.edu/cfr/text/21/1030.10",
+    "https://www.canada.ca/en/health-canada/services/environmental-workplace-health/reports-publications/radiation/radiation-leakage-before-sale-used-microwave-ovens-health-canada-2000.html",
+    "https://www.bfs.de/EN/topics/emf/hff/sources/microwave/microwave.html",
+    "https://science.nasa.gov/ems/09_visiblelight/"
+  ],
+  "geometry": [
+    "oven box with door and window",
+    "perforated metal sheet (flat plate, grid of round holes)",
+    "close-up of one hole with ruler",
+    "long wave ribbon (12 cm crest to crest)",
+    "light rays / very fine wave",
+    "bowl of food",
+    "turntable",
+    "door latch with switch",
+    "leakage meter bar"
+  ],
+  "risks": [
+    "Never say nothing leaks: say almost all is kept in. Measured leakage is small, not zero.",
+    "'The wave is too fat to fit' is an analogy: wavelength is a length along the wave, not a width or height.",
+    "Hole size varies by model: say about 1 mm.",
+    "Never suggest running the oven with the door open, defeating the latch, poking the screen, or a phone-in-oven leak test.",
+    "Health wording stays factual: good condition is fine, damaged door means stop using it. No medical advice.",
+    "No brand or real logo on the oven."
+  ]
+}

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """script.json -> voice.wav (48 kHz, -14 LUFS) + words.json (word-level timings).
 
-python voice.py --script script.json --out dir [--provider kokoro|elevenlabs] [--voice V] [--speed S]
+python voice.py --script script.json --out dir [--provider kokoro|vieneu|piper-vi|elevenlabs] [--voice V] [--speed S]
+Default provider: vieneu when the script says "lang": "vi", else kokoro.
 """
-import argparse, base64, hashlib, json, os, re, subprocess, sys
+import argparse, base64, hashlib, json, os, re, subprocess, sys, zlib
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -25,11 +26,15 @@ def spoken(word, say):
     if m:
         unit = {"k": " thousand", "m": " million", "b": " billion"}.get(m[3].lower(), "")
         return f"{m[1]}{m[2]}{unit} dollars{m[4]}"
-    return word
+    return word.replace("_", " ")
+
+
+def plain(w):
+    return re.sub(r"[\W_]", "", w.lower())
 
 
 def caption_words(text):
-    """Split on whitespace; a lone dash or ellipsis is glued to the word before it."""
+    """Split on whitespace; a lone dash or ellipsis is glued to the word before it. "cục_pin" stays one caption word."""
     out = []
     for tok in text.split():
         if out and not re.search(r"\w", tok):
@@ -164,7 +169,76 @@ class ElevenLabs:
         return audio, 24000, times[len(ref) - len(say_words):]
 
 
-PROVIDERS = {"kokoro": Kokoro, "elevenlabs": ElevenLabs}
+class Vietnamese:
+    """Base for engines that return sound only: word times come from a Vietnamese recogniser, matched to the known text."""
+    takes, heard = 1, {}
+
+    def __init__(self):
+        from vietnamese import recogniser
+        self.rec = recogniser()
+
+    def line(self, say_words, line, prev, nxt, voice, speed):
+        from vietnamese import misheard, word_times
+        ends = [i + 1 for i, w in enumerate(say_words[:-1]) if w[-1] in ".?!"]
+        if ends and line.get("sentence_pause"):  # the voice can run two sentences together: record each alone, join with the asked silence
+            audio, times = [], []
+            for a, b in zip([0] + ends, ends + [len(say_words)]):
+                part, sr, tt = self.line(say_words[a:b], {}, prev, nxt, voice, speed)
+                part, tt = trim(part, sr, tt)[:2]
+                if a:
+                    audio.append(np.zeros(int(max(0, line["sentence_pause"] - .09) * sr), part.dtype))  # .09: what trim leaves at the two edges
+                at = sum(map(len, audio)) / sr
+                audio.append(part)
+                times += [(x + at, y + at) for x, y in tt]
+            return np.concatenate(audio), sr, times
+        best = None
+        for take in range(self.takes):  # sampling differs per take: keep the one the recogniser understands best, tones included
+            np.random.seed(zlib.crc32(f"{voice}|{say_words}|{take}".encode()))  # same words, same recording
+            audio, sr = self.say(" ".join(say_words), voice, speed)
+            if self.stretch and speed != 1:
+                audio = tempo(audio, sr, speed)
+            bad = misheard(self.rec, say_words, audio, sr, self.heard)
+            if best is None or bad < best[0]:
+                best = bad, audio
+            if not bad:
+                break
+        return best[1], sr, word_times(self.rec, say_words, best[1], sr)
+
+
+class VieNeu(Vietnamese):
+    """VieNeu-TTS v3 Turbo (Apache 2.0, 48 kHz, 25 built-in voices). `pip install -r requirements-vi.txt`; weights download once."""
+    default_voice, stretch, takes = "Trúc Ly", True, 5
+
+    def __init__(self):
+        super().__init__()
+        from vieneu import Vieneu
+        self.v = Vieneu()
+
+    def say(self, text, voice, speed):
+        return np.asarray(self.v.infer(text, voice=voice), np.float32).reshape(-1), 48000
+
+
+class PiperVi(Vietnamese):
+    """Small offline draft voice (vais1000, CC BY 4.0: credit it). For timing tests, not for publishing."""
+    default_voice, stretch = "vais1000", False
+
+    def __init__(self):
+        super().__init__()
+        import sherpa_onnx as so
+        from kokoro_onnx.tokenizer import Tokenizer
+        self.so, self.ph = so, Tokenizer().phonemize
+        d = Path(os.getenv("VOICE_MODELS", HERE / "models")) / "piper-vi/vits-piper-vi_VN-vais1000-medium"
+        vits = so.OfflineTtsVitsModelConfig(model=str(d / "vi_VN-vais1000-medium.onnx"), tokens=str(d / "tokens.txt"), data_dir=str(d / "espeak-ng-data"))
+        self.t = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(vits=vits, num_threads=4)))
+
+    def say(self, text, voice, speed):
+        g = self.so.GenerationConfig()
+        g.speed, g.phoneme_codepoints = speed, [[ord(c) for c in self.ph(text, "vi")]]
+        r = self.t.generate(text, g)
+        return np.asarray(r.samples, np.float32), r.sample_rate
+
+
+PROVIDERS = {"kokoro": Kokoro, "vieneu": VieNeu, "piper-vi": PiperVi, "elevenlabs": ElevenLabs}
 
 
 # ---------- audio ----------
@@ -185,6 +259,13 @@ def trim(audio, sr, times, lead=0.03, tail=0.06):
     out[-n:] *= np.linspace(1, 0, n)
     dur = (b - a) / sr
     return out, [(min(max(s - a / sr, 0), dur), min(max(e - a / sr, 0), dur)) for s, e in times]
+
+
+def tempo(a, sr, k):
+    """Faster or slower at the same pitch."""
+    p = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", f"atempo={k}", "-f", "f32le", "-"],
+                       input=np.asarray(a, np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(p.stdout, np.float32).copy()
 
 
 def ffmpeg(*args):
@@ -218,21 +299,30 @@ def master(src, dst):
     return lufs, peak
 
 
-def render(script, out, provider="kokoro"):
+def render(script, out, provider=None):
+    provider = provider or ("vieneu" if script.get("lang") == "vi" else "kokoro")
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     eng, lines = PROVIDERS[provider](), [l for l in script["lines"] if l["text"].strip()]
     if not lines:
         sys.exit("script has no lines")
+    eng.heard = script.get("heard", {})
     voice, say = script.get("voice") or eng.default_voice, script.get("say", {})
     parts, words, t = [], [], 0.0
     for i, l in enumerate(lines):
         cap = caption_words(l["text"])
         prev, nxt = (" ".join(spoken(w, say) for x in s for w in caption_words(x["text"])) for s in (lines[max(0, i-1):i], lines[i+1:i+2]))
         audio, sr, times = eng.line([spoken(w, say) for w in cap], l, prev, nxt, voice,
-                                    l.get("speed", script.get("speed", 1.25)))
+                                    l.get("speed", script.get("speed", 1.0 if script.get("lang") == "vi" else 1.25)))
         audio, times = trim(audio, sr, times)
-        words += [{"w": w, "s": round(t + s, 3), "e": round(t + e, 3), "line": l["id"]} for w, (s, e) in zip(cap, times)]
+        new = [{"w": w.replace("_", " "), "s": round(t + s, 3), "e": round(t + e, 3), "line": l["id"]} for w, (s, e) in zip(cap, times)]
+        for name, target in l.get("cue", {}).items():  # other names for a word, so translated reels reuse scenes
+            q, _, n = target.partition("#")
+            hit = [w for w in new if plain(w["w"]) == plain(q)]
+            if len(hit) < int(n or 1):
+                sys.exit(f"{l['id']}: cue {name} points at '{target}', which is not in the line")
+            hit[int(n or 1) - 1].setdefault("as", []).append(name)
+        words += new
         gap = np.zeros(int(sr * (l.get("pause_after", 0.15) if i < len(lines) - 1 else 0.25)), np.float32)
         parts += [audio, gap]
         t += (len(audio) + len(gap)) / sr
@@ -249,7 +339,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--script", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--provider", choices=PROVIDERS, default="kokoro")
+    ap.add_argument("--provider", choices=PROVIDERS)
     ap.add_argument("--voice")
     ap.add_argument("--speed", type=float)
     a = ap.parse_args()

@@ -1,0 +1,89 @@
+{
+ "file": "videos/frozen-pipe-burst/out/frozen-pipe-burst.mp4",
+ "results": [
+  {
+   "id": "size",
+   "ok": true,
+   "value": "1080x1920",
+   "want": "9:16"
+  },
+  {
+   "id": "fps",
+   "ok": true,
+   "value": "30/1",
+   "want": "30/1"
+  },
+  {
+   "id": "audio",
+   "ok": true,
+   "value": "aac",
+   "want": "present"
+  },
+  {
+   "id": "length",
+   "ok": true,
+   "value": "35.00",
+   "want": "35.01"
+  },
+  {
+   "id": "loudness",
+   "ok": true,
+   "value": -14.1,
+   "want": "-14 ±1 LUFS"
+  },
+  {
+   "id": "peak",
+   "ok": true,
+   "value": -4.4,
+   "want": "≤ -1 dBTP"
+  },
+  {
+   "id": "pace",
+   "ok": true,
+   "value": 214,
+   "want": "180-225 words/min"
+  },
+  {
+   "id": "speech starts",
+   "ok": true,
+   "value": 0,
+   "want": "< 0.15 s"
+  },
+  {
+   "id": "longest pause",
+   "ok": true,
+   "value": "0.49",
+   "want": "≤ 0.6 s"
+  },
+  {
+   "id": "key words shown",
+   "ok": true,
+   "value": "41%",
+   "want": "30-62%"
+  },
+  {
+   "id": "longest still picture",
+   "ok": true,
+   "value": "0.0 s ending 0",
+   "want": "≤ 0.6 s"
+  },
+  {
+   "id": "empty stage",
+   "ok": true,
+   "value": [],
+   "want": "never"
+  },
+  {
+   "id": "below y=1600",
+   "ok": true,
+   "value": "45 of 350 samples 2.4,2.5,2.6,2.7,2.8",
+   "want": "< 20% of samples"
+  },
+  {
+   "id": "scene length",
+   "ok": true,
+   "value": "3.1 3.9 3.5 3.4 5.0 3.6 5.6 4.5 2.3",
+   "want": "≤ 6 s each"
+  }
+ ]
+}

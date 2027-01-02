@@ -1,0 +1,1408 @@
+{
+ "hero": "One sheet of household foil (giấy bạc) with two clearly different faces: one mirror-like, one satin grey. It hangs from its roll, is flipped, goes back in time through two polished rolls, meets its twin, parts from it and wraps a potato.",
+ "shade": 0.96,
+ "tail": 0.7,
+ "rules": [
+  "Times are word cues plus 'offset' in seconds. An action's 'on' time is when its key moment is SEEN; start the move 0.1-0.3 s earlier. Seconds in the text are durations.",
+  "One scene owns each frame (pre/post 0). Joins are same-pose joins: the first and last frame of a scene match the named pose to 0.02 units. Idle drift, sway and shake are 0 at every edge.",
+  "Each scene builds its own instances with S.prop(). Nothing is shared at run time, only poses. Every prop is a THREE.Group with set({...}) (any subset of controls, unspecified ones keep their value), pure: no clock, no random (use rng(seed)).",
+  "Between words something always moves: turning rolls, flutter of a free sheet end, a slow highlight on the shiny face, Pip's weight shift. No still stretch over 0.5 s.",
+  "Shiny is ALWAYS FACE-SHINY and dull is ALWAYS FACE-DULL, in every prop. Dull is silver-grey metal: never white, black, dirty or scratched."
+ ],
+ "poses": {
+  "units": "100 px = 1 unit, frame centre = 0,0, y up. Rotations in radians unless written deg. z toward the viewer.",
+  "CAM-0": "default camera: zoom 1, rx 0, tx ty tz 0. Table scenes (s1, s8, s9, and the edges named below).",
+  "CAM-MILL": "rx 0.24, zoom 1, tx ty tz 0. Bench seen slightly from above, so the upper face of a lying sheet is a band about 0.7 tall.",
+  "MACRO-IN": "rx 0.24, zoom 3.2, tx 0, ty -1.73, tz 0. Roll gap in the middle of the frame.",
+  "MACRO-OUT": "same as MACRO-IN with tx 2.6. The sheets just after the gap; roll edge at the far left, free stage above.",
+  "SCREEN(sx,sy,d)": "how to put a lens, label or Pip at a fixed place on screen under any camera: R=(1,0,0), U=(0,cos rx,-sin rx), N=(0,sin rx,cos rx), f=(1-d*zoom/54.44)/zoom; position=(tx,ty,tz)+R*sx*f+U*sy*f+N*d; scale=size*f; rotation.x=-rx. Use d=2.4 for the lens and 2.6 for labels (at zoom 1: also fine). Recompute each frame while the camera moves.",
+  "BENCH": "bench origin (top centre) at (0,-4.4,0), always, in every scene. Top at y -4.4.",
+  "PASS LINE": "y = -2.2, roll gap at x = 0. Material always travels left to right (+x).",
+  "HOME": "Frame 0 and last frame. CAM-0. bench steel 0, heat 0, tags 0, rise 0. roll at (0,0.55,0), rise 1, spin 0. foil w 6.2, h 4.65, thick 0.04, fold 3.0, position (0,-1.775,0.64), rotation 0, sweep 0, pipX null, ghostFrom null. Pip at PIP-HOME.",
+  "PIP-HOME": "feet (2.75,-4.4,1.0), s 0.9, turn -0.25, lean 0, squash 0, armR 0.12, left hand on the middle of the fold line (about (2.2,-2.3,0.9)) as if holding a curtain, eyes open. Pip stands in the corner that the fold has left free, so it hides neither face.",
+  "HAND": "foil w 3.6, h 3.0, thick 0.04, fold 0, position (0,-0.95,0.64), rotation 0 (shiny to camera), sweep 0. Pip behind it: feet (0,-4.4,-0.3), s 0.9, both arms up (armL armR 0.9), hands on the lower edge, eyes open.",
+  "FRAMES": "potato L at (-2.8,-4.4,0), potato R at (2.8,-4.4,0), rotation 0, scale 1.",
+  "MILL": "bench steel 1, rise 1. Roll radius 1.7, axis along z. Roll centres at (0, -2.2 +- (1.7 + gap/2), 0).",
+  "LYING-A": "upper sheet on the pass line: foil rotation.x = -90 deg, h 3.0 (now the depth), shiny UP. position (px, -2.2 + off, 0). World x of a point = px + local x.",
+  "LYING-B": "lower sheet: rotation.x = +90 deg, shiny DOWN, position (px, -2.2 - off, 0). The same `thick` and `lift` functions give the mirror image of A.",
+  "SQUEEZE": "half height of the stack at world x: H(x)= x>=0 ? g/2 : min(h0, g/2 + 1.7 - sqrt(2.89 - x*x)) for x>-1.7, h0 further left. g = bench gap, h0 = half height before the gap. One sheet: thick = 2H, off 0. Two sheets: each thick = H - 0.01, lift so that the inner face stays 0.01 from the pass line.",
+  "PAIR": "two sheets, h0 0.31, g 0.50: after the gap each sheet is 0.24 thick, A top at y -1.95, B top (inner face) at y -2.21, 0.02 dark line between. off = 0.13 after the gap. w 12. done = -px (so looks are final right of the gap).",
+  "LENS-ON": "lens at SCREEN(0,-1.9,2.4), size 1 (radius 3.2 on screen), rotation.z 0. LENS-OFF: same at SCREEN(9.5,-1.9,2.4).",
+  "PIP-SIDE": "feet (4.3,-4.4,1.6), s 0.8, turn -0.5, lean 0, squash 0, armL armR 0.12, eyes open."
+ },
+ "faces": {
+  "why": "Copy these values literally in foil.js, potato.js and lens.js so the looks match without a shared file. All faces are opaque, FrontSide per face.",
+  "FACE-SHINY": "MeshPhysicalMaterial color #E4E9EF, metalness 1, roughness 0.07, envMapIntensity 1.6. A flat mirror facing us would look like plain grey, so PAINT the mirror: a texture of 7 hard-edged slanted bands (18 deg from vertical), alternating near-white #FFFFFF and dark #4A515C with mid #AEB7C3, irregular widths, as map, plus the same as emissiveMap at 0.25. Contrast at least 4:1. Few, large bands: must read as chrome on a phone.",
+  "FACE-DULL": "color #A3A8AE, metalness 0.75, roughness 0.62, envMapIntensity 0.9, NO bands, only a very fine even grain (2% contrast) and one wide soft gradient (10%).",
+  "FACE-RAW": "color #BEC3C9, metalness 0.9, roughness 0.4, faint lengthwise brushing. Before the last pass, both faces.",
+  "edges": "The cut edge is split along its middle: the half next to the shiny face has FACE-SHINY colour #F4F8FC at 1.15 brightness, the half next to the dull face has #7F858C. So even edge-on the viewer sees bright outside, grey inside."
+ },
+ "props": [
+  {
+   "id": "foil",
+   "what": "HERO. One bendable thin sheet with two different faces. Used hanging, held, lying in the mill (as a thick strip, one sheet or one of two) and as a dashed ghost. Small handling creases, no print.",
+   "parts": [
+    "front face (+z) = FACE-SHINY",
+    "back face (-z) = FACE-DULL",
+    "4 edges, each split in a bright and a grey half",
+    "dashed outline, white #FCFAF8, dash 0.28, gap 0.18",
+    "highlight band for `sweep`",
+    "soft yellow reflection of Pip for `pipX`"
+   ],
+   "controls": [
+    "w, h: size in units, may change every frame",
+    "thick: number, or function(localX) -> thickness",
+    "lift: null or function(localX) -> shift of the centre surface along +z. Normals must follow. Grid at least 120 x 24, rebuilt only when inputs change",
+    "fold 0..4.2: the lower right corner (+x,-y) is turned over toward +z along a 45 deg line; value = length of each leg of the turned triangle. Rolled over a radius of 0.16, not a sharp crease, then lies 0.1-0.25 in front. The turned triangle shows the DULL face; its tip lies at (w/2-fold, -h/2+fold)",
+    "raw 0..1: 1 = both faces FACE-RAW",
+    "done: null or local x; left of it both faces are RAW, right of it final, blend 0.15 wide",
+    "hills 0..1: the back face gets irregular bumps, amplitude 0.05 at 1, pitch 0.15-0.3, also along the edge line, only right of `done`",
+    "glowF, glowB 0..1: the front / back face AND its half of the edge lights up (front white-blue, back warm grey #C9B99A)",
+    "sweep 0..1: bright highlight crosses the front face from left to right; on the back face the same control gives only a wide, weak glow. 0 and 1 = off",
+    "pipX null or local x: blurred yellow gumdrop-shaped patch about 1.0 x 1.9, 45% opacity, standing at the lower edge of the FRONT face only. Back face: nothing",
+    "tear {k 0..1, x}: jagged gap across the full depth (h) at local x, opens from the -y edge to the +y edge, 0.7 wide at 1; the two lips curl up 0.35",
+    "ghostFrom null or local x: right of it the sheet is invisible and only its dashed outline stays. -w/2 = whole sheet is a dashed outline",
+    "dashW: line width of the dashes, default 0.07",
+    "ghostA 0..1: opacity of the dashes"
+   ],
+   "size_units": "Origin: centre of the sheet, lies in the local XY plane. Typical: 6.2 x 4.65 x 0.04; 3.6 x 3.0 x 0.04; lying 12 x 3.0 x 0.24."
+  },
+  {
+   "id": "roll",
+   "what": "Roll of foil on a simple kitchen holder. The hanging sheet is NOT part of it (that is `foil`).",
+   "parts": [
+    "foil cylinder radius 0.62, 6.2 long, axis x, FACE-SHINY bands running along x, fine spiral edge on both ends",
+    "cardboard core radius 0.24, sticks out 0.15 at each end, #B58A5A",
+    "two warm wood posts at x +-3.75, 0.34 wide, 0.5 deep, from y -4.95 to 0.35 (local), small round caps, steel axle"
+   ],
+   "controls": [
+    "spin: angle in radians about x (sheet pulled down by d means spin = d/0.62)",
+    "rise 0..1: 1 = in place, 0 = whole prop 7.0 lower (hidden behind the bench front; everything below the bench top and behind z 2.5 is invisible from CAM-0)"
+   ],
+   "size_units": "Origin: centre of the cylinder; placed at (0,0.55,0). Top of the cylinder at local y 0.62."
+  },
+  {
+   "id": "bench",
+   "what": "THE STAGE, always there. Kitchen table that turns into a steel bench, with two big polished rolls that rise out of it, and a low warm glow for baking.",
+   "parts": [
+    "plate 10.6 wide, 5 deep, 0.9 thick, rounded edges",
+    "wood look: warm oak #B98552 with calm long grain, light front edge",
+    "steel look: brushed #8E97A3, two rows of bolts on the front face",
+    "upper and lower roll: radius 1.7, 2.8 long (z -1.4..1.4), mirror-polished steel, hard dark and light streaks along the axis, dark hub and ONE small orange dot near the rim on the front end so turning is visible",
+    "tags on the front face at x -2.8 and +2.8",
+    "thin heating strip along the front edge, off when heat 0"
+   ],
+   "controls": [
+    "steel 0..1: wipe from wood to steel from left to right along a bright line, 0 and 1 clean",
+    "rise 0..1: 0 = both rolls fully hidden under the plate (below y -5.3 world, clipped at the plate top), 1 = MILL pose. They come up together with a small overshoot",
+    "gap: distance between the rolls in units, default 0.5",
+    "run: travelled material length; upper roll rotation.z = +run/1.7, lower = -run/1.7",
+    "flash 0..1: bright rim ring on both front ends",
+    "contact 0..1: short light line where each roll touches the sheet (x -0.3..0)",
+    "heat 0..1: strip glows orange #FF8A3C and a soft warm light falls on things standing on the plate",
+    "tagL, tagR 0..1: 'Bóng vào trong' (left) and 'Mờ vào trong' (right), 46 px bold, white on ink pill, centred on the front face at local y -0.45"
+   ],
+   "size_units": "Origin: centre of the top face, at (0,-4.4,0). Lower roll is half sunk in a slot of the plate."
+  },
+  {
+   "id": "potato",
+   "what": "One potato place: dashed frame, potato, its foil wrapper and a thermometer. Two instances, equal in every way except `inside`.",
+   "parts": [
+    "potato 3.0 x 1.7 x 1.7, lying, #C99A5B, few eyes and spots",
+    "dashed potato-shaped outline 3.7 x 2.3, centre at local (0,1.0,0.95), white",
+    "solid outline of the same shape in green #35C57A",
+    "foil wrapper: sheet 3.6 x 3.0 that morphs from flat to a crumpled shell with twisted ends, 3.5 x 1.9",
+    "thermometer: steel probe, white rounded tube 0.5 wide, red column, no figures, no marks with numbers; top at local y 4.2"
+   ],
+   "controls": [
+    "inside 'shiny' | 'dull': the face that touches the potato",
+    "frame 0..1: dashed outline draws itself clockwise",
+    "solid 0..1: outline turns solid green with a small pop",
+    "body 0..1: potato scales in (0 = invisible)",
+    "drop: height of the potato above its place, units",
+    "wrap 0..1: 0 = flat sheet at local centre (0,3.45,0.64), its INSIDE face toward the camera, same look as `foil` at 3.6 x 3.0, fold 0. 0..0.4 = goes back and down behind the potato, 0.4..0.9 = sides come round to the front (now the OUTSIDE face is seen), 0.9..1 = ends twist. null = no wrapper",
+    "squash 0..1: 8% flatter at 1, base fixed",
+    "hot 0..1: warm tint and small steam wisps",
+    "thermo 0..1: thermometer pops in from above",
+    "level 0..1: height of the red column"
+   ],
+   "size_units": "Origin: bottom centre (stands on the bench). Scale 1."
+  },
+  {
+   "id": "lens",
+   "what": "Big round magnifier with two built-in pictures. Opaque dark glass, so what is behind it disappears.",
+   "parts": [
+    "steel ring, outer radius 3.2, inner 2.95, 0.3 deep, soft highlight",
+    "disc #15171B, everything inside is clipped to radius 2.95",
+    "short handle toward lower right (-45 deg), 1.3 long, warm red",
+    "PICTURE hair: floor line at y -1.35. Left: cut of ONE finished foil, block from x -2.95 to -0.35, 0.5 thick, upper half bright, lower half grey (split as in `faces`). Right: cut of a hair, disc radius 1.25, centre (1.25,-0.10), dark brown with darker core and scaly rim. Ratio 5 : 1 (typical hair 60-80 um, household foil 12-16 um)",
+    "PICTURE faces: left half x<0 = shiny surface seen at an angle, smooth, with about 14 fine parallel lines along x; right half = dull surface, random hills 0.15-0.4 high, same metal. Mean surface height y -1.3. Thin vertical divider",
+    "5 rays to the left half and 5 rays to the right half: same colour #FFD86B, width 0.07, length and brightness"
+   ],
+   "controls": [
+    "view 'hair' | 'faces'",
+    "hair 0..1: hair disc rolls in from the right edge to its place, turning",
+    "bars 0..1: two height brackets, a tiny one at the foil and a tall one at the hair (no numbers)",
+    "focus 0..1: picture goes from blurred/dim to sharp",
+    "inS 0..1, outS 0..1: rays arrive at the shiny half (30 deg from vertical, from upper left, pitch 0.3, hit around x -1.5) / leave it parallel to the upper right",
+    "inD 0..1, outD 0..1: the same 5 rays arrive at the dull half (hit around x 1.5) / leave in 5 clearly different directions: -62, -30, 4, 33, 64 deg from vertical. All 5 stay visible",
+    "labels 0..1: for 'hair' : 'Giấy bạc' over the foil block, 'Sợi tóc' above the hair. For 'faces': 'Mặt bóng' at (-1.35,-2.1), 'Mặt mờ' at (1.35,-2.1). 46 px bold"
+   ],
+   "size_units": "Origin: centre of the glass. Faces +z."
+  },
+  {
+   "id": "box",
+   "what": "Long carton of an invented brand of non-stick foil: 'LẤP LÓ', deep green with cream type and a small leaf shape. No real brand look.",
+   "parts": [
+    "carton 6.0 x 2.4 x 1.8",
+    "front: 'LẤP LÓ' large (cap 0.8), 'Giấy bạc chống dính' 50 px below",
+    "back: cream panel with the line 'Mặt này chạm đồ ăn' (52 px, two lines allowed), and a thick arrow from it up to the slit",
+    "sheet tongue 5.4 wide that comes out of the top slit, plain FACE-RAW on both sides (this box does not say that one look is the non-stick one)"
+   ],
+   "controls": [
+    "turn: rotation about y in radians, 0 = front, PI = back",
+    "tongue 0..1: sheet stands 1.1 out of the slit",
+    "mark 0..1: line and arrow light up in yellow #FFC233, arrow grows to the face of the tongue that looks at us",
+    "squash 0..1"
+   ],
+   "size_units": "Origin: bottom centre. Total height with tongue 3.5."
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "from": "start",
+   "to": [
+    "l3",
+    0
+   ],
+   "lines": [
+    "l1",
+    "l2"
+   ],
+   "props": [
+    "foil",
+    "roll",
+    "bench",
+    "potato x2"
+   ],
+   "enter": "HOME. This is also the last frame of the reel.",
+   "action": [
+    {
+     "on": [
+      "l1",
+      0
+     ],
+     "do": "From t=0 the sheet sways (+-1.5 deg about its top edge, sine starting at 0) and Pip lifts the fold a little: fold 3.0 to 3.15 and back"
+    },
+    {
+     "on": [
+      "l1",
+      "tờ"
+     ],
+     "do": "Pip gives the sheet a tug: one soft wave runs down it (lift amplitude 0.12)"
+    },
+    {
+     "on": [
+      "l1",
+      "bạc"
+     ],
+     "do": "Pip gives the corner a quick flick: fold 3.0 to 2.5 and back, so both faces flash: one sheet, two looks"
+    },
+    {
+     "on": [
+      "l1",
+      "mặt"
+     ],
+     "do": "Pip leans back and looks up at the shiny face, its reflection appears (pipX 1.2)"
+    },
+    {
+     "on": [
+      "l1",
+      "bóng"
+     ],
+     "do": "sweep 0 to 1 in 0.45 s: a hard highlight crosses the shiny face. Pip's yellow reflection stays clear in it. Giant BÓNG stands over this side"
+    },
+    {
+     "on": [
+      "l1",
+      "mờ"
+     ],
+     "do": "Pip pulls the fold up: fold 3.0 to 3.6, overshoot. The dull triangle faces us, with only a soft glow. Giant MỜ stands over this side. Pip looks from one face to the other"
+    },
+    {
+     "on": [
+      "l2",
+      0
+     ],
+     "do": "Zip: the sheet comes off the roll (roll spin +0.6). In 0.3 s fold to 0, size 6.2 x 4.65 to 3.6 x 3.0, to HAND position. Roll rise 1 to 0 in 0.35 s"
+    },
+    {
+     "on": [
+      "l2",
+      "khoai"
+     ],
+     "do": "Two dashed potato outlines draw themselves, left then right 0.1 s later (frame 0 to 1 in 0.35 s), body 0, wrap null"
+    },
+    {
+     "on": [
+      "l2",
+      "nướng"
+     ],
+     "do": "Pip has hopped to the HAND place and holds the sheet over its head, squash on landing. tagL, tagR 0 to 1"
+    },
+    {
+     "on": [
+      "l2",
+      "mặt"
+     ],
+     "do": "Sheet leans to the left frame: x 0 to -0.5, tilt 6 deg, shiny face to us. Left frame pulses"
+    },
+    {
+     "on": [
+      "l2",
+      "nào"
+     ],
+     "do": "Flip: rotation.y 0 to 180 deg in 0.3 s, x to +0.5: dull face to us. Right frame pulses"
+    },
+    {
+     "on": [
+      "l2",
+      "trong"
+     ],
+     "do": "Flip on to 360 deg (= 0), x back to 0, settles. Pip shrugs, eyes wide, then open"
+    }
+   ],
+   "exit": "HAND (rotation.y exactly 0). CAM-0. bench steel 0, rise 0, tagL tagR 1. FRAMES: frame 1, solid 0, body 0, wrap null, thermo 0. roll rise 0 (drop it from s2).",
+   "transition": "Same picture goes on in s2; the sheet Pip holds is the one that enters the mill.",
+   "mascot": "Holds the corner like a curtain, pulls it, then flips the sheet between the two empty places",
+   "camera": "CAM-0, locked",
+   "labels": [
+    "Bóng vào trong",
+    "Mờ vào trong"
+   ],
+   "sound": [
+    "soft foil rustle from 0",
+    "bright glassy shimmer on bóng",
+    "dull soft pat on mờ",
+    "paper-thin rip on l2 start",
+    "two pencil-like runs for the dashed frames",
+    "two foil flaps on nào and trong"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s2",
+   "from": [
+    "l3",
+    0
+   ],
+   "to": [
+    "l5",
+    0
+   ],
+   "lines": [
+    "l3",
+    "l4"
+   ],
+   "props": [
+    "foil",
+    "bench",
+    "potato x2"
+   ],
+   "enter": "Exactly s1 exit.",
+   "action": [
+    {
+     "on": [
+      "l3",
+      0
+     ],
+     "do": "Pip throws the sheet up 0.5, dashed frames undraw and tags go out in 0.25 s. Camera CAM-0 to CAM-MILL from here to 'nhôm'"
+    },
+    {
+     "on": [
+      "l3",
+      "xưởng"
+     ],
+     "do": "bench steel 0 to 1, a bright line runs from left to right in 0.45 s: the table is now a steel bench. Pip jumps aside to PIP-SIDE"
+    },
+    {
+     "on": [
+      "l3",
+      "cán"
+     ],
+     "do": "Both rolls rise (rise 0 to 1 in 0.35 s, small overshoot), gap 0.9, and begin to turn (run from 0, 1.5 units/s). The sheet tips flat: LYING-A, off 0, px -3.4, w 3.6, h 3.0"
+    },
+    {
+     "on": [
+      "l3",
+      "nhôm"
+     ],
+     "do": "Going back in time: in place the thin sheet swells to a thick strip, thick 0.04 to 0.9 with a wobble, raw to 1"
+    },
+    {
+     "on": [
+      "l3",
+      "xem"
+     ],
+     "do": "Pip beckons; strip jerks 0.2 toward the gap and stops (head x -1.4)"
+    },
+    {
+     "on": [
+      "l4",
+      "chạy"
+     ],
+     "do": "Strip moves, head enters the gap. Rolls grip it: gap 0.50, thickness from SQUEEZE with h0 0.45"
+    },
+    {
+     "on": [
+      "l4",
+      "trục"
+     ],
+     "do": "flash 0 to 1 to 0: both roll rims light up, upper first, lower 0.1 s later. Head comes out at x 0.9, visibly thinner"
+    },
+    {
+     "on": [
+      "l4",
+      "ép"
+     ],
+     "do": "Rolls close: gap 0.50 to 0.24 with a 0.05 shake of the rolls. contact 1. Strip behind the gap bulges 0.05"
+    },
+    {
+     "on": [
+      "l4",
+      "mỏng"
+     ],
+     "do": "The thin end shoots out to the right: head x to 6.0 in 0.35 s, thickness 0.24. Pip catches it and is pushed back 0.3. Giant MỎNG behind the rolls"
+    },
+    {
+     "on": [
+      "l4",
+      "đi"
+     ],
+     "do": "Thin part ripples (lift 0.06), rolls keep turning"
+    }
+   ],
+   "exit": "CAM-MILL. bench steel 1, rise 1, gap 0.24, contact 0, flash 0, run = 12.0. foil LYING-A raw 1, off 0, one strip that reaches from x -6.5 to +6.5 (w 13, px 0), h 3.0, SQUEEZE h0 0.45 g 0.24, lift null. Pip PIP-SIDE. No potatoes.",
+   "transition": "Same bench goes on; the lens slides over the gap.",
+   "mascot": "Throws the sheet in, then catches the thin end",
+   "camera": "CAM-0 to CAM-MILL between l3 start and 'nhôm', eased, then still",
+   "labels": [
+    "Minh họa, không đúng tỉ lệ (46 px, white 85%, at SCREEN(0,-5.35,2.6), from 'nhôm' to the end)"
+   ],
+   "sound": [
+    "metal sheen sweep on xưởng",
+    "two heavy rollers rise, low hum starts and stays until s6",
+    "rubbery swell on nhôm",
+    "press groan on ép",
+    "fast metal slide on mỏng"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s3",
+   "from": [
+    "l5",
+    0
+   ],
+   "to": [
+    "l7",
+    0
+   ],
+   "lines": [
+    "l5",
+    "l6"
+   ],
+   "props": [
+    "foil",
+    "bench",
+    "lens"
+   ],
+   "enter": "Exactly s2 exit. Lens LENS-OFF, view 'hair', hair 0, bars 0, focus 0.2, labels 0. Label 'Minh họa, không đúng tỉ lệ' still on; it goes out in the first 0.15 s.",
+   "action": [
+    {
+     "on": [
+      "l5",
+      0
+     ],
+     "do": "Lens slides in from the right to LENS-ON in 0.28 s with a small overshoot, pushed by Pip at its rim (Pip stays at PIP-SIDE, leans)"
+    },
+    {
+     "on": [
+      "l5",
+      "hơn"
+     ],
+     "do": "focus to 1. We see the cut of the finished foil, tiny bracket pops (bars 0 to 0.4), label 'Giấy bạc'"
+    },
+    {
+     "on": [
+      "l5",
+      "sợi_tóc"
+     ],
+     "do": "Hair disc rolls in from the right and stops next to the foil within 0.35 s: five times as tall. Label 'Sợi tóc'"
+    },
+    {
+     "on": [
+      "l5",
+      "mấy"
+     ],
+     "do": "Tall bracket shoots up beside the hair (bars to 1). Pip looks up at it, eyes wide, arms up"
+    },
+    {
+     "on": [
+      "l5",
+      "lần"
+     ],
+     "do": "Hair gives one heavy wobble. Behind the lens the old strip has run out to the right (px 0 to 14 during l5)"
+    },
+    {
+     "on": [
+      "l6",
+      0
+     ],
+     "do": "Lens slides off to LENS-OFF in 0.25 s. Free mill, rolls apart by 0.12"
+    },
+    {
+     "on": [
+      "l6",
+      "một"
+     ],
+     "do": "One single thin sheet comes in from the left: LYING-A, off 0, raw 1, w 9, thick 0.10 (SQUEEZE h0 0.06, g 0.10), head at x -3.5. It trembles already (lift 0.05, fast)"
+    },
+    {
+     "on": [
+      "l6",
+      "một#2"
+     ],
+     "do": "Its head goes through the gap and out to x 1.5"
+    },
+    {
+     "on": [
+      "l6",
+      "dễ"
+     ],
+     "do": "Head at x 3.2. Tremble grows to 0.14, a small notch shows at x 1.9 (tear k 0.12, tear.x = 1.9 - px)"
+    },
+    {
+     "on": [
+      "l6",
+      "rách"
+     ],
+     "do": "tear k to 1 in 0.1 s: a jagged gap across the whole sheet, lips curl up. Rolls stop dead (run frozen, 0.06 jolt). Giant RÁCH. Pip winces: eyes effort, squash 0.2"
+    }
+   ],
+   "exit": "CAM-MILL. bench steel 1, rise 1, gap 0.10, run frozen at 24.0 (turning speed is free while the lens hides the gap). foil LYING-A raw 1 w 9 px -1.1 (head x 3.4) thick 0.10, tear {k 1, x 3.0}, lift null. Lens gone. Pip PIP-SIDE, eyes effort allowed.",
+   "transition": "Same picture goes on; the torn sheet is cleared away in s4.",
+   "mascot": "Pushes the lens in, is dwarfed by the hair, winces at the tear",
+   "camera": "CAM-MILL, still. 0.05 shake on 'rách', gone in 0.2 s",
+   "labels": [
+    "Giấy bạc",
+    "Sợi tóc",
+    "Cùng độ phóng to (46 px at SCREEN(0,-5.35,2.6), with the lens)"
+   ],
+   "sound": [
+    "glass slide in",
+    "small tick for the foil, big wooden roll for the hair",
+    "light fluttering of thin metal from một",
+    "sharp foil rip on rách, hum stops"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s4",
+   "from": [
+    "l7",
+    0
+   ],
+   "to": [
+    "l8",
+    0
+   ],
+   "lines": [
+    "l7"
+   ],
+   "props": [
+    "foil x3",
+    "bench"
+   ],
+   "enter": "Exactly s3 exit.",
+   "action": [
+    {
+     "on": [
+      "l7",
+      0
+     ],
+     "do": "The two torn halves are pulled off left and right in 0.25 s. Rolls stand still, gap opens to 0.9"
+    },
+    {
+     "on": [
+      "l7",
+      "cuối"
+     ],
+     "do": "Sheet B slides in from the left and stops: LYING-B, raw 1, w 12, thick 0.30, off 0.16, px -6.9 (head x -0.9, just before the gap)"
+    },
+    {
+     "on": [
+      "l7",
+      "người"
+     ],
+     "do": "An empty dashed outline of the same size appears 1.5 above B (a foil with ghostFrom -w/2, LYING-A, y -0.55) and bobs 0.1: one is missing here. Pip points at it"
+    },
+    {
+     "on": [
+      "l7",
+      "chồng"
+     ],
+     "do": "Sheet A comes down from above (from y 3.5) into the dashed outline and fills it, dashes vanish"
+    },
+    {
+     "on": [
+      "l7",
+      "hai"
+     ],
+     "do": "A, now solid, sinks on and lands on B (y -2.2 + 0.16): flat clap, both dip 0.06. Pip claps its hands flat together at the same moment"
+    },
+    {
+     "on": [
+      "l7",
+      "lá"
+     ],
+     "do": "Small ripple runs from left to right through both"
+    },
+    {
+     "on": [
+      "l7",
+      "rồi"
+     ],
+     "do": "Rolls start again, gap closes to 0.50. Pair moves slowly"
+    },
+    {
+     "on": [
+      "l7",
+      "cán"
+     ],
+     "do": "Head of the PAIR goes into the gap, contact 1, head x 0. Rolls and sheets travel at the same speed, about 4 units/s"
+    },
+    {
+     "on": [
+      "l7",
+      "chung"
+     ],
+     "do": "Head is out at x 1.0, both sheets together, still one on the other. Pip hops onto the top sheet and rides along"
+    }
+   ],
+   "exit": "CAM-MILL. bench steel 1, rise 1, gap 0.50, contact 1, run = 27.9 (= 24.0 + 3.9 travelled). PAIR with px -3.0 (head x 3.0), done 3.0, raw 0, hills 1, glow 0, lift from SQUEEZE only. Pip on A: feet (2.3,-1.95,0), s 0.8, turn -0.3, arms 0.3, eyes happy.",
+   "transition": "Push in on the gap (camera only) in s5.",
+   "mascot": "Misses the second sheet, claps, rides the pair",
+   "camera": "CAM-MILL, still",
+   "labels": [
+    "Minh họa, không đúng tỉ lệ (46 px at SCREEN(0,-5.35,2.6), from 'chồng')"
+   ],
+   "sound": [
+    "two fast slides out",
+    "slide and stop",
+    "soft pop for the dashed frame",
+    "flat metal clap on hai",
+    "hum starts again on rồi, deeper grip on cán"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s5",
+   "from": [
+    "l8",
+    0
+   ],
+   "to": [
+    "l10",
+    0
+   ],
+   "lines": [
+    "l8",
+    "l9"
+   ],
+   "props": [
+    "foil x2",
+    "bench"
+   ],
+   "enter": "Exactly s4 exit.",
+   "action": [
+    {
+     "on": [
+      "l8",
+      0
+     ],
+     "do": "Camera CAM-MILL to MACRO-IN in 0.5 s. Slow motion: run 1.0 units/s, head of the pair from x 3.0 to 4.7 by 'nên', then 0.4 units/s (always beyond the frame edge). Pip goes along on the sheet, s 0.8 to 0.25, to feet x 3.95, out of view to the right"
+    },
+    {
+     "on": [
+      "l8",
+      "ngoài"
+     ],
+     "do": "Only the two OUTER faces light up: glowF 1 on A and B, seen as the top band and the lowest edge line"
+    },
+    {
+     "on": [
+      "l8",
+      "áp"
+     ],
+     "do": "contact 1, bright line where steel touches the outer faces, upper and lower at once. Rolls press: gap 0.50 to 0.48 to 0.50"
+    },
+    {
+     "on": [
+      "l8",
+      "bóng_loáng"
+     ],
+     "do": "Sharp streaks run round both steel rolls (flash 1 to 0)"
+    },
+    {
+     "on": [
+      "l8",
+      "nên"
+     ],
+     "do": "Camera follows the sheet out of the gap: MACRO-IN to MACRO-OUT in 0.4 s, done on 'bóng'"
+    },
+    {
+     "on": [
+      "l8",
+      "bóng"
+     ],
+     "do": "sweep 0 to 1 on A and B: a mirror streak spreads over the big upper face and along the lowest edge. Pip, now in view on the sheet, sees itself in it (pipX under its feet, soft). Giant BÓNG"
+    },
+    {
+     "on": [
+      "l9",
+      "hai"
+     ],
+     "do": "glowF off. Pip bends forward and looks at the seam"
+    },
+    {
+     "on": [
+      "l9",
+      "trong"
+     ],
+     "do": "The seam glows: glowB 1 on A and B (the two INNER half edges), everything else dims by 20%"
+    },
+    {
+     "on": [
+      "l9",
+      "áp"
+     ],
+     "do": "Camera back to MACRO-IN (from 'chỉ', 0.35 s). At the gap the two inner faces are pushed together, two small arrows (white, up and down) point at the seam"
+    },
+    {
+     "on": [
+      "l9",
+      "nhau"
+     ],
+     "do": "Right after the gap the seam turns bumpy: hills 0.2 to 1 from x 0 to the right in 0.35 s (set hills 0.2 when the camera arrives; not noticeable before). No tool, no coating, no dust"
+    },
+    {
+     "on": [
+      "l9",
+      "thế"
+     ],
+     "do": "Camera again to MACRO-OUT in 0.4 s, the same move as before. Arrows gone"
+    },
+    {
+     "on": [
+      "l9",
+      "mờ"
+     ],
+     "do": "Look under the top sheet: A fades to a dashed outline right of x 2.6 (ghostFrom from the right edge to 2.6 - px, in 0.25 s). B's inner face lies open to us: satin grey, in the same place where the mirror was. Pip drops 0.26 onto it. Giant MỜ"
+    },
+    {
+     "on": [
+      "l9",
+      "mờ"
+     ],
+     "do": "Left half of the picture mirror, right half grey: hold, sweep once over both (hard streak left, weak glow right)",
+     "offset": 0.2
+    }
+   ],
+   "exit": "MACRO-OUT. bench steel 1, rise 1, gap 0.50, contact 0, flash 0, run = 30.9. PAIR with px 0.0 (head x 6.0), done 0, hills 1, glow 0, sweep 0; A ghostFrom 2.6, ghostA 1, dashW 0.03. Pip on B: feet (3.95,-2.21,0), s 0.25, turn -0.3, arms 0.12, eyes open. Label on.",
+   "transition": "Same picture goes on; the lens moves over the border between mirror and grey.",
+   "mascot": "Rides the sheet, sees itself in the mirror, drops onto the dull sheet",
+   "camera": "CAM-MILL, MACRO-IN, MACRO-OUT, MACRO-IN, MACRO-OUT as above. Twice the same move: first outer faces, then inner faces",
+   "labels": [
+    "Minh họa, không đúng tỉ lệ (SCREEN(0,-5.35,2.6), 46 px on screen, all scene)"
+   ],
+   "sound": [
+    "whoosh in, hum becomes low and slow",
+    "pressing creak on áp",
+    "bright shimmer (as s1) on bóng",
+    "whoosh back",
+    "dry granular crunch on nhau",
+    "whoosh",
+    "soft dull pat (as s1) on mờ"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s6",
+   "from": [
+    "l10",
+    0
+   ],
+   "to": [
+    "l11",
+    0
+   ],
+   "lines": [
+    "l10"
+   ],
+   "props": [
+    "foil x2",
+    "bench",
+    "lens"
+   ],
+   "enter": "Exactly s5 exit. Lens LENS-OFF, view 'faces', focus 0.2, all rays 0, labels 0.",
+   "action": [
+    {
+     "on": [
+      "l10",
+      0
+     ],
+     "do": "Lens slides in from the right to LENS-ON in 0.28 s and stops over the border: mirror half left, grey half right. Pip holds its rim"
+    },
+    {
+     "on": [
+      "l10",
+      "kỹ"
+     ],
+     "do": "focus 0.2 to 1, labels 1: fine straight lines left, random hills right"
+    },
+    {
+     "on": [
+      "l10",
+      "nhé"
+     ],
+     "do": "Pip leans over the rim and peers in; slight lens turn of 3 deg and back"
+    },
+    {
+     "on": [
+      "l10",
+      "Ánh"
+     ],
+     "do": "Five rays come down on the shiny half (inS 0 to 1 in 0.3 s)"
+    },
+    {
+     "on": [
+      "l10",
+      "sáng"
+     ],
+     "do": "They leave side by side (outS 0 to 1 by 'vào') and stay lit"
+    },
+    {
+     "on": [
+      "l10",
+      "mặt"
+     ],
+     "do": "The same five rays come down on the dull half (inD 0 to 1, hit on 'mờ')"
+    },
+    {
+     "on": [
+      "l10",
+      "bắn"
+     ],
+     "do": "They burst off the hills, first two directions (outD 0 to 0.4)"
+    },
+    {
+     "on": [
+      "l10",
+      "tứ_tung"
+     ],
+     "do": "All five fly apart in all directions (outD to 1, overshoot). Pip ducks: squash 0.35, eyes effort. Giant TỨ TUNG behind"
+    },
+    {
+     "on": [
+      "l10",
+      "tứ_tung"
+     ],
+     "do": "Both bundles pulse once together: five left, five right, same light",
+     "offset": 0.35
+    }
+   ],
+   "exit": "MACRO-OUT, mill and pair exactly as at s5 exit except that the sheets crept on by 0.3 during the scene: px 0.3, done -0.3, run 31.2, A ghostFrom 2.3 (the border stays at world x 2.6). Lens LENS-ON, view 'faces', focus 1, inS outS inD outD 1, labels 1. Pip feet (3.95,-2.21,0), s 0.25, squash 0, arms 0.12, eyes open. Label on.",
+   "transition": "Pull back in s7 while the lens leaves.",
+   "mascot": "Holds the lens, peers in, ducks from the rays",
+   "camera": "MACRO-OUT, still",
+   "labels": [
+    "Mặt bóng",
+    "Mặt mờ",
+    "Minh họa, không đúng tỉ lệ (SCREEN(0,-5.35,2.6))"
+   ],
+   "sound": [
+    "glass slide",
+    "focus click",
+    "five soft plinks in one chord (shiny)",
+    "five plinks scattered in time and pitch (dull)",
+    "hum very low"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s7",
+   "from": [
+    "l11",
+    0
+   ],
+   "to": [
+    "l13",
+    0
+   ],
+   "lines": [
+    "l11",
+    "l12"
+   ],
+   "props": [
+    "foil x2",
+    "bench",
+    "lens",
+    "potato x2"
+   ],
+   "enter": "Exactly s6 exit.",
+   "action": [
+    {
+     "on": [
+      "l11",
+      0
+     ],
+     "do": "Lens off to the right in 0.2 s, label out, A solid again (ghostFrom null). Camera MACRO-OUT to CAM-0 in 0.45 s"
+    },
+    {
+     "on": [
+      "l11",
+      "tách"
+     ],
+     "do": "The pair opens right of the gap: A bends up, B bends down (lift = +0.35*(x-0.6)^2 for x>0.6, capped at 1.5, same function for both). Pip jumps off, grows to s 0.8"
+    },
+    {
+     "on": [
+      "l11",
+      "ra"
+     ],
+     "do": "Tail leaves the gap (w 12 to 3.6, centre x 2.6), thick 0.24 to 0.04: two free sheets, rolls keep turning"
+    },
+    {
+     "on": [
+      "l11",
+      "mỗi"
+     ],
+     "do": "They swing apart: A to (-2.8,-0.95,0.64), B to (2.8,-0.95,0.64), rotation.x to 0, so both show the shiny face. Rolls sink (rise 1 to 0 in 0.35 s). Pip lands between them: feet (0,-4.4,0.6)"
+    },
+    {
+     "on": [
+      "l11",
+      "bóng"
+     ],
+     "do": "sweep over both mirror faces at the same time; fold 0 to 1.2 on both, so a grey corner shows, as in frame 0. Pip points at both (arms 0.5)"
+    },
+    {
+     "on": [
+      "l11",
+      "mờ"
+     ],
+     "do": "fold to 0 and both flip, rotation.y 0 to 180 deg in 0.28 s: two dull faces"
+    },
+    {
+     "on": [
+      "l12",
+      "vậy"
+     ],
+     "do": "bench steel 1 to 0: wood comes back from left to right. The dashed frames draw again in the same places, tags on"
+    },
+    {
+     "on": [
+      "l12",
+      "quay"
+     ],
+     "do": "Left sheet flips back to shiny (rotation.y to 360), right stays dull: that is the face that will touch the potato"
+    },
+    {
+     "on": [
+      "l12",
+      "nào"
+     ],
+     "do": "Two equal potatoes drop into the frames together (body 1, drop 2.5 to 0), squash on landing"
+    },
+    {
+     "on": [
+      "l12",
+      "bạc"
+     ],
+     "do": "Swap each foil for its potato's own sheet (wrap 0, same pose; L inside 'shiny', R inside 'dull'). Both sheets slip down behind and round the potatoes: wrap 0 to 1 until 'mặt'. Left is grey outside, right is mirror outside"
+    },
+    {
+     "on": [
+      "l12",
+      "mặt#2"
+     ],
+     "do": "Left potato hops 0.35"
+    },
+    {
+     "on": [
+      "l12",
+      "nào#2"
+     ],
+     "do": "Right potato hops 0.35, same height"
+    },
+    {
+     "on": [
+      "l12",
+      "được"
+     ],
+     "do": "Both dashed frames turn solid green at the same time (solid 1, pop). Giant ĐƯỢC. Pip throws both arms up, happy"
+    }
+   ],
+   "exit": "CAM-0. bench steel 0, rise 0, heat 0, tagL tagR 1. FRAMES: both frame 1, solid 1, body 1, drop 0, wrap 1, squash 0, hot 0, thermo 0, level 0; L inside 'shiny', R inside 'dull'. No foil, no lens. Pip feet (0,-4.4,0.6), s 0.8, turn 0, armL armR 0.85, eyes happy.",
+   "transition": "Same picture goes on; heat comes up.",
+   "mascot": "Jumps off, points at both, celebrates",
+   "camera": "MACRO-OUT to CAM-0 in the first 0.45 s, then locked",
+   "labels": [
+    "Bóng vào trong",
+    "Mờ vào trong"
+   ],
+   "sound": [
+    "whoosh out",
+    "thin peeling sound on tách",
+    "two flaps on mờ",
+    "wood knock on the wipe end",
+    "double thud of potatoes",
+    "long foil crumple until mặt",
+    "two-note chime on được"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s8",
+   "from": [
+    "l13",
+    0
+   ],
+   "to": [
+    "l15",
+    0
+   ],
+   "lines": [
+    "l13",
+    "l14"
+   ],
+   "props": [
+    "potato x2",
+    "bench",
+    "box"
+   ],
+   "enter": "Exactly s7 exit. Giant ĐƯỢC is still up for 0.35 s: nothing of this scene above y 0.4 before that.",
+   "action": [
+    {
+     "on": [
+      "l13",
+      0
+     ],
+     "do": "heat 0 to 1, hot 0 to 1. Thermometers pop in from above (thermo 1), top at y -0.2. Pip lowers its arms, shields its face from the heat"
+    },
+    {
+     "on": [
+      "l13",
+      "như"
+     ],
+     "do": "Both red columns climb at the same speed (level 0.1 to 0.8, one function for both)"
+    },
+    {
+     "on": [
+      "l13",
+      "chẳng_khác"
+     ],
+     "do": "They stop at the same height; a dashed level line draws between the two tips, straight. Pip looks left, right, left"
+    },
+    {
+     "on": [
+      "l13",
+      "gì"
+     ],
+     "do": "Pip shrugs (arms 0.35, lean)"
+    },
+    {
+     "on": [
+      "l14",
+      0
+     ],
+     "do": "heat off; potatoes, frames, tags and thermometers slide out, left one to the left, right one to the right, 0.3 s"
+    },
+    {
+     "on": [
+      "l14",
+      "chống_dính"
+     ],
+     "do": "Box slides in from the left and stops in the middle at (-0.7,-4.4,0), turn 0, small squash. Pip jumps aside to (3.9,-4.4,0.9), s 0.9"
+    },
+    {
+     "on": [
+      "l14",
+      "dùng"
+     ],
+     "do": "Pip gives the box a push: it spins, turn 0 to PI, done on 'nào'"
+    },
+    {
+     "on": [
+      "l14",
+      "nào"
+     ],
+     "do": "Back panel faces us. tongue 0 to 1 pops out of the slit"
+    },
+    {
+     "on": [
+      "l14",
+      "xem"
+     ],
+     "do": "Pip hops closer (x 3.3), arm raised"
+    },
+    {
+     "on": [
+      "l14",
+      "vỏ_hộp"
+     ],
+     "do": "Pip taps the line: mark 0 to 1, the arrow grows from the line to the face of the sheet. Box nods 2 deg"
+    }
+   ],
+   "exit": "CAM-0. bench steel 0, heat 0, tags 0. box at (-0.7,-4.4,0), turn PI, tongue 1, mark 1, squash 0. Pip feet (3.3,-4.4,0.9), s 0.9, turn -0.4, left hand on the box edge (armL 0.5), armR 0.12, eyes open. No potatoes.",
+   "transition": "Box leaves and the roll comes up from behind the table in s9.",
+   "mascot": "Shields from the heat, shrugs, turns the box and taps the line",
+   "camera": "CAM-0, locked",
+   "labels": [
+    "Bóng vào trong",
+    "Mờ vào trong",
+    "LẤP LÓ",
+    "Giấy bạc chống dính",
+    "Mặt này chạm đồ ăn"
+   ],
+   "sound": [
+    "warm whoosh, low sizzle",
+    "two equal rising tones in unison, stop together",
+    "carton slide",
+    "carton spin",
+    "finger tap on carton on vỏ hộp"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s9",
+   "from": [
+    "l15",
+    0
+   ],
+   "to": "end",
+   "lines": [
+    "l15"
+   ],
+   "props": [
+    "foil x2",
+    "roll",
+    "bench",
+    "box"
+   ],
+   "enter": "Exactly s8 exit.",
+   "action": [
+    {
+     "on": [
+      "l15",
+      0
+     ],
+     "do": "Box slides out to the left in 0.25 s (tongue in). Roll rises from behind the table (rise 0 to 1 in 0.35 s). Pip goes to (2.75,-4.4,1.0)"
+    },
+    {
+     "on": [
+      "l15",
+      "sau"
+     ],
+     "do": "Foil hangs out 0.3 (w 6.2, h 0.3, y = 0.55 - h/2, z 0.64, shiny to us). Pip jumps and grabs the edge"
+    },
+    {
+     "on": [
+      "l15",
+      "xé"
+     ],
+     "do": "Pip pulls the sheet down: h 0.3 to 4.65 in 0.35 s, roll spin = (h-4.65)/0.62 so it ends at 0. Sheet swings, damped"
+    },
+    {
+     "on": [
+      "l15",
+      "nhìn"
+     ],
+     "do": "Pip takes the corner (PIP-HOME hand), looks at us"
+    },
+    {
+     "on": [
+      "l15",
+      "mờ"
+     ],
+     "do": "fold 0 to 4.0 (start at 'mặt'): the big grey face turned to us"
+    },
+    {
+     "on": [
+      "l15",
+      "nhé"
+     ],
+     "do": "Soft glow crosses the grey face (sweep 0 to 1), Pip nods"
+    },
+    {
+     "on": [
+      "l15",
+      "nó"
+     ],
+     "do": "A dashed outline of a second sheet floats in from the right: foil 2, same w, h, fold, ghostFrom -w/2, offset (1.6,-0.3,0.5), ghostA 0 to 1"
+    },
+    {
+     "on": [
+      "l15",
+      "có"
+     ],
+     "do": "It glides over the first one: offset to (0,0,0.25). Dashes lie exactly on the grey face"
+    },
+    {
+     "on": [
+      "l15",
+      "đôi"
+     ],
+     "do": "Contact: glowB 1 to 0 on the real sheet, dashes flash once. Giant ĐÔI. Pip happy"
+    },
+    {
+     "on": [
+      "l15",
+      "end"
+     ],
+     "do": "Ghost lifts off to offset (0.8,0.3,0.5) and fades (ghostA 0) in 0.35 s. Fold 4.0 to 3.0, Pip to PIP-HOME. All settled 0.1 s before the end",
+     "offset": 0.1
+    }
+   ],
+   "exit": "Exactly HOME.",
+   "transition": "Loops into s1: the sheet starts to sway.",
+   "mascot": "Pulls a fresh sheet, turns the corner, meets the missing twin",
+   "camera": "CAM-0, locked",
+   "labels": [],
+   "sound": [
+    "carton slide out",
+    "long foil pull with roll rattle on xé",
+    "soft pat on mờ",
+    "airy tone for the ghost, warm two-note chord on đôi",
+    "rustle that fits the first rustle of s1"
+   ],
+   "pre": 0,
+   "post": 0
+  }
+ ],
+ "giants": [
+  {
+   "on": [
+    "l1",
+    "bóng"
+   ],
+   "text": "BÓNG",
+   "base": 845,
+   "cap": 240,
+   "x": 330,
+   "to": [
+    "l2",
+    0
+   ],
+   "offset": 0.2
+  },
+  {
+   "on": [
+    "l1",
+    "mờ"
+   ],
+   "text": "MỜ",
+   "base": 845,
+   "cap": 240,
+   "x": 848,
+   "to": [
+    "l2",
+    0
+   ],
+   "offset": 0.2
+  },
+  {
+   "on": [
+    "l2",
+    "nào"
+   ],
+   "text": "NÀO?",
+   "base": 870,
+   "cap": 270,
+   "x": 540,
+   "to": [
+    "l3",
+    0
+   ],
+   "offset": 0
+  },
+  {
+   "on": [
+    "l4",
+    "mỏng"
+   ],
+   "text": "MỎNG",
+   "base": 840,
+   "cap": 260,
+   "x": 540,
+   "to": [
+    "l5",
+    0
+   ],
+   "offset": 0.1,
+   "keep": true
+  },
+  {
+   "on": [
+    "l6",
+    "rách"
+   ],
+   "text": "RÁCH",
+   "base": 840,
+   "cap": 270,
+   "x": 540,
+   "to": [
+    "l7",
+    0
+   ],
+   "offset": 0.2
+  },
+  {
+   "on": [
+    "l8",
+    "bóng"
+   ],
+   "text": "BÓNG",
+   "base": 920,
+   "cap": 270,
+   "x": 605,
+   "to": [
+    "l9",
+    0
+   ],
+   "offset": 0.1,
+   "keep": true
+  },
+  {
+   "on": [
+    "l9",
+    "mờ"
+   ],
+   "text": "MỜ",
+   "base": 920,
+   "cap": 280,
+   "x": 605,
+   "to": [
+    "l10",
+    0
+   ],
+   "offset": 0.2
+  },
+  {
+   "on": [
+    "l10",
+    "tứ_tung"
+   ],
+   "text": "TỨ TUNG",
+   "base": 830,
+   "cap": 260,
+   "x": 540,
+   "to": [
+    "l11",
+    0
+   ],
+   "offset": 0
+  },
+  {
+   "on": [
+    "l12",
+    "được"
+   ],
+   "text": "ĐƯỢC",
+   "base": 850,
+   "cap": 280,
+   "x": 540,
+   "to": [
+    "l14",
+    0
+   ],
+   "offset": -0.1
+  },
+  {
+   "on": [
+    "l14",
+    "vỏ_hộp"
+   ],
+   "text": "VỎ HỘP",
+   "base": 930,
+   "cap": 270,
+   "x": 540,
+   "to": [
+    "l15",
+    0
+   ],
+   "offset": 0,
+   "keep": true
+  },
+  {
+   "on": [
+    "l15",
+    "đôi"
+   ],
+   "text": "ĐÔI",
+   "base": 840,
+   "cap": 280,
+   "x": 540,
+   "to": [
+    "l15",
+    "end"
+   ],
+   "offset": 0.5
+  }
+ ],
+ "giants_clearance": [
+  "Measured in the giant font: marks reach 1.35 x cap above the base at most, only ĐƯỢC goes below it (0.24 x cap). All tops stay at y >= 482 px, so they clear a two-line caption.",
+  "l1: both words stand above the roll (roll top at 843 px). Left word over the mirror side, right word over the grey corner. Pip is under the fold.",
+  "l2 NÀO?: sheet top at 905 px. Keep the throw in s2 after the word is gone.",
+  "MỎNG, RÁCH: the upper roll hides at most the lowest 60 px of the middle letters. Pip stays at the right, below 1250 px.",
+  "s5 BÓNG, MỜ: x 605 is right of the roll edge (about 290 px) and left of Pip (Pip from 900 px on, top at 850 px). Camera must have ARRIVED at MACRO-OUT on the word.",
+  "TỨ TUNG: lens top at 830 px. Ducking Pip stays under 850 px.",
+  "ĐƯỢC: dot below ends at 917 px; raised hands of Pip (s 0.8) end near 1210 px. Thermometers come in below 980 px only.",
+  "ĐÔI: above the roll, gone 0.05 s before the last frame."
+ ],
+ "animators": {
+  "A": "s1, s8, s9 (table, hanging sheet, box). Owns HOME and HAND.",
+  "B": "s2, s3, s4 (mill, strip, hair, second sheet). Owns CAM-MILL, SQUEEZE, PAIR: export them from scenes/s4.js for C.",
+  "C": "s5, s6, s7 (macro, rays, parting, wrapping). Owns MACRO cameras, SCREEN, FRAMES with potatoes.",
+  "shared": "The scene that ENDS at a join owns the pose there; the next scene copies it. Until the other file exists, use the numbers in this storyboard, they are complete. foil: first built and tested by A, lens: B checks view 'hair', C checks view 'faces'. bench: B. potato: C. box and roll: A. If a prop is wrong, its owner tells the modeler; nobody else edits it.",
+  "Pip reach": "to put a hand on a point use the idea of pipRig in videos/battery-bounce-v2/scenes/s1.js; copy it into your scene, do not import across reels."
+ },
+ "modelers": [
+  "M1: foil, roll",
+  "M2: bench, lens",
+  "M3: potato, box"
+ ],
+ "notes": [
+  "Simplified: sheet thickness against roll size is far too large (label on screen). Thick to thin takes many passes; here two steps of the gap stand for them.",
+  "s2: the kitchen sheet swells back to a thick strip. This is a step back in time, not a real process.",
+  "s3 hair: finished household foil against a typical hair, 1 : 5 (c7 allows 3.8 to 6.7). No number on screen.",
+  "s3 tear: single sheets can be rolled at larger thickness; the voice says 'dễ rách', so show one tear, never a 'forbidden' sign.",
+  "s5: shine and dullness both appear at the gap at the same time, also in s4. Light and sweep only point to one and then the other. B's inner face was covered by A until we look under it.",
+  "s6: five rays in and five rays out on each half, equal brightness (c9). Shiny first, dull second only so that each is seen; no claim about time or heat.",
+  "s7, s8: two equal potatoes, same height, same level function. 'Gần như': the columns stop level, no figures.",
+  "s8: the line on the invented box is an example. It does not say that dull is the non-stick side.",
+  "Different from the battery reel: no drop test, no cutaway; from the microwave reel: no oven, no audience of Pips, baking is only a warm glow of the table.",
+  "Stage ideas used: a stage that stays and changes in place, the lens, dashed frames that fill (potatoes, second sheet, ghost twin).",
+  "Differs from the script's picture notes: the two sheets have no colour tint (split edges do that job), rolls are not faded in l9 (camera follows the sheet instead), frames wait out of sight during the mill and redraw in the same places."
+ ]
+}

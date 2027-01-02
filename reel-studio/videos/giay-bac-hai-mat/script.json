@@ -1,0 +1,231 @@
+{
+ "style": "midnight",
+ "lang": "vi",
+ "voice": "Trúc Ly",
+ "speed": 1.0,
+ "say": {},
+ "hooks": [
+  {
+   "text": "Cùng một tờ giấy bạc, mà mặt thì bóng, mặt thì mờ.",
+   "pattern": "same thing, two faces",
+   "score": 96
+  },
+  {
+   "text": "Gói khoai bằng giấy bạc, bạn quay mặt bóng vào trong hay ra ngoài?",
+   "pattern": "a daily choice you never checked",
+   "score": 90
+  },
+  {
+   "text": "Tờ giấy bạc này có một mặt mờ, mà chẳng ai làm mờ nó cả.",
+   "pattern": "effect without a cause",
+   "score": 87
+  },
+  {
+   "text": "Mặt mờ của giấy bạc không phải mặt lỗi. Nó từng có đôi.",
+   "pattern": "the flaw is a clue",
+   "score": 84
+  },
+  {
+   "text": "Giấy bạc mỏng quá, nên người ta phải cán hai lá một lúc.",
+   "pattern": "it should fail, but does not",
+   "score": 80
+  }
+ ],
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Cùng một tờ giấy bạc, mà mặt thì bóng, mặt thì mờ.",
+   "picture": "Frame 0: one sheet of foil hangs from its roll across a kitchen table, one corner already curled over so both faces show. Pip holds the corner. On 'bóng' a sharp highlight sweeps the shiny face; on 'mờ' Pip folds the corner further and the dull face, still silver-grey, shows only a soft glow. One sheet only, nothing falls.",
+   "claims": [
+    "c1"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l2",
+   "text": "Bọc khoai đem nướng, quay mặt nào vào trong?",
+   "picture": "Same table. Two dashed potato outlines draw themselves on 'khoai', empty: one tagged BÓNG, one tagged MỜ. On 'mặt nào' Pip flips the sheet back and forth between them, unsure. The frames stay empty until l12.",
+   "claims": [],
+   "pause_after": 0.25
+  },
+  {
+   "id": "l3",
+   "text": "Vào xưởng cán nhôm mà xem.",
+   "picture": "Change in place: the table top becomes a steel bench, and two big polished steel rolls rise, one above and one below the sheet, and start turning on 'cán'. The sheet never leaves the screen.",
+   "claims": [],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l4",
+   "text": "Nhôm chạy qua hai trục thép, bị ép mỏng đi.",
+   "picture": "Side view, the stage that stays until l11: a thick aluminium strip is pulled into the gap on 'chạy', squeezed between the two rolls on 'trục', and comes out thinner and longer on 'mỏng'. Label: Minh hoạ, không đúng tỉ lệ.",
+   "claims": [
+    "c2"
+   ],
+   "pause_after": 0.12
+  },
+  {
+   "id": "l5",
+   "text": "Mỏng hơn sợi_tóc mấy lần.",
+   "picture": "A round magnifier slides over the edge of the finished foil. On 'sợi_tóc' a hair's round cross-section rolls in next to it and towers over the thin edge; Pip looks up at it. No number on screen.",
+   "claims": [
+    "c6",
+    "c7"
+   ],
+   "pause_after": 0.12
+  },
+  {
+   "id": "l6",
+   "text": "Mỏng thế, một lá chạy một mình dễ rách.",
+   "picture": "Magnifier slides away. A single thin sheet enters the rolls on 'một mình', shivers, and a tear runs across it on 'rách'. The rolls stop and Pip winces.",
+   "claims": [
+    "c5"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l7",
+   "text": "Nên lượt cuối, người ta thường chồng hai lá, rồi cán chung.",
+   "picture": "Torn sheet slides off. A second sheet glides in above the first and lies flat on it on 'chồng'. The pair enters the gap together on 'cán' and holds. Top and bottom sheet have slightly different edge tints so we can follow each.",
+   "claims": [
+    "c2",
+    "c5"
+   ],
+   "pause_after": 0.18
+  },
+  {
+   "id": "l8",
+   "text": "Hai mặt ngoài áp vào trục thép bóng_loáng, nên bóng theo.",
+   "picture": "Push in to the gap. The two outer faces light up where they touch the rolls on 'áp'; as they leave the gap a mirror streak spreads along both outer faces on 'bóng theo'.",
+   "claims": [
+    "c3"
+   ],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l9",
+   "text": "Còn hai mặt trong chỉ áp vào nhau. Thế là mờ.",
+   "picture": "Same close view, rolls fade back. The seam between the two sheets glows on 'trong', the two faces press together on 'vào nhau' and small irregular hills grow along the seam at the gap. The shine there fades to soft grey on 'mờ'. No scratching tool, no coating.",
+   "claims": [
+    "c4"
+   ],
+   "pause_after": 0.2,
+   "sentence_pause": 0.15
+  },
+  {
+   "id": "l10",
+   "text": "Soi kỹ nhé. Ánh sáng đập vào mặt mờ là bắn tứ_tung.",
+   "picture": "The magnifier returns on 'Soi' over the surface: fine parallel lines on the shiny half, random hills on the dull half. Equal bundles of rays hit both. Off the shiny half they leave side by side; on 'tứ_tung' the same number of rays fan out in all directions from the dull half and Pip ducks.",
+   "claims": [
+    "c9",
+    "c12"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l11",
+   "text": "Giờ tách ra. Mỗi lá một mặt bóng, một mặt mờ.",
+   "picture": "Pull back. Past the rolls the pair peels apart on 'tách', one sheet curving up, one down. Each turns to show its shiny face on 'bóng' and its dull face on 'mờ', the same look as the sheet in l1.",
+   "claims": [
+    "c1",
+    "c2"
+   ],
+   "pause_after": 0.12,
+   "sentence_pause": 0.34
+  },
+  {
+   "id": "l12",
+   "text": "Vậy quay mặt nào? Giấy bạc loại thường, mặt nào cũng được.",
+   "picture": "Steel bench turns back into the table, the two dashed potato frames from l2 are still waiting. The two sheets fold themselves around two equal potatoes inside the frames on 'Giấy bạc', one shiny side out, one dull side out. Both frames turn solid on 'cũng được'.",
+   "claims": [
+    "c8"
+   ],
+   "pause_after": 0.06,
+   "speed": 1.05
+  },
+  {
+   "id": "l13",
+   "text": "Gần như chẳng_khác gì.",
+   "picture": "Warm oven glow comes up. A thermometer in each potato climbs, the two level with each other, and they stop together on 'khác'. No figures shown.",
+   "claims": [
+    "c8"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l14",
+   "text": "Riêng loại chống_dính, dùng mặt nào thì xem vỏ_hộp.",
+   "picture": "A plain unbranded box slides in front on 'chống_dính'. Pip turns it round and taps the line on its side on 'vỏ_hộp'; an arrow there points to one face of the foil.",
+   "claims": [
+    "c10"
+   ],
+   "pause_after": 0.25
+  },
+  {
+   "id": "l15",
+   "text": "Lần sau xé giấy bạc, nhìn mặt mờ nhé. Nó từng có đôi.",
+   "picture": "Pip pulls a fresh sheet from the roll on 'xé'. On 'mặt mờ' Pip curls one corner over; a dashed ghost of the second sheet lies against the dull face on 'có đôi', then lifts off and fades. The sheet, corner and Pip are left in the exact pose of frame 0.",
+   "claims": [
+    "c2",
+    "c4"
+   ],
+   "pause_after": 0
+  }
+ ],
+ "emph": {
+  "l1": [
+   "bóng",
+   "mờ"
+  ],
+  "l2": [
+   "khoai"
+  ],
+  "l3": [
+   "cán"
+  ],
+  "l4": [
+   "mỏng"
+  ],
+  "l5": [
+   "sợi_tóc"
+  ],
+  "l6": [
+   "rách"
+  ],
+  "l7": [
+   "hai",
+   "chung"
+  ],
+  "l8": [
+   "ngoài",
+   "bóng"
+  ],
+  "l9": [
+   "trong",
+   "mờ"
+  ],
+  "l10": [
+   "tứ_tung"
+  ],
+  "l11": [
+   "tách"
+  ],
+  "l12": [
+   "được"
+  ],
+  "l13": [
+   "chẳng_khác"
+  ],
+  "l14": [
+   "chống_dính",
+   "vỏ_hộp"
+  ],
+  "l15": [
+   "mờ",
+   "đôi"
+  ]
+ },
+ "heard": {
+  "nhom": "nhôm"
+ }
+}

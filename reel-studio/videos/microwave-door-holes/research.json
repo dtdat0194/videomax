@@ -1,0 +1,378 @@
+{
+ "claims": [
+  {
+   "id": "c1",
+   "claim": "Household microwave ovens work at about 2.45 GHz",
+   "status": "PASS",
+   "allowed": "About 2.45 GHz (label or caption; no need to voice).",
+   "allowed_vi": "Khoảng 2,45 GHz",
+   "sources": [
+    {
+     "url": "https://www.bfs.de/EN/topics/emf/hff/sources/microwave/microwave.html",
+     "quote": "electromagnetic fields with a frequency of 2.45 gigahertz"
+    },
+    {
+     "url": "https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html",
+     "quote": "Modern microwave ovens operate at the frequency 2,450 MHz."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c2",
+   "claim": "The wavelength is about 12 cm",
+   "status": "PASS",
+   "allowed": "The wave is about 12 centimetres from crest to crest.",
+   "allowed_vi": "Mỗi bước sóng dài khoảng mười hai xen-ti-mét.",
+   "sources": [
+    {
+     "url": "https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html",
+     "quote": "the wavelength of microwave oven radiation is about 12 cm"
+    },
+    {
+     "url": "https://van.physics.illinois.edu/ask/listing/12217",
+     "quote": "equivalent wavelength of about 12.24 centimeters"
+    }
+   ],
+   "note": "Arithmetic: 299792458 / 2.45e9 = 0.1224 m, in air."
+  },
+  {
+   "id": "c3",
+   "claim": "The holes in the door screen are about 1 mm across",
+   "status": "PASS",
+   "allowed": "Holes about one millimetre wide.",
+   "allowed_vi": "Lỗ chỉ rộng khoảng một mi-li-mét.",
+   "sources": [
+    {
+     "url": "https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html",
+     "quote": "the metal screen on the microwave oven door are about 1 mm in diameter"
+    },
+    {
+     "url": "https://van.physics.illinois.edu/ask/listing/12217",
+     "quote": "lots of millimeter size holes"
+    },
+    {
+     "url": "https://patents.google.com/patent/US4051341A/en",
+     "quote": "an aperture diameter of 1.2 mm or less"
+    }
+   ],
+   "note": "'About' is required. The same patent says older screens used holes of 1.6 mm or more."
+  },
+  {
+   "id": "c4",
+   "claim": "The wavelength is roughly a hundred times the hole size",
+   "status": "DERIVED",
+   "allowed": "About a hundred times bigger than the hole.",
+   "allowed_vi": "Dài gấp khoảng một trăm lần cái lỗ.",
+   "sources": [
+    {
+     "url": "https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html",
+     "quote": "about 120 times the size of the holes"
+    }
+   ],
+   "note": "122.4/1.0 = 122; 122.4/1.2 = 102; 122.4/1.6 = 77. Say about a hundred, not exactly 120."
+  },
+  {
+   "id": "c5",
+   "claim": "A metal screen with holes much smaller than the wavelength blocks the microwaves",
+   "status": "PASS",
+   "allowed": "The holes are far smaller than the wavelength, so to microwaves the screen acts almost like solid metal.",
+   "allowed_vi": "Lỗ nhỏ hơn bước sóng rất nhiều, nên với vi sóng, tấm lưới gần như một tấm kim loại kín.",
+   "sources": [
+    {
+     "url": "https://van.physics.illinois.edu/ask/listing/12217",
+     "quote": "is an effective shield and will not let the microwaves out"
+    },
+    {
+     "url": "https://howeverythingworks.org/?p=811",
+     "quote": "unable to pass through holes in conducting materials"
+    },
+    {
+     "url": "https://ar5iv.arxiv.org/html/0808.2873",
+     "quote": "(a/λ)^4 scaling for small holes (paraphrase)"
+    }
+   ],
+   "note": "Keep 'almost'. Must be metal and holes MUCH smaller, not just smaller. Illinois term: wave-guide below cutoff. Bloomfield is a physics professor's own site."
+  },
+  {
+   "id": "c6",
+   "claim": "The metal screen reflects microwaves back into the oven",
+   "status": "PASS",
+   "allowed": "The metal screen bounces microwaves back inside.",
+   "allowed_vi": "Lưới kim loại hắt vi sóng ngược vào trong.",
+   "sources": [
+    {
+     "url": "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-oven-radiation",
+     "quote": "they are reflected by metal"
+    },
+    {
+     "url": "https://howeverythingworks.org/?p=811",
+     "quote": "The metal grid reflects microwaves and keeps them inside the oven."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c7",
+   "claim": "Glass alone does not stop microwaves; the metal screen does",
+   "status": "PASS",
+   "allowed": "Glass lets microwaves through. The metal screen is what stops them.",
+   "allowed_vi": "Kính không chặn được vi sóng. Tấm lưới kim loại mới chặn.",
+   "sources": [
+    {
+     "url": "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-oven-radiation",
+     "quote": "they pass through glass, paper, plastic, and similar materials"
+    },
+    {
+     "url": "https://van.physics.illinois.edu/ask/listing/12217",
+     "quote": "microwaves easily penetrate glass"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c8",
+   "claim": "Visible light has wavelengths of about 380-700 nm",
+   "status": "PASS",
+   "allowed": "Light waves are less than a thousandth of a millimetre.",
+   "allowed_vi": "Bước sóng ánh sáng chưa tới một phần nghìn mi-li-mét.",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/ems/09_visiblelight/",
+     "quote": "the human eye can detect wavelengths from 380 to 700 nanometers"
+    },
+    {
+     "url": "https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html",
+     "quote": "at 500 nm wavelength"
+    }
+   ],
+   "note": "700 nm = 0.0007 mm, below 0.001 mm."
+  },
+  {
+   "id": "c9",
+   "claim": "Visible light passes through the holes because its wavelength is far smaller than them",
+   "status": "PASS",
+   "allowed": "Light's wavelength is far smaller than the hole, so it passes and you see your food.",
+   "allowed_vi": "Bước sóng ánh sáng nhỏ hơn lỗ rất nhiều, nên lọt qua, và bạn nhìn thấy đồ ăn.",
+   "sources": [
+    {
+     "url": "https://howeverythingworks.org/?p=811",
+     "quote": "light has no trouble passing through the holes in this grid"
+    },
+    {
+     "url": "https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html",
+     "quote": "visible light wavelengths are about 2000 times smaller than the holes"
+    }
+   ],
+   "note": "Light hitting the metal between holes is blocked; that is why the view looks dim. 1 mm / 500 nm = 2000. Range 1400-2600. Voice: more than a thousand times."
+  },
+  {
+   "id": "c10",
+   "claim": "Currents in the metal flow around each small hole and cancel the wave as if the sheet were solid",
+   "status": "SOFTEN",
+   "allowed": "Picture only, labelled illustration: charges run around the hole in time.",
+   "allowed_vi": "Chỉ dùng trong hình, ghi \"Minh họa\".",
+   "sources": [
+    {
+     "url": "https://howeverythingworks.org/?p=1100",
+     "quote": "it will be as though the screen were made of solid metal"
+    }
+   ],
+   "note": "One source for this wording; standard physics but hard to say in one line."
+  },
+  {
+   "id": "c11",
+   "claim": "A very small amount of microwave energy still leaks",
+   "status": "PASS",
+   "allowed": "Almost all stays inside. A tiny bit leaks, far below the limit in a sound oven.",
+   "allowed_vi": "Gần như toàn bộ ở lại trong lò. Có rò một chút, thấp hơn mức cho phép rất nhiều.",
+   "sources": [
+    {
+     "url": "https://www.bfs.de/EN/topics/emf/hff/sources/microwave/microwave.html",
+     "quote": "a small quantity of leakage radiation occurs in the vicinity of the mesh screen"
+    },
+    {
+     "url": "https://www.canada.ca/en/health-canada/services/environmental-workplace-health/reports-publications/radiation/radiation-leakage-before-sale-used-microwave-ovens-health-canada-2000.html",
+     "quote": "Average: 0.08 (new) and 0.17 (used) mW/cm2 with load, Table 1"
+    }
+   ],
+   "note": "'Far below' is for averages: BfS average was 1% of the limit; Health Canada found 1 of 103 used ovens over it (4.5 vs 1 with load, 23 years old). Say 'usually' (thường) if voiced. Most used ovens leaked most at the centre of the screen."
+  },
+  {
+   "id": "c12",
+   "claim": "US limit: 5 mW/cm2 at about 5 cm from the surface over the oven's life (1 before sale)",
+   "status": "PASS",
+   "allowed": "Caption only: US rule, 5 mW per square centimetre at 5 cm.",
+   "allowed_vi": "Chỉ để trong phần mô tả: quy định của Mỹ là 5 mW/cm² ở cách lò 5 cm.",
+   "sources": [
+    {
+     "url": "https://www.law.cornell.edu/cfr/text/21/1030.10",
+     "quote": "5 milliwatts per square centimeter at any such point"
+    },
+    {
+     "url": "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-oven-radiation",
+     "quote": "This limit is far below the level known to harm people."
+    }
+   ],
+   "note": "Name the country. The Vietnamese limit was not checked. CFR text read at Cornell LII; eCFR was not reachable."
+  },
+  {
+   "id": "c13",
+   "claim": "Leakage falls quickly with distance",
+   "status": "PASS",
+   "allowed": "Step back and it drops fast.",
+   "allowed_vi": "Đứng xa ra là giảm rất nhanh.",
+   "sources": [
+    {
+     "url": "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-oven-radiation",
+     "quote": "approximately 1/100th of the value measured at 2 inches"
+    },
+    {
+     "url": "https://www.bfs.de/EN/topics/emf/hff/sources/microwave/microwave.html",
+     "quote": "falls rapidly with increasing distance from the appliance"
+    }
+   ],
+   "note": "FDA figure compares 20 inches with 2 inches. Optional."
+  },
+  {
+   "id": "c14",
+   "claim": "Opening the door switches the microwaves off through interlocks",
+   "status": "PASS",
+   "allowed": "Open the door and the oven stops making microwaves.",
+   "allowed_vi": "Mở cửa ra là lò ngừng phát vi sóng ngay.",
+   "sources": [
+    {
+     "url": "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-oven-radiation",
+     "quote": "stop the production of microwaves the moment the latch is released"
+    },
+    {
+     "url": "https://www.canada.ca/en/health-canada/services/environmental-workplace-health/reports-publications/radiation/radiation-leakage-before-sale-used-microwave-ovens-health-canada-2000.html",
+     "quote": "microwave power is turned off when the door is open"
+    },
+    {
+     "url": "https://www.law.cornell.edu/cfr/text/21/1030.10",
+     "quote": "a minimum of two operative safety interlocks"
+    }
+   ],
+   "note": "Two independent interlocks are a US/Canada requirement; do not voice \"every oven in the world has two\"."
+  },
+  {
+   "id": "c15",
+   "claim": "Do not use an oven with a damaged door",
+   "status": "PASS",
+   "allowed": "If the door is bent, broken or will not close firmly, stop using it.",
+   "allowed_vi": "Cửa cong, hỏng hay đóng không khít thì đừng dùng nữa.",
+   "sources": [
+    {
+     "url": "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-oven-radiation",
+     "quote": "bent, warped, or otherwise damaged"
+    },
+    {
+     "url": "https://www.bfs.de/EN/topics/emf/hff/sources/microwave/microwave.html",
+     "quote": "inspected by the service department"
+    }
+   ],
+   "note": "Calm tone, caption or last line."
+  },
+  {
+   "id": "c16",
+   "claim": "Microwaves do not make food radioactive",
+   "status": "PASS",
+   "allowed": "Caption only: microwaves heat food; they do not make it radioactive.",
+   "allowed_vi": "Vi sóng làm nóng đồ ăn, không làm đồ ăn nhiễm phóng xạ.",
+   "sources": [
+    {
+     "url": "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-oven-radiation",
+     "quote": "does not make food “radioactive” or \"contaminated.\""
+    },
+    {
+     "url": "https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html",
+     "quote": "quantum energy of a microwave photon is about 1 x 10 -5 eV"
+    }
+   ],
+   "note": "Official statement plus the physics behind it (photon energy far too low to alter nuclei; that inference is ours). Off the main story."
+  },
+  {
+   "id": "c17",
+   "claim": "Cutoff size for a round hole at 2.45 GHz is about 7 cm",
+   "status": "DERIVED",
+   "allowed": "Do not voice. Shows how far below the limit 1 mm is.",
+   "allowed_vi": "Không đọc.",
+   "sources": [
+    {
+     "url": "https://van.physics.illinois.edu/ask/listing/12217",
+     "quote": "The technical term is 'wave-guide below cutoff'."
+    }
+   ],
+   "note": "TE11 cutoff diameter = 1.841/pi x 12.24 cm = 7.2 cm. Long-tube formula; the 1.841 constant is textbook knowledge, not from an opened page. Never turn this into \"holes up to 7 cm are safe\": thin sheets with larger holes leak more."
+  },
+  {
+   "id": "c18",
+   "claim": "The wave is physically too fat or too tall to squeeze through the hole",
+   "status": "CUT",
+   "allowed": "Only as an openly marked comparison (\"as if\"). Never as the cause.",
+   "allowed_vi": "Chỉ được nói kiểu ví von \"cứ như là\"; không nói sóng \"béo quá\" như nguyên nhân.",
+   "sources": [
+    {
+     "url": "https://howeverythingworks.org/?p=1100",
+     "quote": "The amplitude of the microwave doesn’t matter"
+    }
+   ],
+   "note": "Wavelength runs along the direction of travel. Illinois uses the image as a way to think of it."
+  },
+  {
+   "id": "c19",
+   "claim": "No microwaves at all get out",
+   "status": "CUT",
+   "allowed": "Use c11.",
+   "allowed_vi": "Không nói \"không lọt chút nào\", \"tuyệt đối\".",
+   "sources": [
+    {
+     "url": "https://www.bfs.de/EN/topics/emf/hff/sources/microwave/microwave.html",
+     "quote": "a small quantity of leakage radiation occurs"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c20",
+   "claim": "The holes are there to let heat or steam out",
+   "status": "CUT",
+   "allowed": "Do not say. The screen is for seeing in while shielding.",
+   "allowed_vi": "Không nói.",
+   "sources": [
+    {
+     "url": "https://patents.google.com/patent/US4051341A/en",
+     "quote": "so that one can view cooked status of the food"
+    }
+   ],
+   "note": "No source supports it."
+  }
+ ],
+ "picture_facts": [
+  "Scale: crest to crest 12 cm against a 1 mm hole is about 120:1. At true scale the hole is a dot; any close-up that enlarges holes must be labelled 'Minh họa, không đúng tỉ lệ'.",
+  "Measure the 12 cm ALONG the direction of travel, crest to crest. Do not put the ruler across the wave's height.",
+  "Screen = one thin flat metal sheet with many round holes in a regular pattern, sitting in the door with glass or plastic around it. Patent example: 0.1-0.35 mm aluminium, holes up to 1.2 mm, hole/spacing 0.67-0.85.",
+  "Microwaves reflect from the inside face of the screen; do not show them absorbed or piling up in the holes. Real fields inside form a standing pattern; travelling ribbons are an illustration.",
+  "Show a very faint glow fading right outside the screen if leakage is mentioned, never a beam.",
+  "Light passes only through the holes; the metal between them blocks it, so the view is dimmer. Microwaves are invisible: any colour is an illustration choice.",
+  "Door opening: the waves vanish as the latch releases, before the gap opens. Never show waves with the door open.",
+  "The screen covers the window; the door edge has its own seal. Do not imply the screen is the only shield."
+ ],
+ "counter": [
+  "Small is not zero: most used ovens in the Health Canada survey leaked most at the centre of the door screen, still usually far below the limit.",
+  "'Smaller than the wavelength' is too loose: the holes must be MUCH smaller, and the sheet must conduct.",
+  "The hole size is not the largest possible; about 1 mm leaves a wide margin and a clear view.",
+  "Common myth: the glass does the blocking. It does not (c7).",
+  "Phone-in-the-oven test is not a leak test: Panasonic says phones use other frequencies and the test is not proper (help.na.panasonic.com/answers/how-to-test-for-microwave-radiation-leakage/).",
+  "Health Canada survey is from 2000; newer ovens may differ."
+ ],
+ "caption_notes": [
+  "Lỗ khoảng 1 mm, tùy từng lò. Bước sóng khoảng 12 cm ở tần số 2,45 GHz.",
+  "Không phải chặn tuyệt đối: lò còn tốt vẫn rò một lượng rất nhỏ, thường thấp hơn mức cho phép rất nhiều.",
+  "Cửa cong, hỏng hoặc đóng không khít thì ngừng dùng và gọi thợ. Đừng chọc vào lưới hay phá chốt cửa.",
+  "Hình minh họa, không đúng tỉ lệ.",
+  "Nguồn: HyperPhysics (Georgia State University), University of Illinois Physics Van, FDA, Health Canada, BfS, NASA."
+ ],
+ "verification": "2 Jan 2027: every listed page was opened and its text saved; quotes were read in that raw text, except ones marked paraphrase or Table. WHO and ARPANSA pages did not load and are not used. Hole size rests on two university pages and one patent; no own measurement."
+}

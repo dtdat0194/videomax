@@ -1,0 +1,240 @@
+{
+ "style": "midnight",
+ "lang": "vi",
+ "voice": "Trúc Ly",
+ "speed": 1.0,
+ "say": {
+  "PTC": "pê tê xê"
+ },
+ "hooks": [
+  {
+   "text": "Quạt sưởi gốm này, nóng lên là tự ghìm lại. Mà có ai bấm gì đâu!",
+   "pattern": "effect without a cause",
+   "score": 94
+  },
+  {
+   "text": "Cắm điện cho nóng, mà nóng tới mức là nó tự ghìm.",
+   "pattern": "works against itself",
+   "score": 90
+  },
+  {
+   "text": "Trong quạt sưởi này có một miếng gốm biết tự ghìm điện.",
+   "pattern": "ordinary part, odd skill",
+   "score": 86
+  },
+  {
+   "text": "Không ai vặn nhỏ, mà miếng gốm này tự bớt điện.",
+   "pattern": "it should keep going, but does not",
+   "score": 84
+  },
+  {
+   "text": "Lúc nguội thì điện ào qua, nóng lên thì điện bị chặn. Vẫn miếng gốm ấy.",
+   "pattern": "same thing, two states",
+   "score": 82
+  }
+ ],
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Quạt sưởi gốm này, nóng lên là tự ghìm lại.",
+   "picture": "Frame 0: an unbranded ceramic fan heater stands on a floor, already on, a clear 1 m from anything. Warm air ribbons stream from the grille; a stream of light dots runs along its cord. Pip sits beside it with both hands in the air. On \"ghìm\" the dots in the cord thin out by themselves and the ribbons calm.",
+   "claims": [
+    "c3",
+    "c7"
+   ],
+   "pause_after": 0.12
+  },
+  {
+   "id": "l2",
+   "text": "Mà có ai bấm gì_đâu!",
+   "picture": "Same frame. Pip turns both empty hands to us on \"ai\"; the button on top of the heater stays still, a dashed ring draws round it on \"bấm\".",
+   "claims": [
+    "c10"
+   ],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l3",
+   "text": "Thế ai ghìm nó lại?",
+   "picture": "Three small Pips on the floor edge lean in one after another and look at the heater. Pip peers at the grille on \"ai\".",
+   "claims": [],
+   "pause_after": 0.2,
+   "speed": 1.05
+  },
+  {
+   "id": "l4",
+   "text": "Nhìn xuyên vào trong nhé. Trước cánh_quạt là một miếng_gốm, loại gốm PTC.",
+   "picture": "The case turns to glass where it stands; nobody opens it. The fan shows at the back on \"cánh quạt\"; the finned ceramic slab in front of it lights up on \"miếng\". Label \"GỐM PTC\" on the last word, small \"Minh hoạ\".",
+   "claims": [
+    "c1"
+   ],
+   "pause_after": 0.15,
+   "sentence_pause": 0.25
+  },
+  {
+   "id": "l5",
+   "text": "Điện chạy qua, gốm nóng lên.",
+   "picture": "Dots run from the cord into the slab on \"chạy\"; the slab warms from grey to soft amber on \"nóng\", never glowing red. Fan air passes through it.",
+   "claims": [
+    "c1"
+   ],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l6",
+   "text": "Soi thật gần, miếng_gốm toàn hạt li_ti, dính sát vào nhau.",
+   "picture": "A round lens slides over the slab on \"Soi\" and becomes the stage: tightly packed many-sided grains on \"hạt\", no gaps. A thermometer with one mark and no numbers stands at the side, low.",
+   "claims": [
+    "c4"
+   ],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l7",
+   "text": "Lúc còn nguội, điện chạy băng_băng qua các hạt. Nên ấm rất nhanh.",
+   "picture": "Very low kerbs lie along the grain edges. Dots race across grain after grain on \"băng_băng\". The thermometer climbs quickly on \"ấm\".",
+   "claims": [
+    "c6",
+    "c9"
+   ],
+   "pause_after": 0.2,
+   "sentence_pause": 0.25
+  },
+  {
+   "id": "l8",
+   "text": "Nhưng nóng tới một mức, giữa các hạt bỗng dựng_lên hàng_rào.",
+   "picture": "The thermometer touches its mark on \"mức\". On \"dựng\" the low kerbs on every grain edge shoot up into fences, a wave from left to right; on \"hàng_rào\" dots bump into them and pile up.",
+   "claims": [
+    "c3",
+    "c5"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l9",
+   "text": "Điện vẫn lọt qua, nhưng ít_hẳn đi.",
+   "picture": "A few dots squeeze through on \"lọt\"; the stream behind the fences thins to a trickle on \"ít\". It never stops.",
+   "claims": [
+    "c7"
+   ],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l10",
+   "text": "Ít điện thì gốm không_nóng thêm nữa.",
+   "picture": "The thermometer slows and stops just over the mark on \"không\". Grain colour stops warming.",
+   "claims": [
+    "c8"
+   ],
+   "pause_after": 0.12
+  },
+  {
+   "id": "l11",
+   "text": "Nguội bớt thì rào lại hạ.",
+   "picture": "Fan air sweeps past, the thermometer dips a little on \"Nguội\"; the fences sink part way on \"hạ\", more dots pass. One smaller swing follows, then all holds steady.",
+   "claims": [
+    "c8"
+   ],
+   "pause_after": 0.25
+  },
+  {
+   "id": "l12",
+   "text": "Chẳng cần công_tắc nào cả. Chính miếng gốm ghìm nó lại.",
+   "picture": "The lens shrinks back onto the slab in the glass heater. The dashed ring from l2 round the button fades on \"công_tắc\"; the slab is outlined on \"miếng\". The three small Pips nod one after another.",
+   "claims": [
+    "c10",
+    "c5"
+   ],
+   "pause_after": 0.25,
+   "speed": 0.95
+  },
+  {
+   "id": "l13",
+   "text": "Nhưng tự_ghìm không_phải là chống_cháy đâu nhé.",
+   "picture": "The glass turns solid again. A blanket edge slides toward the heater; Pip jumps between them with a raised palm on \"không\". No flames, no covered heater.",
+   "claims": [
+    "c15"
+   ],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l14",
+   "text": "Để cách chăn_màn ít_nhất một_mét. Đi_ngủ hay ra_ngoài là phải_tắt.",
+   "picture": "Pip pushes blanket and curtain away on \"cách\"; a measure line between them stretches to \"1 m\" on \"mét\". The light dims on \"ngủ\"; on \"tắt\" Pip presses the button and the dots in the cord go out.",
+   "claims": [
+    "c13",
+    "c14"
+   ],
+   "pause_after": 0.25,
+   "sentence_pause": 0.3
+  },
+  {
+   "id": "l15",
+   "text": "Còn trong kia, cứ nóng tới mức ấy là rào lại dựng.",
+   "picture": "Morning light. Pip, present again, switches it on: dots run, ribbons stream. A small lens bubble on the case shows the fences rising on \"dựng\", then closes. Heater, Pip and ribbons are in the exact pose of frame 0.",
+   "claims": [
+    "c3",
+    "c5"
+   ],
+   "pause_after": 0
+  }
+ ],
+ "emph": {
+  "l1": [
+   "gốm",
+   "ghìm"
+  ],
+  "l2": [
+   "gì_đâu"
+  ],
+  "l3": [
+   "ai"
+  ],
+  "l4": [
+   "miếng_gốm",
+   "PTC"
+  ],
+  "l5": [
+   "nóng"
+  ],
+  "l6": [
+   "hạt",
+   "li_ti"
+  ],
+  "l7": [
+   "băng_băng",
+   "nhanh"
+  ],
+  "l8": [
+   "mức",
+   "hàng_rào"
+  ],
+  "l9": [
+   "lọt",
+   "ít_hẳn"
+  ],
+  "l10": [
+   "không_nóng"
+  ],
+  "l11": [
+   "hạ"
+  ],
+  "l12": [
+   "Chẳng",
+   "gốm"
+  ],
+  "l13": [
+   "không_phải"
+  ],
+  "l14": [
+   "một_mét",
+   "phải_tắt"
+  ],
+  "l15": [
+   "rào"
+  ]
+ },
+ "heard": {
+  "gìm": "ghìm"
+ }
+}

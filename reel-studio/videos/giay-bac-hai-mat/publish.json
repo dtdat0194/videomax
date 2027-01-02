@@ -1,0 +1,53 @@
+{
+ "caption": "Bọc giấy bạc đem nướng, quay mặt nào vào trong?\n\nVới giấy bạc loại thường, mặt nào cũng được, gần như chẳng khác gì.\n\nVậy sao lại có mặt bóng, mặt mờ? Lá nhôm mỏng quá, cán một mình dễ rách, nên ở lượt cuối người ta thường chồng hai lá lên nhau rồi cán chung. Mặt chạm trục thép bóng thì bóng. Hai mặt áp vào nhau thì mờ.\n\nNgoại lệ: giấy bạc chống dính có mặt dành riêng cho đồ ăn. Xem hướng dẫn trên vỏ hộp nhé.\nHình minh hoạ, không đúng tỉ lệ.\n\nNguồn: Hiệp hội nhôm Đức (GDA); Hiệp hội lá nhôm châu Âu (EAFA); Pozzobon và cộng sự, Biotechnology Reports, 2019; Trung tâm tiêu dùng tỉnh Fukui, Nhật Bản; America's Test Kitchen; Ricardo; Reynolds.\n\nGửi cho người lần nào bọc đồ nướng cũng phân vân chọn mặt nhé.\n\n#giaybac #meovatnhabep #nhabep #khoahoc #khampha",
+ "cover_time": 2.3,
+ "cover_text": "BÓNG MỜ",
+ "alt_text": "Một tờ giấy bạc treo trên cuộn, đặt trên bàn gỗ. Mặt trước bóng như gương, góc dưới lật lên để lộ mặt sau xám mờ. Phía sau là hai chữ lớn BÓNG và MỜ. Linh vật nhỏ màu vàng đứng bên phải, tay chỉ vào góc giấy.",
+ "hashtags": [
+  "#giaybac",
+  "#meovatnhabep",
+  "#nhabep",
+  "#khoahoc",
+  "#khampha"
+ ],
+ "sources": [
+  {
+   "name": "GDA (German Aluminium Association), foil fact sheet",
+   "url": "https://alustory.international-aluminium.org//wp-content/uploads/2022/03/FS6_Foil_3.pdf"
+  },
+  {
+   "name": "EAFA, Alufoil Production",
+   "url": "https://www.alufoil.org/Alufoil-Production"
+  },
+  {
+   "name": "Pozzobon et al., Biotechnology Reports, 2019",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6906702"
+  },
+  {
+   "name": "Fukui Prefecture consumer centre, Japan",
+   "url": "https://www.pref.fukui.lg.jp/doc/shohic/shibai_d/fil/R03-02.pdf"
+  },
+  {
+   "name": "America's Test Kitchen",
+   "url": "https://www.americastestkitchen.com/how-tos/6190-using-aluminum-foil-shiny-side-up-or-down"
+  },
+  {
+   "name": "Ricardo",
+   "url": "https://ricardocuisine.com/en/articles/food-chemistry/328-shiny-or-dull-side"
+  },
+  {
+   "name": "Reynolds, Non-Stick Foil",
+   "url": "https://www.reynoldsbrands.com/products/aluminum-foil/non-stick-foil"
+  }
+ ],
+ "ai_label": true,
+ "checks_before_posting": [
+  "Look at a regular foil roll at home: one face shiny, one dull. Also read a non-stick box, if you have one, for the line about the food side.",
+  "Listen to the whole reel on a phone (nobody in the studio can hear).",
+  "Turn on Instagram's AI label (the voice is synthetic).",
+  "Render the cover again at 2.3 s after the last picture fixes: BÓNG and MỜ must both be sharp with all marks visible. Check the 3:4 grid preview.",
+  "A Vietnamese speaker reads the caption and script and listens once.",
+  "No Vietnamese foil product was checked in research, and the kitchen tests behind 'gần như chẳng khác gì' are small.",
+  "Watch the full video once at normal speed (the publisher looked at still frames only)."
+ ]
+}

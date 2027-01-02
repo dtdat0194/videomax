@@ -1,0 +1,4 @@
+import {open} from '../../../../engine/browser.mjs'; import fs from 'node:fs'; import {spawnSync} from 'node:child_process';
+const [name,ts,only='',scale='.5',cols='4']=process.argv.slice(2), d=new URL('.',import.meta.url).pathname; const s=await open('windshield-frost',{scale:+scale,only}); const T=ts.split(',').map(Number),F=[];
+for(const [i,t] of T.entries()){const f=`${d}_${name}${String(i).padStart(2,'0')}.jpg`;fs.writeFileSync(f,await s.frame(t,4));F.push(f)} if(s.log.length)console.log([...new Set(s.log)].join('\n'));await s.close();
+spawnSync('ffmpeg',['-v','error','-y','-framerate','1','-i',`${d}_${name}%02d.jpg`,'-vf',`tile=${Math.min(cols,T.length)}x${Math.ceil(T.length/cols)}:padding=4`,'-frames:v','1','-update','1',`${d}${name}.jpg`],{stdio:'inherit'});F.forEach(f=>fs.rmSync(f));

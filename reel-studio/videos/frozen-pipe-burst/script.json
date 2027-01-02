@@ -1,0 +1,226 @@
+{
+ "style": "midnight",
+ "lang": "en",
+ "voice": "am_fenrir",
+ "speed": 1.25,
+ "say": {},
+ "hooks": [
+  {
+   "text": "This pipe froze here. It split over there.",
+   "pattern": "cause here, damage there",
+   "score": 94
+  },
+  {
+   "text": "Your faucet was closed all night. That's what helped split this pipe.",
+   "pattern": "the innocent part is the accomplice",
+   "score": 90
+  },
+  {
+   "text": "There's hardly any ice where this frozen pipe split.",
+   "pattern": "the missing suspect",
+   "score": 88
+  },
+  {
+   "text": "This pipe is split wide open, and the flood is still on its way.",
+   "pattern": "the delayed disaster",
+   "score": 83
+  },
+  {
+   "text": "A faucet left trickling can save the pipe behind your wall.",
+   "pattern": "small thing, big job",
+   "score": 80
+  }
+ ],
+ "lines": [
+  {
+   "id": "l1",
+   "text": "This pipe froze here. It split over there.",
+   "picture": "Frame 0: one long copper pipe runs across the lower half and stays all reel (the stage). Left stretch white with frost, closed faucet at the right end, a clear lengthwise split between them, nearer the faucet. Five small Pips stand on the pipe. On 'here' they all point left at the frost; on 'there' they swing round, one after another, and point at the split.",
+   "claims": [
+    "c1"
+   ],
+   "pause_after": 0.15,
+   "speed": 1.22
+  },
+  {
+   "id": "l2",
+   "text": "So what broke it?",
+   "picture": "Push in. One Pip pulls on a detective cap and holds a round magnifier up to the split on 'broke'. The others lean in behind.",
+   "claims": [],
+   "pause_after": 0.15,
+   "speed": 1.18
+  },
+  {
+   "id": "l3",
+   "text": "Not the ice. Not directly.",
+   "picture": "The Pips march to the frost and point at it like a suspect. On 'Not' the frost shrugs off a small handcuff; on 'directly' the detective Pip narrows its eyes and keeps one hand on it.",
+   "claims": [
+    "c2"
+   ],
+   "pause_after": 0.15,
+   "speed": 1.15
+  },
+  {
+   "id": "l4",
+   "text": "Inside, ice grows until it plugs the pipe.",
+   "picture": "Time runs back: the split closes. The pipe's front half turns to a cutaway where it stands. Ice creeps in from the wall all round and shuts the bore on 'plugs'. Label: Illustration.",
+   "claims": [
+    "c3"
+   ],
+   "pause_after": 0.08
+  },
+  {
+   "id": "l5",
+   "text": "At the other end, your faucet's closed.",
+   "picture": "Camera slides right along the pipe to the faucet. A Pip leans on the handle and it seats tight on 'closed'. The last drop hangs and stops.",
+   "claims": [
+    "c3"
+   ],
+   "pause_after": 0.08
+  },
+  {
+   "id": "l6",
+   "text": "Now the water between is trapped.",
+   "picture": "Wide on the cutaway: ice left, faucet right, blue water between. On 'trapped' both ends flash and the water stops dead. A tiny Pip in a swim ring bobs inside and looks both ways.",
+   "claims": [
+    "c3"
+   ],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l7",
+   "text": "But the ice keeps growing. It needs about nine percent more room.",
+   "picture": "The plug lengthens toward the faucet on 'growing'. In the lens one block of water turns to ice and pokes past its dashed outline on 'nine'. Label: about 9%.",
+   "claims": [
+    "c4"
+   ],
+   "pause_after": 0.08
+  },
+  {
+   "id": "l8",
+   "text": "Trapped water barely squeezes, so the pressure climbs.",
+   "picture": "Two Pips push on the ice end like a piston. The water does not give on 'squeezes'. A gauge on the pipe swings up on 'climbs'. No numbers on the gauge. The pipe hums and the audience grips it.",
+   "claims": [
+    "c5"
+   ],
+   "pause_after": 0.08
+  },
+  {
+   "id": "l9",
+   "text": "It can hit thousands of pounds per square inch.",
+   "picture": "The needle slams into the red on 'thousands'. The copper swells a little in one spot near the faucet. The Pips back away from the bulge 2-4 frames apart. Label: thousands of psi.",
+   "claims": [
+    "c6"
+   ],
+   "pause_after": 0.12
+  },
+  {
+   "id": "l10",
+   "text": "Then the weakest spot splits. Often, there's hardly any ice there.",
+   "picture": "On 'splits' the bulge opens lengthwise with the single burst of the reel: a short spray and copper flecks that fall. The gauge drops. On 'ice' the lens slides over the split: water inside, no ice.",
+   "claims": [
+    "c7",
+    "c1"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l11",
+   "text": "So leave the faucet trickling, and that water has a way out.",
+   "picture": "Rewind to a whole pipe on a cold night. A Pip turns the handle a little on 'trickling' and a thin steady stream falls. Ice still forms on the left, and on 'out' the pushed water slips out at the faucet. The needle stays low.",
+   "claims": [
+    "c8"
+   ],
+   "pause_after": 0.08
+  },
+  {
+   "id": "l12",
+   "text": "It can still freeze. It's just less likely to burst.",
+   "picture": "Frost spreads on the left on 'freeze'. The needle twitches but stays out of the red on 'less'. One Pip wipes its brow; another keeps a wary eye on the gauge.",
+   "claims": [
+    "c9"
+   ],
+   "pause_after": 0.15
+  },
+  {
+   "id": "l13",
+   "text": "Already split? Shut off the main water first.",
+   "picture": "The split pipe again. Two Pips run left to the main valve and haul it shut on 'off'. It clunks home on 'first'. No tools, no flame.",
+   "claims": [
+    "c10"
+   ],
+   "pause_after": 0.08
+  },
+  {
+   "id": "l14",
+   "text": "The flood often waits for the thaw.",
+   "picture": "What happens with the valve left open, in a dashed thought bubble above the Pips: the plug melts on 'waits' and water gushes from the split on 'thaw'. The bubble pops; the real pipe stays shut off.",
+   "claims": [
+    "c11"
+   ],
+   "pause_after": 0.42
+  },
+  {
+   "id": "l15",
+   "text": "Ice at one end. Trouble at the other.",
+   "picture": "Back to frame 0: frost left, split right, faucet closed, same camera. The Pips look left on 'Ice', right on 'Trouble', and land in the opening pose ready to point again.",
+   "claims": [
+    "c1"
+   ],
+   "pause_after": 0,
+   "speed": 1.22
+  }
+ ],
+ "emph": {
+  "l1": [
+   "here",
+   "there"
+  ],
+  "l2": [
+   "broke"
+  ],
+  "l3": [
+   "directly"
+  ],
+  "l4": [
+   "plugs"
+  ],
+  "l5": [
+   "closed"
+  ],
+  "l6": [
+   "trapped"
+  ],
+  "l7": [
+   "growing",
+   "nine"
+  ],
+  "l8": [
+   "climbs"
+  ],
+  "l9": [
+   "thousands"
+  ],
+  "l10": [
+   "splits",
+   "ice"
+  ],
+  "l11": [
+   "trickling",
+   "out"
+  ],
+  "l12": [
+   "less"
+  ],
+  "l13": [
+   "off"
+  ],
+  "l14": [
+   "thaw"
+  ],
+  "l15": [
+   "Ice",
+   "Trouble"
+  ]
+ }
+}

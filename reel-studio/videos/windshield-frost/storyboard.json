@@ -1,0 +1,1230 @@
+{
+ "hero": "One parked car on a cold, clear night. Its windshield is white with frost; an identical car beside it, under a carport, has clear glass. The car never leaves the stage: the camera only moves between two poses. One round dial between the cars carries the numbers. Five Pips are the audience.",
+ "tail": 0.5,
+ "shade": 0.82,
+ "look": "Cold blue night: asphalt #232B40, haze #1E3A6E, ice #E6F1FF. Warm accents only where they mean something: amber #FFAA46 = heat, three far windows, yellow Pips, wood of the carport. Cars brick red. The engine lights are fixed and warm: the night must come from dark materials and low envMapIntensity, not from lights.",
+ "rules": [
+  "One scene owns each frame (pre/post 0). Joins are same-pose joins: the first and last frame match the named state to 0.02 units and 0.5 deg, camera included. Sway, shake and push are 0 at every edge.",
+  "Camera: rx is 0.12 in EVERY frame, also at the edges (the engine resets to 0, so set it each call). In between ry may drift by up to 0.06.",
+  "Times are word cues. '+0.3' means seconds after the named word. Durations are in seconds.",
+  "Amber = heat, in both directions. Heat leaves the glass going UP. Ice-blue marks cold things (Glass needle, chilled glass, frost), never anything that travels down from the sky.",
+  "Sky at px y 530-860 belongs to the giant words. They are drawn behind all 3D: set sky.mid to 0 while one is up; no cloud, bubble, sheet or label in front of one.",
+  "Nothing bright at px y 300-500 (caption). Ribbons end at px y 515 or lower. Nothing essential below px y 1540, nothing at all below 1600.",
+  "The PORT car's glass is clear in every frame. The Air needle never goes below 36.5 in any frame.",
+  "Five Pips, always five. They react one after another, 2-4 frames (0.07-0.13 s) apart, in the order given. Nobody rests over 1 s: blink, antenna, weight shift. To look up, set group rotation.x = -0.35 after pose() (pose() resets it).",
+  "Labels: kit.label, size 44 (48 in CAM-HOME), weight 700, white on a dark pill (bg rgba(22,23,26,.82), pad 16), pop in 0.12 s, depth test off. Positions are world units of the pill centre."
+ ],
+ "poses": {
+  "units": "100 px = 1 unit at z 0, zoom 1, frame centre 0,0, y up. All poses below were checked with a projection of the real camera (fov 20, rx 0.12), not by eye on finished props.",
+  "SHARED FILE": "Modeler writes props/poses.js first and exports every named pose below as constants. All scenes import it. No scene retypes a number.",
+  "CAM-HOME": "cam {tx 0, ty 0.2, tz 0, zoom 1, rx 0.12, ry 0}. Both cars, dial, all Pips visible. Ground step ends at px y about 1480.",
+  "CAM-OPEN": "cam {tx -2.3, ty 0, tz 0, zoom 1.22, rx 0.12, ry 0}. Frosted car, dial, a slice of the carport car and all Pips visible. Car roof at px y 850-880, Pips' feet at 1512.",
+  "OPEN": "car A at (-2.7,-3.8,-3.6), rotation 0, scale 1. Never moves.",
+  "PORT": "car B at (2.7,-3.8,-3.6), rotation 0, scale 1. Under the carport. Never moves. Its glass is clear in every frame.",
+  "DIAL-POST": "street.dial at (0,-1.0,0.6), scale 1.",
+  "DIAL-BIG": "street.dial at (-2.3,-1.85,2.6), scale 2.7. Stands on the step; centre px (540,1237), radius 309 px.",
+  "ROW": "s 0.6, y -4.3, z 1.4, x = P1 -4.3, P2 -3.25, P3 -2.2, P4 -1.15, P5 1.35. Turn P1 +0.7, P2 +0.4, P3 0, P4 -0.35, P5 -0.5 (faces visible). Eyes open, arms 0.12, lean, squash, sway 0. P5 belongs to the carport car, P1-P4 to the open one.",
+  "ROW-DIAL": "s 0.6, y -4.3: P1 (-5.75, z 1.5), P2 (-5.05, z 1.2), P3 (0.55, z 1.2), P4 (1.0, z 1.8), P5 (1.45, z 1.4). Turned to the dial.",
+  "SKY-CLEAR": "stars 0.8, mid 1 (0 while a giant is up), cloud at CLOUD-OFF.",
+  "CLOUD-ON": "cloud (-2.7,3.0,-3), k 1. Covers px y 594-727 in CAM-HOME, over the open car only.",
+  "CLOUD-OFF": "cloud (-10.5,3.0,-3), k 0.",
+  "RIBBONS-5": "air.open {n 5, top 3.5, k 1, x0 -4.05, x1 -2.05, back 0}.",
+  "RIBBONS-7": "air.open {n 7, top 3.5, k 1, x0 -4.0, x1 -1.4, backN 2, backWidth 0.35}.",
+  "RIBBONS-CLOUD": "air.open {n 4, top 2.3, x0 -3.8, x1 -1.6, backN 4, backWidth 0.8}; air.port {n 4, top 0.45, x0 1.6, x1 3.8, backN 4, backWidth 0.8}.",
+  "LENS-HOLD": "lens (-2.66,-1.06,1.8). Centre px (494,1121), radius 253 px, over the open windshield. P2 and P3 stand under it at x -3.1 and -2.2, arms 0.9.",
+  "LENS-OFF": "lens (-9.5,-1.06,1.8), hidden.",
+  "KETTLE": "gear.kettle handle at (0.3,-3.35,1.9), P5 at x 1.0, P4 at x -1.0.",
+  "BUBBLE": "gear.bubble at (-2.7,2.3,-1). Covers px y 515-828, x 216-768 in CAM-OPEN."
+ },
+ "props": [
+  {
+   "id": "car",
+   "what": "Small rounded toy-like hatchback, seen from the front. Built once, used twice (OPEN and PORT): the two cars must be identical, so that the roof is the only difference. Invented: no real make, no badge; two round lamps, a plain bar grille with one horizontal slot, plate reads 'PIP 37'. Brick red #B5483A, matte, low env light (envMapIntensity about 0.5) so that it looks like night. Lamps OFF.",
+   "parts": [
+    "body: 4.4 wide (mirrors to 4.7), 4.0 tall, 7.2 long. Local x -2.2..2.2, y 0..4, z -3.6 (tail)..3.6 (bumper), corner radius 0.35",
+    "bonnet: falls from y 1.9 at z 1.3 to y 1.5 at z 3.4; front face y 0.4..1.5 at z 3.4-3.6; lamps radius 0.35 at (+-1.65,1.1,3.5)",
+    "WINDSHIELD, the star: corners (+-1.7,1.9,1.3) and (+-1.45,3.65,-0.3), bowed outward 0.15 in the middle, centre (0,2.78,0.5). Dark blue-grey see-through glass, black rubber frame 0.07. Behind it two seat backs and a steering wheel as soft shapes, so that CLEAR looks clear",
+    "roof: y 3.9-4.0, z -0.5..-2.6; side windows only hinted",
+    "two wipers resting at the lower edge, 1.4 long",
+    "4 wheels radius 0.65, half hidden; soft contact shadow",
+    "frost layer: 0.01 in front of the glass, white-blue #E6F1FF, real crystal pattern (feathers, small six-armed stars) in a canvas texture at 1024 px or a shader, alpha 0.95, slightly uneven; NOT a flat white plate. Front face only, on the outside"
+   ],
+   "controls": [
+    "frost 0..1: radius of the frost front, from the centre of the glass outward, feathered edge with fern tips 0.15 long; 1 = edge to edge",
+    "dust 0..1: light frost on roof and bonnet tops, max opacity 0.35",
+    "chill 0..1: cool blue tint of the bare glass, top to bottom",
+    "gleam 0..1: a light stripe crosses the glass left to right; 0 and 1 = off",
+    "wiper 0..1: 0 down, 1 lifted 35 deg",
+    "sparkle 0..1 with t: 6 glints on the frost",
+    "burst 0..1: 40 flat crystals (instanced, seed fixed) leave the glass, speed up to 5 units/s outward and toward us, gravity, gone at 1"
+   ],
+   "exposes": "car.glass: Group at the windshield centre, +z along the glass normal, x right; size 3.3 x 2.35. Cover sheet and ribbons are measured from it.",
+   "size_units": "Origin: centre of the footprint on the ground, +z = front. About 2.6 units = 1 m in height (stylised). Under 90k triangles each."
+  },
+  {
+   "id": "street",
+   "what": "Everything that stands still, plus the dial. A night driveway like a slice of a model: dark blue asphalt #232B40 with a light bevel, low dark hills and two houses far back with 3 small warm windows (#FFB65C), the only steady warm light. Carport in warm wood #8A6040. NO lamp at the carport: it would look as if the lamp kept the glass clear.",
+   "parts": [
+    "driveway: top face y -3.8, x -12..12, z -12..0.55",
+    "step in front (the Pips' place): top y -4.3, z 0.55..2.2, front face down to y -4.75",
+    "carport: flat roof x 0.15..5.25, y 0.5..0.72, z -6.0..-0.6, on four posts 0.24 thick at x 0.35 and 5.1, z -5.8 and -0.8; thin frost on TOP of the roof, because it faces the sky",
+    "houses and hills at z -11, nothing higher than y -0.6",
+    "dial: round garden thermometer, outer radius 0.88, brushed rim 0.08, cream face #F0E6D0, scale of 200 deg. Needle angle from upright = (34 - F)*10 deg, positive = to the left, so 37 is 30 deg right, 32 is 20 deg left, 30.5 is 35 deg left. Field below 32 ice-blue #8FC7F5, one bold mark and the printed digits 32 (0.3 high), ticks every degree, no other digits",
+    "two needles: AIR dark red-brown #8C2F24, wide, with a round tip; GLASS ice-blue #3FA0E8, slim, with a diamond tip",
+    "dial post: 0.12 thick, from (0,-3.8,0.6) up to y -1.8; a small cloth flag 0.5 x 0.3 on a thin rod at the post's top right, y -1.95"
+   ],
+   "controls": [
+    "dial.air, dial.glass in degrees Fahrenheit (24..44)",
+    "dial.showGlass 0..1",
+    "dial.glow 0..1: rim and face lighter",
+    "dial.mark 0..1: 32 mark flashes",
+    "dial.coldField 0..1",
+    "dial.ring 0..1: pale ring that grows from the dial to radius 6, parallel to the picture, 0 and 1 = off",
+    "flag 0..1 with t: 0 hangs limp and still, 1 flies to the right and flaps",
+    "roofGlow 0..1: amber glow on the UNDERSIDE of the carport roof and its front edge"
+   ],
+   "exposes": "street.dial (Group, origin = centre of the face, free to place and scale; the post stays). Needles must stay sharp at scale 2.7.",
+   "size_units": "Origin: world 0,0,0. All static parts already in place."
+  },
+  {
+   "id": "sky",
+   "what": "Night above the cars: stars, a faint blue haze over the horizon, one cloud. The giant words are drawn BEHIND all 3D: no opaque or dense sky plane, or they vanish.",
+   "parts": [
+    "haze: one see-through plane at z -11.5, deep blue #1E3A6E, opacity 0.45 at y -1 falling to 0 at y 0.9",
+    "stars: about 90 small soft points at z -10, three groups: top (px y 20-290), mid (px y 500-870), sides. NONE at px y 300-500 (caption). No star larger than 7 px, no shooting stars",
+    "cloud: soft flat slab of 7-9 merged blobs, 4.8 wide, 1.4 tall, 1.6 deep, grey-blue #7D8AA5, matte, underside flat"
+   ],
+   "controls": [
+    "stars 0..1 and t (twinkle slow, 3 whole cycles over the reel, so the loop closes)",
+    "mid 0..1: brightness of the mid group only. Scenes set it to 0 while a giant word is up (0.12 s fade)",
+    "wave 0..1: brighter band that runs left to right",
+    "cloud {x,y,z,k 0..1}, underGlow 0..1 amber light on its underside"
+   ],
+   "size_units": "Origin: world 0,0,0."
+  },
+  {
+   "id": "air",
+   "what": "Everything that flows: heat ribbons, damp-air dots, breeze. Ribbons are heat and always amber #FFAA46, whichever way they go. NOTHING blue ever comes down from the sky.",
+   "parts": [
+    "ribbons: soft flat bands 0.16 wide, gentle S-shape (amplitude 0.08), a clear rounded arrow tip every 1.1 units so that direction reads in a still frame; slightly additive, opacity max 0.8",
+    "return ribbons: the same with the tip pointing down, placed between the rising ones",
+    "dots: 40 small round water dots radius 0.05, pale #DCEBFF, over bonnet and glass",
+    "breeze: 7 thin cream streamlines #F3EBDD, left to right, bending over bonnet and glass"
+   ],
+   "controls": [
+    "ribbon sets for two cars: open {...} and port {...}, each with: n 0..7 rising, top (world y where they end), k 0..1, width 1, x0,x1 (spread), backN 0..4, back 0..1 (front of the returning ones: 0 at the source, 1 at the glass), backWidth 0..1",
+    "t: flow phase = global reel time in every scene, speed 2.6 units/s, so joins match",
+    "dots 0..1, breeze 0..1"
+   ],
+   "size_units": "World units. Ribbons start on the glass plane (y -1.0, z -3.1 in the middle) and go straight up. Rising ones thin out and fade over their last 25% when they end in the open sky, and stop sharply when they meet cloud or roof."
+  },
+  {
+   "id": "lens",
+   "what": "Round magnifier without a handle, carried overhead like a tray. Steel rim with a blue rubber ring. Inside: the cold glass surface seen straight on, dark blue #16243C with a faint sheen.",
+   "parts": [
+    "rim: outer radius 2.0, inner 1.8, 0.3 deep",
+    "water dots: 24, radius 0.07-0.12, drift in from the right",
+    "9 seeds: one in the centre, eight around it at radius 0.95-1.35, uneven angles, fixed seed",
+    "crystals: FLAT six-armed stars lying on the glass, arms at 60 deg with side arms at 60 deg, white to ice-blue, thin bright edge; centre radius 0.9, others 0.45-0.65, each turned differently. They grow along the glass. No falling snow, no snowflake icon look: uneven arms, small gaps",
+    "everything inside clipped to radius 1.8"
+   ],
+   "controls": [
+    "dots 0..1 (0 none, 0.6 arrived, 1 stuck on the seeds)",
+    "seeds 0..1 flash",
+    "grow 0..1: centre crystal 0..0.3, the other eight one after another 0.3..1, side arms last",
+    "ice 0..1: fine frost fills the gaps, used after 'grow'",
+    "roll in radians (rim only)"
+   ],
+   "size_units": "Origin: centre, face toward +z. Outer diameter 4.0."
+  },
+  {
+   "id": "gear",
+   "what": "Things the Pips handle in s8: cover sheet, kettle, thought bubble. Three separate groups.",
+   "parts": [
+    "cover: quilted silver-grey sheet #AEB6C2 with dark blue piping, 3.9 x 2.7, 0.06 thick, two small corner loops, no print",
+    "kettle: round enamel kettle, teal #3E8E8A with cream lid and wooden handle, 0.95 wide, 0.95 tall, short spout to the left, 3 steam ribbons up to 0.8",
+    "bubble: cloud-shaped plate 4.6 x 2.6, fill #2B3350, solid pale outline 0.06, three small round bubbles down to the car roof. On it a flat LINE DRAWING of a windshield (2.6 x 1.3), clearly a drawing"
+   ],
+   "controls": [
+    "cover.pull 0..1: 0 folded behind the bonnet edge (hidden), 1 flat on the glass, 0.05 above it; between: the upper edge travels up along the glass with a low arc, never above world y 0.3",
+    "cover.settle 0..1: one ripple, flat and still at 1",
+    "cover.k 0..1 visible",
+    "kettle.steam 0..1 with t, kettle.k 0..1, kettle.swing in radians (max 0.12). There is NO pour control",
+    "bubble.open 0..1, bubble.pop 0..1, bubble.crack 0..1: dashed crack runs over the drawing"
+   ],
+   "exposes": "gear.cover, gear.kettle, gear.bubble",
+   "size_units": "cover: origin = windshield centre (place it like car.glass). kettle: origin = top of the handle (Pips hold it there). bubble: origin = centre of the plate."
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "from": "start",
+   "to": [
+    "l3",
+    0
+   ],
+   "lines": [
+    "l1",
+    "l2"
+   ],
+   "props": [
+    "street",
+    "car x2",
+    "sky",
+    "air"
+   ],
+   "enter": "HOME: CAM-HOME, OPEN frost 1 dust 1 chill 0, PORT frost 0, DIAL-POST air 37 showGlass 0, SKY-CLEAR, flag limp, air prop all 0, ROW. No lens, no gear, no label. This is also the last frame of the reel.",
+   "action": [
+    {
+     "on": [
+      "l1",
+      0
+     ],
+     "do": "Full picture from t = 0: white windshield left, clear dark one right, dial between them. P1 and P2 shiver (x sine 0.03, starts at 0), P3 looks from one car to the other, P4 at the white glass, P5 stands proud under the carport side. Stars twinkle"
+    },
+    {
+     "on": [
+      "l1",
+      "windshield's"
+     ],
+     "do": "P4 points at the white glass (arm up 0.75), P3 turns to it"
+    },
+    {
+     "on": [
+      "l1",
+      "frost"
+     ],
+     "do": "gleam runs over the white glass from left to right in 0.4 s, 6 frost sparks. Giant FROST stands over the LEFT car only. P1, P2 shiver harder"
+    },
+    {
+     "on": [
+      "l2",
+      "air"
+     ],
+     "do": "Dial lights up (glow 0 to 1). Air needle starts to swing up: 37 to 41 in 0.2 s. All turn to the dial: P4, P5, P3, P2, P1"
+    },
+    {
+     "on": [
+      "l2",
+      "never"
+     ],
+     "do": "Needle sinks 41 to 37 in 0.45 s, slowing down; label Above 32 °F pops under the dial"
+    },
+    {
+     "on": [
+      "l2",
+      "freezing"
+     ],
+     "do": "Needle stops with a small bounce at 37 (36.6, 37.2, 37), never nearer to 32. The 32 mark flashes twice. P3 shrugs at us, both arms 0.45"
+    },
+    {
+     "on": [
+      "l2",
+      "freezing"
+     ],
+     "do": "+0.35: dial glow to 0, label out, Pips back to ROW"
+    }
+   ],
+   "exit": "HOME again (frost 1, air 37, CAM-HOME).",
+   "transition": "Same picture continues in s2.",
+   "mascot": "Shiver, point, shrug",
+   "camera": "Slow push 1 to 1.04 until 'never', back to CAM-HOME 0.1 s before the end",
+   "labels": [
+    "'Above 32 °F' at (0,-2.35,1.2), from 'never' to 'freezing' +0.35"
+   ],
+   "sound": [
+    "thin icy shimmer on frost",
+    "soft needle whirr down",
+    "two muted ticks when it stops"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s2",
+   "from": [
+    "l3",
+    0
+   ],
+   "to": [
+    "l5",
+    0
+   ],
+   "lines": [
+    "l3",
+    "l4"
+   ],
+   "props": [
+    "street",
+    "car x2",
+    "sky",
+    "air"
+   ],
+   "enter": "HOME: CAM-HOME, OPEN frost 1 dust 1 chill 0, PORT frost 0, DIAL-POST air 37 showGlass 0, SKY-CLEAR, flag limp, air prop all 0, ROW. No lens, no gear, no label.",
+   "action": [
+    {
+     "on": [
+      "l3",
+      "Under"
+     ],
+     "do": "Camera slides right: tx 0 to 0.9, zoom 1 to 1.08 in 0.4 s, both windshields stay whole. P5 swings an arm toward the carport car"
+    },
+    {
+     "on": [
+      "l3",
+      "carport"
+     ],
+     "do": "Carport roof edge gets a short light sweep (roofGlow pulse 0.3 s). P4, P3 look over"
+    },
+    {
+     "on": [
+      "l3",
+      "Same"
+     ],
+     "do": "One ring of pale light grows out of the dial and passes over BOTH cars at the same moment. Label Same air"
+    },
+    {
+     "on": [
+      "l3",
+      "clear"
+     ],
+     "do": "gleam over the right, clean glass. P5 hops onto its bonnet edge (feet (1.6,-2.2,-0.3)), wipes the glass with one hand, 2 strokes. Giant CLEAR over the RIGHT car only"
+    },
+    {
+     "on": [
+      "l3",
+      "glass"
+     ],
+     "do": "P5 leans back, happy eyes, hops down; back in ROW before l4 'clear'"
+    },
+    {
+     "on": [
+      "l4",
+      "clear"
+     ],
+     "do": "Stars swell to 1, a wave from left to right. Camera back to CAM-HOME"
+    },
+    {
+     "on": [
+      "l4",
+      "calm"
+     ],
+     "do": "Flag on the dial post drops limp after one last flutter (flag 0.3 to 0). Pips hold still on purpose for 0.25 s, only eyes blink"
+    },
+    {
+     "on": [
+      "l4",
+      "So"
+     ],
+     "do": "Camera moves CAM-HOME to CAM-OPEN, arrives on 'it'"
+    },
+    {
+     "on": [
+      "l4",
+      "froze"
+     ],
+     "do": "P3 jumps up to the bonnet, knocks twice on the white glass (knuckle, 0.12 s apart), small frost crumbs; back in ROW by the end"
+    }
+   ],
+   "exit": "CAM-OPEN, OPEN frost 1 dust 1, PORT frost 0, DIAL-POST air 37 showGlass 0, SKY-CLEAR, air prop all 0, ROW.",
+   "transition": "Camera has settled on the frosted car; s3 starts on the same picture.",
+   "mascot": "P5 shows off the clear glass, P3 knocks on the frosted one",
+   "camera": "CAM-HOME, slide to tx 0.9 zoom 1.08, CAM-HOME, then CAM-OPEN",
+   "labels": [
+    "'Same air' at (0,-2.35,1.2), from 'Same' to l4"
+   ],
+   "sound": [
+    "whoosh of the slide",
+    "squeaky wipe x2",
+    "one soft flag flap, then silence",
+    "two dull knocks on ice"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s3",
+   "from": [
+    "l5",
+    0
+   ],
+   "to": [
+    "l7",
+    0
+   ],
+   "lines": [
+    "l5",
+    "l6"
+   ],
+   "props": [
+    "street",
+    "car x2",
+    "sky",
+    "air"
+   ],
+   "enter": "CAM-OPEN, OPEN frost 1 dust 1, PORT frost 0, DIAL-POST air 37 showGlass 0, SKY-CLEAR, air prop all 0, ROW.",
+   "action": [
+    {
+     "on": [
+      "l5",
+      "Look"
+     ],
+     "do": "Pips tip back 2-4 frames apart: P2, P3, P1, P4, P5 (group rotation.x to -0.35 AFTER pose(), eyes wide)"
+    },
+    {
+     "on": [
+      "l5",
+      "up"
+     ],
+     "do": "Giant UP on the right. Stars in the open part of the sky brighten. Camera ty +0.25 and back (soft nod upward, 0.5 s each way)"
+    },
+    {
+     "on": [
+      "l5",
+      "heat"
+     ],
+     "do": "ONE warm ribbon lifts off the white glass at X -2.7 and climbs to y 3.5, thinner and fainter on the way, ends among the stars. Clear arrow tip, moving UP"
+    },
+    {
+     "on": [
+      "l5",
+      "went"
+     ],
+     "do": "Ribbon has left the glass and fades out at the top. Pips' heads follow it"
+    },
+    {
+     "on": [
+      "l6",
+      0
+     ],
+     "do": "Rewind: frost shrinks from the edges to the middle and is gone in 0.35 s (frost 1 to 0, dust 1 to 0), stars run back a little to the left. Label Illustration pops in"
+    },
+    {
+     "on": [
+      "l6",
+      "gives"
+     ],
+     "do": "Ribbons start one by one from left to right, 1 to 5 in 0.4 s, all rising"
+    },
+    {
+     "on": [
+      "l6",
+      "heat"
+     ],
+     "do": "All five glow up (k 0.7 to 1). Giant HEAT to the right of them"
+    },
+    {
+     "on": [
+      "l6",
+      "can't"
+     ],
+     "do": "P2 hops and swipes at a ribbon; its hand goes through, the ribbon does not bend. P3 tries as well, +0.15"
+    },
+    {
+     "on": [
+      "l6",
+      "see"
+     ],
+     "do": "P2 looks at its empty hand, then at us"
+    }
+   ],
+   "exit": "CAM-OPEN, OPEN frost 0 dust 0 chill 0, DIAL-POST air 37 showGlass 0, SKY-CLEAR, RIBBONS-5, ROW. Label Illustration stays up across this edge.",
+   "transition": "The ribbons keep flowing into s4.",
+   "mascot": "Look up, grab at the heat",
+   "camera": "CAM-OPEN, with one small nod up on 'up'",
+   "labels": [
+    "'Illustration' at (-5.45,1.6,-1), from l6 until s4 'glass'"
+   ],
+   "sound": [
+    "breathy rising tone on heat",
+    "quick reverse ice crackle on All",
+    "five soft warm whooshes, rising in pitch",
+    "two empty swishes"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s4",
+   "from": [
+    "l7",
+    0
+   ],
+   "to": [
+    "l9",
+    0
+   ],
+   "lines": [
+    "l7",
+    "l8"
+   ],
+   "props": [
+    "street",
+    "car x2",
+    "sky",
+    "air"
+   ],
+   "enter": "CAM-OPEN, OPEN frost 0 dust 0 chill 0, DIAL-POST air 37 showGlass 0, SKY-CLEAR, RIBBONS-5, ROW. Label Illustration stays up across this edge.",
+   "action": [
+    {
+     "on": [
+      "l7",
+      "open"
+     ],
+     "do": "RIBBONS-5 to RIBBONS-7. HEAT whips away. Stars full in the middle of the sky"
+    },
+    {
+     "on": [
+      "l7",
+      "sky"
+     ],
+     "do": "Pips look up again: P4, P3, P1, P2, P5"
+    },
+    {
+     "on": [
+      "l7",
+      "enough"
+     ],
+     "do": "TWO thin ribbons (backN 2, width 35%, same amber, arrow tip down) come back at X -3.5 and -1.9 and reach the glass on 'back'. They are weak heat, never blue, never called cold. Label Less comes back"
+    },
+    {
+     "on": [
+      "l7",
+      "back"
+     ],
+     "do": "Both touch the glass: two tiny warm dots, gone at once. P2 held out both hands for them and turns the palms: too little. 7 up against 2 down stays readable for at least 0.4 s"
+    },
+    {
+     "on": [
+      "l8",
+      "glass"
+     ],
+     "do": "Labels Illustration and Less comes back out. back to 0. Ribbon height drops to y 0.3 (reach), so that the sky is free. On the dial the second, ice-blue needle Glass appears exactly on top of the Air needle (showGlass 1, glass 37). Label Air"
+    },
+    {
+     "on": [
+      "l8",
+      "colder"
+     ],
+     "do": "Glass needle slides 37 to 34, Air does not move. chill 0 to 0.6: the glass takes a cool blue tint from the top down. Giant COLDER. Label Glass rides with its needle"
+    },
+    {
+     "on": [
+      "l8",
+      "air"
+     ],
+     "do": "Air needle blinks once (glow), still 37. P5 points at it"
+    },
+    {
+     "on": [
+      "l8",
+      "around"
+     ],
+     "do": "P1, P2, P3, P4 hug themselves (arms 0.05, squash 0.08), one after another. Ribbons fade to 0 by the end, labels out"
+    }
+   ],
+   "exit": "CAM-OPEN, OPEN frost 0 chill .6, DIAL-POST air 37 glass 34 showGlass 1, SKY-CLEAR, air prop all 0, ROW.",
+   "transition": "The dial jumps off its post in s5.",
+   "mascot": "Hold out hands, hug themselves, P5 points at the dial",
+   "camera": "CAM-OPEN; push to zoom 1.28 on the dial side (tx -1.9) from 'glass', back 0.1 s before the end",
+   "labels": [
+    "'Less comes back' at (0.1,2.6,-1), 'enough' to l8 'glass'",
+    "'Air' at (1.25,-0.6,0.9), 'glass' to end -0.15",
+    "'Glass' at (-1.1,-1.9,0.9), 'colder' to end -0.15"
+   ],
+   "sound": [
+    "thin, weak falling tones, two",
+    "second needle: glassy slide down",
+    "low cold swell on colder"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s5",
+   "from": [
+    "l9",
+    0
+   ],
+   "to": [
+    "l10",
+    0
+   ],
+   "lines": [
+    "l9"
+   ],
+   "props": [
+    "street",
+    "car x2",
+    "sky"
+   ],
+   "enter": "CAM-OPEN, OPEN frost 0 chill .6, DIAL-POST air 37 glass 34 showGlass 1, SKY-CLEAR, air prop all 0, ROW.",
+   "action": [
+    {
+     "on": [
+      "l9",
+      0
+     ],
+     "do": "Dial hops off its post toward us and grows, DIAL-POST to DIAL-BIG, arc 0.6 high, 0.35 s, lands like a wheel with a small rock. Pips scatter to ROW-DIAL: P4, P3, P2, P5, P1. Label Example"
+    },
+    {
+     "on": [
+      "l9",
+      "thirty-seven"
+     ],
+     "do": "Air needle pulses, its tag 37 °F / 3 °C pops. P4 points at it"
+    },
+    {
+     "on": [
+      "l9",
+      "Fahrenheit"
+     ],
+     "do": "Pips nod one by one. Glass needle trembles at 34"
+    },
+    {
+     "on": [
+      "l9",
+      "glass"
+     ],
+     "do": "Ice-blue glow runs along the Glass needle from hub to tip. P2 leans against the rim and pushes"
+    },
+    {
+     "on": [
+      "l9",
+      "slip"
+     ],
+     "do": "Glass needle slides 34 to 30.5: crosses the 32 mark on 'below', slows down, stays. Air stays at 37"
+    },
+    {
+     "on": [
+      "l9",
+      "below"
+     ],
+     "do": "Giant BELOW 32. 32 mark flashes, the blue field of the dial lights up (coldField 1). chill to 1"
+    },
+    {
+     "on": [
+      "l9",
+      "thirty-two"
+     ],
+     "do": "Tag 32 °F / 0 °C pops at the mark. P1 to P5 throw their arms up, 3 frames apart, then shiver"
+    },
+    {
+     "on": [
+      "l9",
+      "thirty-two"
+     ],
+     "do": "+0.45: dial shrinks back onto its post in 0.3 s, tags out, Pips run to ROW"
+    }
+   ],
+   "exit": "CAM-OPEN, OPEN frost 0 chill 1, DIAL-POST air 37 glass 30.5 showGlass 1, SKY-CLEAR, air prop all 0, ROW.",
+   "transition": "The dial clicks back on the post; the lens arrives over the cold glass.",
+   "mascot": "Point, push the needle on, shiver",
+   "camera": "CAM-OPEN, push zoom 1.22 to 1.27 until 'below', back while the dial returns",
+   "labels": [
+    "'Example' at (-2.3,-3.35,2.9) on the dial, whole time the dial is big",
+    "'37 °F / 3 °C' at (0.05,-0.35,2.9), from 'thirty-seven'",
+    "'32 °F / 0 °C' at (-4.4,-0.05,2.9), from 'thirty-two'"
+   ],
+   "sound": [
+    "rubbery hop and thud",
+    "tick on 37",
+    "long glassy slide, low bell when it crosses 32"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s6",
+   "from": [
+    "l10",
+    0
+   ],
+   "to": [
+    "l12",
+    0
+   ],
+   "lines": [
+    "l10",
+    "l11"
+   ],
+   "props": [
+    "street",
+    "car x2",
+    "sky",
+    "air",
+    "lens"
+   ],
+   "enter": "CAM-OPEN, OPEN frost 0 chill 1, DIAL-POST air 37 glass 30.5 showGlass 1, SKY-CLEAR, air prop all 0, ROW. Lens at LENS-OFF.",
+   "action": [
+    {
+     "on": [
+      "l10",
+      "Now"
+     ],
+     "do": "P2 and P3 run in with the lens over their heads, LENS-OFF to LENS-HOLD in 0.3 s (they leave ROW to the left 0.15 s before, out of frame, and end at X -3.1 and -2.2). Lens shows bare, dark cold glass. Label Enlarged"
+    },
+    {
+     "on": [
+      "l10",
+      "damp"
+     ],
+     "do": "Round water dots drift in from the right, inside the lens (dots 0 to 1) and a few outside over the bonnet (air.dots 1)"
+    },
+    {
+     "on": [
+      "l10",
+      "touches"
+     ],
+     "do": "Dots stick to the glass: 9 seeds flash white (seeds 1)"
+    },
+    {
+     "on": [
+      "l10",
+      "ice"
+     ],
+     "do": "Giant ICE. The seed in the centre snaps open to a six-armed flat crystal, radius 0.9, with overshoot"
+    },
+    {
+     "on": [
+      "l10",
+      "crystals"
+     ],
+     "do": "The other eight snap open one after another, 0.04 s apart, side arms grow (grow 0.3 to 1). The lens is full of ice on 'grow'"
+    },
+    {
+     "on": [
+      "l10",
+      "grow"
+     ],
+     "do": "THE BURST, biggest moment of the reel: the lens is tossed up and out to the left (0.25 s, LENS-HOLD to LENS-OFF, over the Pips, below px y 500 at all times) and from its centre the frost front races over the whole windshield (frost 0 to 1 in 0.35 s, dust follows), 40 small flat crystals fly off the glass, turn and fall with gravity. Camera punch 1.06. Pips duck, then cheer: P3, P2, P4, P1, P5"
+    },
+    {
+     "on": [
+      "l11",
+      "dry"
+     ],
+     "do": "Label Too dry. The dots over the bonnet fade away (air.dots 0) and with them the frost thins out from the edges in: frost 1 to 0, done on 'frost'. Glass needle stays at 30.5, chill stays 1: cold, but bare"
+    },
+    {
+     "on": [
+      "l11",
+      "No"
+     ],
+     "do": "Giant NO FROST (stays through the breeze too). P1 rubs the glass dry, P4 shrugs"
+    },
+    {
+     "on": [
+      "l11",
+      "breeze"
+     ],
+     "do": "Label changes to Breeze. Cream-white streamlines cross from left to right over the bonnet and glass (air.breeze 1). Flag lifts to 1 and flaps. Pips lean into it, antennas bent, P5 slides 0.15 to the right"
+    },
+    {
+     "on": [
+      "l11",
+      "stop"
+     ],
+     "do": "Glass needle climbs 30.5 to 36, chill 1 to 0. Glass stays clean"
+    },
+    {
+     "on": [
+      "l11",
+      "too#2"
+     ],
+     "do": "Breeze dies, flag sinks, label out, Pips stand up again, all done by the end"
+    }
+   ],
+   "exit": "CAM-OPEN, OPEN frost 0 chill 0, DIAL-POST air 37 glass 36 showGlass 1, flag limp, SKY-CLEAR, air prop all 0, ROW. Lens at LENS-OFF (hidden).",
+   "transition": "Camera starts to pull back with the first word of s7.",
+   "mascot": "Carry the lens, cheer, brace against the breeze",
+   "camera": "CAM-OPEN, slow push to 1.28 on the lens (tx -2.5) until 'crystals', punch on 'grow', CAM-OPEN from 'dry'",
+   "labels": [
+    "'Enlarged' at (-2.66,-2.55,2.0) in the lens, as long as the lens stands",
+    "'Too dry' at (-2.7,-2.1,1), 'dry' to 'breeze'",
+    "'Breeze' same place, 'breeze' to 'too#2'"
+   ],
+   "sound": [
+    "damp soft drips",
+    "nine ice clicks, rising",
+    "crackling burst with a low hit on grow (loudest effect)",
+    "reverse crackle on No",
+    "airy gust and flag flaps"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s7",
+   "from": [
+    "l12",
+    0
+   ],
+   "to": [
+    "l13",
+    0
+   ],
+   "lines": [
+    "l12"
+   ],
+   "props": [
+    "street",
+    "car x2",
+    "sky",
+    "air"
+   ],
+   "enter": "CAM-OPEN, OPEN frost 0 chill 0, DIAL-POST air 37 glass 36 showGlass 1, flag limp, SKY-CLEAR, air prop all 0, ROW. Lens at LENS-OFF (hidden).",
+   "action": [
+    {
+     "on": [
+      "l12",
+      "Clouds"
+     ],
+     "do": "Camera CAM-OPEN to CAM-HOME in 0.4 s. Cloud slides in from the left, CLOUD-OFF to CLOUD-ON, 0.4 s, soft stop. Stars behind and around go to 0.5. Label Illustration"
+    },
+    {
+     "on": [
+      "l12",
+      "send"
+     ],
+     "do": "Ribbons rise from the OPEN glass to the cloud's underside (RIBBONS-CLOUD up part)"
+    },
+    {
+     "on": [
+      "l12",
+      "back"
+     ],
+     "do": "Cloud's underside glows amber (underGlow 1) and four THICK ribbons come down to the glass (back 1, backN 4, width 80%). P1, P2, P3, P4 warm their hands in them"
+    },
+    {
+     "on": [
+      "l12",
+      "does"
+     ],
+     "do": "Same ribbons rise from the PORT glass and meet the roof"
+    },
+    {
+     "on": [
+      "l12",
+      "carport"
+     ],
+     "do": "roofGlow 1, the underside of the roof glows amber. P5 points up at it"
+    },
+    {
+     "on": [
+      "l12",
+      "roof"
+     ],
+     "do": "Four thick ribbons come down from the roof to the clear glass. Both cars now show the same loop side by side for at least 0.3 s. P5 does a small bow"
+    },
+    {
+     "on": [
+      "l12",
+      "roof"
+     ],
+     "do": "+0.38: ribbons, underGlow, roofGlow, label to 0"
+    }
+   ],
+   "exit": "CAM-HOME, OPEN and PORT frost 0 chill 0, DIAL-POST air 37 glass 36 showGlass 1, CLOUD-ON, stars 0.5, air prop all 0, ROW.",
+   "transition": "The cloud drifts off in s8.",
+   "mascot": "Warm their hands; P5 presents the roof",
+   "camera": "CAM-OPEN to CAM-HOME, then locked",
+   "labels": [
+    "'Illustration' at (3.5,1.6,-0.4), 'Clouds' to 'roof' +0.38"
+   ],
+   "sound": [
+    "soft wide whoosh for the cloud",
+    "warm falling chord, answered by the same chord for the roof"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s8",
+   "from": [
+    "l13",
+    0
+   ],
+   "to": [
+    "l15",
+    0
+   ],
+   "lines": [
+    "l13",
+    "l14"
+   ],
+   "props": [
+    "street",
+    "car x2",
+    "sky",
+    "gear"
+   ],
+   "enter": "CAM-HOME, OPEN and PORT frost 0 chill 0, DIAL-POST air 37 glass 36 showGlass 1, CLOUD-ON, stars 0.5, air prop all 0, ROW.",
+   "action": [
+    {
+     "on": [
+      "l13",
+      "No"
+     ],
+     "do": "Cloud leaves to the left, CLOUD-ON to CLOUD-OFF, 0.35 s, stars back. Camera CAM-HOME to CAM-OPEN, arrives on 'Cover'. P1 to P4 look up at the bare sky, then duck behind the bonnet for the sheet"
+    },
+    {
+     "on": [
+      "l13",
+      "Cover"
+     ],
+     "do": "Cover sheet, held by P1 and P4 at its corners, is pulled from the bonnet edge up over the clean windshield (cover.pull 0 to 1, 0.3 s) and drops flat. It stays below px y 870, the giant COVER is free"
+    },
+    {
+     "on": [
+      "l13",
+      "glass"
+     ],
+     "do": "Cloth settles: one ripple, then still (no wind)"
+    },
+    {
+     "on": [
+      "l13",
+      "tonight"
+     ],
+     "do": "P2 and P3 snap the two wipers onto it (wiper 1 to 0, two clicks). P1 pats it"
+    },
+    {
+     "on": [
+      "l13",
+      "tonight"
+     ],
+     "do": "+0.18: the sheet is whipped off downward behind the bonnet (0.2 s). The glass under it is CLEAN and gleams once. That shows that it worked"
+    },
+    {
+     "on": [
+      "l14",
+      0
+     ],
+     "do": "Another night, no cover: Glass needle fades out (showGlass 0) and frost grows back 0 to 1 in 0.25 s from the middle, dust 1. P5 comes from the right with the steaming kettle"
+    },
+    {
+     "on": [
+      "l14",
+      "don't"
+     ],
+     "do": "Giant DON'T in red. P1 to P4 turn to P5 and hold up both hands (arms 0.5, leaning in), P4 stands in its way. P5 stops dead at X 1.0, the kettle swings and stays level"
+    },
+    {
+     "on": [
+      "l14",
+      "hot"
+     ],
+     "do": "Steam puffs from the spout, P5 looks at the kettle, then at the glass"
+    },
+    {
+     "on": [
+      "l14",
+      "on"
+     ],
+     "do": "P5 takes half a step, P4 and P3 shake their heads. The kettle NEVER tips, no drop leaves it"
+    },
+    {
+     "on": [
+      "l14",
+      "It#2"
+     ],
+     "do": "DON'T whips away. Thought bubble opens over the car, a small drawn windshield in it"
+    },
+    {
+     "on": [
+      "l14",
+      "crack"
+     ],
+     "do": "A dashed crack runs across the DRAWN glass in the bubble (crack 0 to 1, 0.15 s). Label Can crack. Pips flinch: P4, P3, P5, P2, P1. The real glass stays whole"
+    },
+    {
+     "on": [
+      "l14",
+      "crack"
+     ],
+     "do": "+0.32: bubble pops, P5 puts the kettle behind its back and it is gone, everyone in ROW"
+    }
+   ],
+   "exit": "CAM-OPEN, OPEN frost 1 dust 1 chill 0, DIAL-POST air 37 showGlass 0, SKY-CLEAR, no gear visible, air prop all 0, ROW.",
+   "transition": "Camera pulls back in s9.",
+   "mascot": "Tuck in the sheet, block the kettle",
+   "camera": "CAM-HOME to CAM-OPEN by 'Cover', then locked; shake 0.05 on 'crack'",
+   "labels": [
+    "'Can crack' at (-2.7,1.45,-0.5) in the bubble, from 'crack'"
+   ],
+   "sound": [
+    "cloth flap and soft landing",
+    "two wiper clicks",
+    "kettle hiss",
+    "two low no-no hits",
+    "dry crack, small and distant"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s9",
+   "from": [
+    "l15",
+    0
+   ],
+   "to": "end",
+   "lines": [
+    "l15"
+   ],
+   "props": [
+    "street",
+    "car x2",
+    "sky",
+    "air"
+   ],
+   "enter": "CAM-OPEN, OPEN frost 1 dust 1 chill 0, DIAL-POST air 37 showGlass 0, SKY-CLEAR, no gear visible, air prop all 0, ROW.",
+   "action": [
+    {
+     "on": [
+      "l15",
+      0
+     ],
+     "do": "Camera pulls back, CAM-OPEN to CAM-HOME in 0.6 s: the clear car comes into view beside the white one again"
+    },
+    {
+     "on": [
+      "l15",
+      "sky"
+     ],
+     "do": "All five look up, 2-4 frames apart: P3, P1, P4, P2, P5. Stars swell to 1 in a wave. ONE warm ribbon leaves the white glass and climbs to y 3.5 (same as in s3), gone on 'just'"
+    },
+    {
+     "on": [
+      "l15",
+      "not"
+     ],
+     "do": "Heads come down"
+    },
+    {
+     "on": [
+      "l15",
+      "thermometer"
+     ],
+     "do": "All turn to the dial: P4, P5, P3, P2, P1. Dial glow 1, needle quivers at 37 (+-0.2), 32 mark flashes once. Label Above 32 °F for 0.5 s"
+    },
+    {
+     "on": [
+      "l15",
+      "thermometer"
+     ],
+     "do": "+0.55: P3 looks from dial to glass and shrugs; glow and label out"
+    },
+    {
+     "on": [
+      "l15",
+      "end"
+     ],
+     "do": "From here to the last frame everything eases to exactly HOME. Star twinkle, Pip sway and shiver must equal their t = 0 values"
+    }
+   ],
+   "exit": "HOME: CAM-HOME, OPEN frost 1 dust 1 chill 0, PORT frost 0, DIAL-POST air 37 showGlass 0, SKY-CLEAR, flag limp, air prop all 0, ROW. No lens, no gear, no label.",
+   "transition": "Loops into s1.",
+   "mascot": "Look up, look at the dial, shrug",
+   "camera": "CAM-OPEN to CAM-HOME, then locked",
+   "labels": [
+    "'Above 32 °F' at (0,-2.35,1.2), 'thermometer' to +0.5"
+   ],
+   "sound": [
+    "single rising warm tone",
+    "needle quiver tick",
+    "tail of the icy shimmer leads into frame 1"
+   ],
+   "pre": 0,
+   "post": 0
+  }
+ ],
+ "giants": [
+  {
+   "on": [
+    "l1",
+    "frost"
+   ],
+   "text": "FROST",
+   "base": 905,
+   "cap": 235,
+   "x": 292,
+   "to": [
+    "l2",
+    "never"
+   ],
+   "offset": -0.05,
+   "keep": true
+  },
+  {
+   "on": [
+    "l3",
+    "clear"
+   ],
+   "text": "CLEAR",
+   "base": 860,
+   "cap": 240,
+   "x": 785,
+   "to": [
+    "l4",
+    0
+   ],
+   "offset": 0,
+   "keep": true
+  },
+  {
+   "on": [
+    "l5",
+    "up"
+   ],
+   "text": "UP",
+   "base": 830,
+   "cap": 300,
+   "x": 820,
+   "to": [
+    "l6",
+    0
+   ],
+   "offset": 0,
+   "keep": true
+  },
+  {
+   "on": [
+    "l6",
+    "heat"
+   ],
+   "text": "HEAT",
+   "base": 830,
+   "cap": 265,
+   "x": 800,
+   "to": [
+    "l7",
+    0
+   ],
+   "offset": 0.2,
+   "keep": true
+  },
+  {
+   "on": [
+    "l8",
+    "colder"
+   ],
+   "text": "COLDER",
+   "base": 840,
+   "cap": 290,
+   "x": 480,
+   "to": [
+    "l9",
+    0
+   ],
+   "offset": -0.1,
+   "keep": true
+  },
+  {
+   "on": [
+    "l9",
+    "below"
+   ],
+   "text": "BELOW 32",
+   "base": 798,
+   "cap": 305,
+   "x": 540,
+   "to": [
+    "l10",
+    0
+   ],
+   "offset": 0.05,
+   "keep": true
+  },
+  {
+   "on": [
+    "l10",
+    "ice"
+   ],
+   "text": "ICE",
+   "base": 860,
+   "cap": 300,
+   "x": 494,
+   "to": [
+    "l11",
+    0
+   ],
+   "offset": 0,
+   "keep": true
+  },
+  {
+   "on": [
+    "l11",
+    "No"
+   ],
+   "text": "NO FROST",
+   "base": 798,
+   "cap": 305,
+   "x": 540,
+   "to": [
+    "l12",
+    0
+   ],
+   "offset": -0.15,
+   "keep": true
+  },
+  {
+   "on": [
+    "l13",
+    "Cover"
+   ],
+   "text": "COVER",
+   "base": 860,
+   "cap": 310,
+   "x": 470,
+   "to": [
+    "l14",
+    0
+   ],
+   "offset": -0.1,
+   "keep": true
+  },
+  {
+   "on": [
+    "l14",
+    "don't"
+   ],
+   "text": "DON'T",
+   "base": 860,
+   "cap": 310,
+   "x": 470,
+   "to": [
+    "l14",
+    "It#2"
+   ],
+   "offset": -0.05,
+   "keep": true,
+   "color": "#FF5A4F",
+   "foot": "#8A2F29"
+  }
+ ],
+ "ownership": {
+  "animator A": "s1, s2, s9 (two-car view, loop)",
+  "animator B": "s5, s6 (dial, lens, burst)",
+  "animator C": "s3, s4, s7 (heat ribbons)",
+  "animator D or A": "s8 (cover, kettle, bubble)",
+  "shared props": "Each scene builds its own copies with S.prop(). Nobody edits a prop file: ask the modeler. Lens only in s6, gear only in s8, cloud only across the s7/s8 edge.",
+  "edges": "At every edge: two cars, street with dial on its post, sky, five Pips in ROW. Extra: RIBBONS-5 and the Illustration label across s3/s4, CLOUD-ON across s7/s8."
+ },
+ "notes": [
+  "Frame 1 is the mystery without words: same car twice, one white glass, one clear. The side-by-side is a staged example (c12, SOFTEN), never a rule; say so in the post caption.",
+  "Writer's pictures changed: one shared dial between the cars instead of two (it says 'same air' better); front view instead of three-quarter, so that both windshields fit whole; l11 happens on the stage instead of in dashed frames; frost returns at l14, not at l15, because the hot-water line needs a frosted glass; no basket for the returning heat.",
+  "After the cover is pulled off the glass must be seen clean for about 0.25 s BEFORE the frost of 'another night' grows. Otherwise it says the cover failed.",
+  "Clear-sky return is drawn as 2 thin ribbons against 7: a simplified picture of 'less comes back', not a ratio. Infrared is invisible: label Illustration in s3, s4, s7.",
+  "Glass at 30.5 F is a drawing choice for 'below 32'. No source gives a measured glass temperature, so print no number on the Glass needle. Dial carries 'Example'.",
+  "Crystals in the lens are far too large: label Enlarged. Frost may form from vapour or from dew that freezes (c7): dots that stick and then turn into crystals show the second way, which is allowed.",
+  "Breeze is drawn cream, not blue: it brings WARMER air to the glass.",
+  "No lamp under the carport and no heater, or the viewer finds the wrong cause.",
+  "The kettle never pours. The crack exists only as a drawing in the bubble.",
+  "Skipped giants on purpose: l2 (FREEZING would say the opposite), l7 (ribbons need the sky), l12 (cloud and roof loops need the sky), l15 (the last frames must equal frame 1). Every giant has keep true: without the word each of these captions reads wrong or broken.",
+  "Giant BELOW 32 speaks about the glass; the dial under it shows both needles, so the blue one must be the one that is past the mark while the word is up.",
+  "Cover for the feed: a frame around 1.5 s (FROST over the white car, clear car beside it)."
+ ]
+}

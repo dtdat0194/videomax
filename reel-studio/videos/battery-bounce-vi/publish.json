@@ -1,0 +1,33 @@
+{
+ "caption": "Vì sao pin đã dùng lại nảy?\n\nTrong pin kiềm, kẽm oxit dựng những cây cầu nối các hạt kẽm trong lớp gel. Lõi pin cứng lại và hút bớt ít lực va hơn.\n\nThử xem: hai viên pin kiềm AA cùng hãng, một mới, một đã dùng. Thả đầu phẳng xuống mặt cứng từ vài centimet.\n\nNảy nghĩa là không còn mới, chưa chắc đã hết. Độ nảy chững lại từ khoảng nửa pin nên không cho biết pin còn bao nhiêu.\nĐừng bao giờ cắt pin. Đừng thả pin lithium.\nHình minh họa, không đúng tỉ lệ.\n\nNguồn: Bhadra và cộng sự, Journal of Materials Chemistry A, 2015; Princeton University, 30/3/2015.\n\nGửi cho người có cả ngăn kéo pin lẻ nhé.\n\n#pin #khoahoc #hoahoc #khampha #stem",
+ "cover_time": 2.5,
+ "cover_text": "một viên nảy.",
+ "alt_text": "Hai viên pin kiềm AA màu xanh giống hệt nhau trên kệ xám, nhãn MỚI và ĐÃ DÙNG. Viên mới đứng yên, viên đã dùng đang nảy lên. Linh vật nhỏ màu vàng đứng giữa.",
+ "hashtags": [
+  "#pin",
+  "#khoahoc",
+  "#hoahoc",
+  "#khampha",
+  "#stem"
+ ],
+ "sources": [
+  {
+   "name": "Bhadra et al., J. Mater. Chem. A, 2015 (author copy, Rutgers)",
+   "url": "https://www.physics.rutgers.edu/~croft/papers/206a-Bhadra-bounce-bat2015.pdf"
+  },
+  {
+   "name": "Princeton University news, 30 March 2015",
+   "url": "https://www.princeton.edu/news/2015/03/30/battery-bounce-test-often-bounces-target"
+  }
+ ],
+ "ai_label": true,
+ "checks_before_posting": [
+  "Do the home drop test: same brand, one fresh and one used alkaline AA, flat end down, hard floor, about 4 cm. If the used one does not clearly bounce higher, do not post.",
+  "Listen to the whole reel on a phone (nobody in the studio can hear).",
+  "Turn on Instagram's AI label (the voice is synthetic).",
+  "Cover at 2.5 s: the MỚI/ĐÃ DÙNG tags fall outside the profile grid's 3:4 crop. Check the cover preview.",
+  "Open the two sources in a browser and spot-check them; research quotes were read through a summarizer.",
+  "Watch the full video once at normal speed (it was checked from still frames only).",
+  "A Vietnamese speaker reads the script and listens once."
+ ]
+}

@@ -5,6 +5,8 @@ description: Write hooks and the spoken script for a reel. Use for /reel-script 
 # Write the script
 Input: `brief.json`, `research.json`, `knowledge/learnings.md`. Output: `script.json`.
 
+Vietnamese reels (`"lang":"vi"`, the default here): `knowledge/vietnamese.md` replaces the word counts and adds `_` compounds.
+
 **Hook.** Write 10, keep the best 5 from different patterns, score each out of 100: complete clash 25, viewer owns the object 20, drawable on frame 0 20, object in the first 5 words 10, 8-20 words 10, loop left open 10, literally true 5 (0 here fails it). Pass at 80. No "did you know", greetings, bare "how does X work", or answer in the first line.
 
 **Shape for about 36 s (115-135 words at 210 wpm):** clash 0-4 s · question 4-6 · go inside 6-11 · normal case 11-17 · the turn 17-26 · payoff, the hook's picture now understood 26-31 · useful twist that leads back to frame 1 31-36.
@@ -18,7 +20,7 @@ Input: `brief.json`, `research.json`, `knowledge/learnings.md`. Output: `script.
 - Spoken call to action only when there is something real to send. Otherwise end on a line people can repeat.
 
 ```json
-{ "style":"midnight", "voice":"am_fenrir", "speed":1.25, "say":{}, "hooks":[{"text":"","pattern":"","score":0}],
+{ "style":"midnight", "lang":"vi", "voice":"Trúc Ly", "speed":1.0, "say":{}, "hooks":[{"text":"","pattern":"","score":0}],
   "lines":[{"id":"l1","text":"","picture":"what moves, on which word","claims":["c1"],"pause_after":0.15,"speed":1.12}],
   "emph":{"l1":["thud"]} }
 ```

@@ -14,6 +14,8 @@ A team that turns a topic into a 30-45 s vertical explainer reel where every sce
 
 **Motion default:** giant key words rise behind the hero (`giants` in the storyboard, example `battery-bounce-v2`). The owner chose this on 2 Jan 2027. The plain caption style is `"giants": []` (example `battery-bounce`).
 
+**Language default on this branch: Vietnamese** (voice, captions, giant words, labels, post caption). Read `knowledge/vietnamese.md` before writing, voicing or boarding a reel. English still works with `--lang en`.
+
 **Rules for everyone**
 1. Time comes from words: `cue('l3','pin')`. No seconds copied from the audio.
 2. A frame depends only on `t`.

@@ -1,0 +1,1922 @@
+{
+ "events": [
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l1",
+     0
+    ],
+    "offset": -0.045
+   },
+   "gain": -22.0,
+   "pitch": 0.704,
+   "dur": 0.55,
+   "why": "fan: strong"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l1",
+     0
+    ],
+    "offset": 0.075
+   },
+   "gain": -22.0,
+   "pitch": 0.704,
+   "dur": 1.3,
+   "why": "fan: strong"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l1",
+     3
+    ],
+    "offset": 0.185
+   },
+   "gain": -20.8,
+   "pitch": 0.719,
+   "dur": 0.835,
+   "why": "fan: strong"
+  },
+  {
+   "type": "drain",
+   "at": {
+    "cue": [
+     "l1",
+     "tự"
+    ],
+    "offset": -0.04
+   },
+   "gain": -26.5,
+   "pitch": 0.7,
+   "dur": 0.2,
+   "why": "current needle starts to fall by itself; over before ghìm"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l1",
+     8
+    ],
+    "offset": 0.0
+   },
+   "gain": -29.9,
+   "pitch": 0.609,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l2",
+     0
+    ],
+    "offset": 0.075
+   },
+   "gain": -29.6,
+   "pitch": 0.612,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l2",
+     "bấm"
+    ],
+    "offset": -0.0
+   },
+   "gain": -24.5,
+   "pitch": 1.5,
+   "dur": 0.3,
+   "why": "ring jumps round the untouched button"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l2",
+     3
+    ],
+    "offset": 0.205
+   },
+   "gain": -29.4,
+   "pitch": 0.616,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l2",
+     "bấm"
+    ],
+    "offset": 0.25
+   },
+   "gain": -26.5,
+   "pitch": 1.62,
+   "dur": 0.3,
+   "why": "ring jumps again"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l2",
+     4
+    ],
+    "offset": 0.485
+   },
+   "gain": -29.1,
+   "pitch": 0.619,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l3",
+     "ghìm"
+    ],
+    "offset": -0.07
+   },
+   "gain": -17.5,
+   "pitch": 0.62,
+   "dur": 0.06,
+   "why": "Pip knocks on the case; over before 'ghìm'"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l3",
+     "nó"
+    ],
+    "offset": 0.03
+   },
+   "gain": -17,
+   "pitch": 0.68,
+   "dur": 0.14,
+   "why": "second knock"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l3",
+     3
+    ],
+    "offset": 0.065
+   },
+   "gain": -29.9,
+   "pitch": 0.609,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l4",
+     0
+    ],
+    "offset": 0.025
+   },
+   "gain": -31.0,
+   "pitch": 0.596,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l4",
+     "xuyên"
+    ],
+    "offset": 0.06
+   },
+   "gain": -26.5,
+   "pitch": 2.1,
+   "dur": 0.5,
+   "why": "case turns to glass"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l4",
+     3
+    ],
+    "offset": 0.055
+   },
+   "gain": -31.0,
+   "pitch": 0.596,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l4",
+     "cánh_quạt"
+    ],
+    "offset": -0.14
+   },
+   "gain": -22.5,
+   "pitch": 1.3,
+   "dur": 0.5,
+   "why": "fan lights up and spins up"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l4",
+     4
+    ],
+    "offset": 0.415
+   },
+   "gain": -26.7,
+   "pitch": 0.647,
+   "dur": 1.3,
+   "why": "fan: medium"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l4",
+     7
+    ],
+    "offset": 0.085
+   },
+   "gain": -29.0,
+   "pitch": 0.62,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l4",
+     "miếng_gốm"
+    ],
+    "offset": 0
+   },
+   "gain": -21.5,
+   "pitch": 1.25,
+   "dur": 0.35,
+   "why": "the ceramic slab is named: clear ceramic ting"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l4",
+     9
+    ],
+    "offset": 0.365
+   },
+   "gain": -29.0,
+   "pitch": 0.62,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l4",
+     11
+    ],
+    "offset": 0.125
+   },
+   "gain": -29.0,
+   "pitch": 0.62,
+   "dur": 0.747,
+   "why": "fan: held back"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l4",
+     12
+    ],
+    "offset": 0.78
+   },
+   "gain": -30.6,
+   "pitch": 0.601,
+   "dur": 0.6,
+   "why": "fan: held back"
+  },
+  {
+   "type": "lock",
+   "at": {
+    "cue": [
+     "l4",
+     "PTC"
+    ],
+    "offset": 0.78
+   },
+   "gain": -16.5,
+   "pitch": 1.15,
+   "dur": 0.2,
+   "why": "\"Lúc mới bật\": lamp comes on again, cold start"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l4",
+     12
+    ],
+    "offset": 0.98
+   },
+   "gain": -29.6,
+   "pitch": 0.613,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l5",
+     0
+    ],
+    "offset": 0
+   },
+   "gain": -21,
+   "pitch": 2.0,
+   "dur": 0.5,
+   "why": "current pours through the slab, a tickle"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l5",
+     2
+    ],
+    "offset": 0.227
+   },
+   "gain": -25.4,
+   "pitch": 0.663,
+   "dur": 1.3,
+   "why": "fan: medium"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l5",
+     5
+    ],
+    "offset": 0.042
+   },
+   "gain": -22.0,
+   "pitch": 0.704,
+   "dur": 1.3,
+   "why": "fan: strong"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l6",
+     0
+    ],
+    "offset": -0.14
+   },
+   "gain": -17.5,
+   "pitch": 0.8,
+   "dur": 0.14,
+   "why": "lens opens on the slab"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l6",
+     "gần"
+    ],
+    "offset": -0.2
+   },
+   "gain": -22.5,
+   "pitch": 0.8,
+   "dur": 0.5,
+   "why": "lens grows into the stage"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l6",
+     1
+    ],
+    "offset": 0.042
+   },
+   "gain": -22.1,
+   "pitch": 0.583,
+   "dur": 1.3,
+   "why": "fan: strong (heard from inside the ceramic)"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l6",
+     3
+    ],
+    "offset": 0.042
+   },
+   "gain": -22.2,
+   "pitch": 0.582,
+   "dur": 1.3,
+   "why": "fan: strong (heard from inside the ceramic)"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l6",
+     4
+    ],
+    "offset": 0.122
+   },
+   "gain": -22.3,
+   "pitch": 0.581,
+   "dur": 1.3,
+   "why": "fan: strong (heard from inside the ceramic)"
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l6",
+     "hạt"
+    ],
+    "offset": -0.06
+   },
+   "gain": -18.5,
+   "pitch": 1.0,
+   "dur": 0.04,
+   "why": "grains lift one by one; silent before 'li ti'"
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l6",
+     "hạt"
+    ],
+    "offset": -0.0
+   },
+   "gain": -19.5,
+   "pitch": 1.12,
+   "dur": 0.04,
+   "why": "grains lift one by one; silent before 'li ti'"
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l6",
+     "hạt"
+    ],
+    "offset": 0.06
+   },
+   "gain": -20.5,
+   "pitch": 1.24,
+   "dur": 0.04,
+   "why": "grains lift one by one; silent before 'li ti'"
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l6",
+     "hạt"
+    ],
+    "offset": 0.12
+   },
+   "gain": -21.5,
+   "pitch": 1.36,
+   "dur": 0.04,
+   "why": "grains lift one by one; silent before 'li ti'"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l6",
+     6
+    ],
+    "offset": 0.322
+   },
+   "gain": -22.3,
+   "pitch": 0.58,
+   "dur": 1.3,
+   "why": "fan: strong (heard from inside the ceramic)"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l6",
+     9
+    ],
+    "offset": 0.002
+   },
+   "gain": -22.4,
+   "pitch": 0.579,
+   "dur": 1.3,
+   "why": "fan: strong (heard from inside the ceramic)"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l6",
+     "vào"
+    ],
+    "offset": 0.03
+   },
+   "gain": -17.5,
+   "pitch": 1.5,
+   "dur": 0.12,
+   "why": "Pip pushes a grain, nothing moves"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l6",
+     10
+    ],
+    "offset": 0.437
+   },
+   "gain": -22.5,
+   "pitch": 0.578,
+   "dur": 1.3,
+   "why": "fan: strong (heard from inside the ceramic)"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l7",
+     2
+    ],
+    "offset": 0.307
+   },
+   "gain": -22.6,
+   "pitch": 0.577,
+   "dur": 1.3,
+   "why": "fan: strong (heard from inside the ceramic)"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l7",
+     "chạy"
+    ],
+    "offset": -0.06
+   },
+   "gain": -22,
+   "pitch": 1.5,
+   "dur": 0.34,
+   "why": "electrons start to run"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l7",
+     "băng_băng"
+    ],
+    "offset": -0.06
+   },
+   "gain": -17,
+   "pitch": 2.2,
+   "dur": 0.6,
+   "why": "electrons race from grain to grain"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l7",
+     "băng_băng"
+    ],
+    "offset": 0.0
+   },
+   "gain": -18,
+   "pitch": 1.5,
+   "dur": 0.55,
+   "why": "electrons race from grain to grain"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l7",
+     5
+    ],
+    "offset": 0.187
+   },
+   "gain": -22.6,
+   "pitch": 0.577,
+   "dur": 1.3,
+   "why": "fan: strong (heard from inside the ceramic)"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l7",
+     "các"
+    ],
+    "offset": -0.06
+   },
+   "gain": -18,
+   "pitch": 2.4,
+   "dur": 0.55,
+   "why": "electrons race from grain to grain"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l7",
+     "các"
+    ],
+    "offset": 0.05
+   },
+   "gain": -19,
+   "pitch": 1.6,
+   "dur": 0.6,
+   "why": "electrons race from grain to grain"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l7",
+     8
+    ],
+    "offset": 0.032
+   },
+   "gain": -22.7,
+   "pitch": 0.576,
+   "dur": 1.3,
+   "why": "fan: strong (heard from inside the ceramic)"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l7",
+     "Nên"
+    ],
+    "offset": -0.02
+   },
+   "gain": -20,
+   "pitch": 2.1,
+   "dur": 0.8,
+   "why": "electrons race from grain to grain"
+  },
+  {
+   "type": "rise",
+   "at": {
+    "cue": [
+     "l7",
+     "ấm"
+    ],
+    "offset": -0.12
+   },
+   "gain": -25.5,
+   "pitch": 1.1,
+   "dur": 0.4,
+   "why": "heat column climbs"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l7",
+     10
+    ],
+    "offset": 0.052
+   },
+   "gain": -22.8,
+   "pitch": 0.575,
+   "dur": 1.3,
+   "why": "fan: strong (heard from inside the ceramic)"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l7",
+     "nhanh"
+    ],
+    "offset": 0.1
+   },
+   "gain": -21,
+   "pitch": 2.0,
+   "dur": 0.7,
+   "why": "electrons race from grain to grain"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l7",
+     12
+    ],
+    "offset": 0.157
+   },
+   "gain": -22.8,
+   "pitch": 0.574,
+   "dur": 1.3,
+   "why": "fan: strong (heard from inside the ceramic)"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l8",
+     "nóng"
+    ],
+    "offset": 0.05
+   },
+   "gain": -22,
+   "pitch": 2.0,
+   "dur": 0.6,
+   "why": "electrons race from grain to grain"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l8",
+     1
+    ],
+    "offset": 0.087
+   },
+   "gain": -22.9,
+   "pitch": 0.573,
+   "dur": 1.3,
+   "why": "fan: strong (heard from inside the ceramic)"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l8",
+     "mức"
+    ],
+    "offset": 0.0
+   },
+   "gain": -22.5,
+   "pitch": 1.0,
+   "dur": 0.25,
+   "why": "column touches the mark"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l8",
+     "giữa"
+    ],
+    "offset": -0.2
+   },
+   "gain": -28,
+   "pitch": 1.8,
+   "dur": 0.4,
+   "why": "electrons race from grain to grain"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l8",
+     4
+    ],
+    "offset": 0.112
+   },
+   "gain": -23.0,
+   "pitch": 0.572,
+   "dur": 1.3,
+   "why": "fan: strong (heard from inside the ceramic)"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l8",
+     7
+    ],
+    "offset": 0.032
+   },
+   "gain": -29.1,
+   "pitch": 0.499,
+   "dur": 1.3,
+   "why": "fan: held back (heard from inside the ceramic)"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l8",
+     "dựng_lên"
+    ],
+    "offset": -0.1
+   },
+   "gain": -8,
+   "pitch": 0.95,
+   "dur": 0.3,
+   "why": "ground kicks as the fences rise"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l8",
+     "dựng_lên"
+    ],
+    "offset": -0.079
+   },
+   "gain": -8,
+   "pitch": 0.62,
+   "dur": 0.13,
+   "why": "wooden fence shoots up, left to right"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l8",
+     "dựng_lên"
+    ],
+    "offset": -0.024
+   },
+   "gain": -9,
+   "pitch": 0.7,
+   "dur": 0.13,
+   "why": "wooden fence shoots up, left to right"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l8",
+     "dựng_lên"
+    ],
+    "offset": 0.03
+   },
+   "gain": -10,
+   "pitch": 0.66,
+   "dur": 0.13,
+   "why": "wooden fence shoots up, left to right"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l8",
+     "dựng_lên"
+    ],
+    "offset": 0.085
+   },
+   "gain": -11,
+   "pitch": 0.76,
+   "dur": 0.13,
+   "why": "wooden fence shoots up, left to right"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l8",
+     "dựng_lên"
+    ],
+    "offset": 0.14
+   },
+   "gain": -11,
+   "pitch": 0.72,
+   "dur": 0.13,
+   "why": "wooden fence shoots up, left to right"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l8",
+     9
+    ],
+    "offset": 0.192
+   },
+   "gain": -29.6,
+   "pitch": 0.492,
+   "dur": 1.3,
+   "why": "fan: held back (heard from inside the ceramic)"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l8",
+     "dựng_lên"
+    ],
+    "offset": 0.194
+   },
+   "gain": -10,
+   "pitch": 0.84,
+   "dur": 0.13,
+   "why": "wooden fence shoots up, left to right"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l8",
+     "dựng_lên"
+    ],
+    "offset": 0.36
+   },
+   "gain": -16.5,
+   "pitch": 1.6,
+   "dur": 0.12,
+   "why": "Pip lands"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l8",
+     "hàng_rào"
+    ],
+    "offset": 0.06
+   },
+   "gain": -17.5,
+   "pitch": 1.9,
+   "dur": 0.08,
+   "why": "waiting electrons bump into the pickets"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l8",
+     "hàng_rào"
+    ],
+    "offset": 0.2
+   },
+   "gain": -19.5,
+   "pitch": 2.1,
+   "dur": 0.08,
+   "why": "waiting electrons bump into the pickets"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l8",
+     "hàng_rào"
+    ],
+    "offset": 0.34
+   },
+   "gain": -20.5,
+   "pitch": 1.75,
+   "dur": 0.08,
+   "why": "waiting electrons bump into the pickets"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l8",
+     10
+    ],
+    "offset": 0.352
+   },
+   "gain": -30.2,
+   "pitch": 0.485,
+   "dur": 1.3,
+   "why": "fan: held back (heard from inside the ceramic)"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l9",
+     1
+    ],
+    "offset": 0.117
+   },
+   "gain": -30.8,
+   "pitch": 0.478,
+   "dur": 1.3,
+   "why": "fan: held back (heard from inside the ceramic)"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l9",
+     "lọt"
+    ],
+    "offset": 0.107
+   },
+   "gain": -20.5,
+   "pitch": 1.0,
+   "dur": 0.07,
+   "why": "one electron slips through a gap"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l9",
+     "lọt"
+    ],
+    "offset": 0.294
+   },
+   "gain": -20.5,
+   "pitch": 1.15,
+   "dur": 0.07,
+   "why": "one electron slips through a gap"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l9",
+     "lọt"
+    ],
+    "offset": 0.489
+   },
+   "gain": -20.5,
+   "pitch": 1.06,
+   "dur": 0.07,
+   "why": "one electron slips through a gap"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l9",
+     4
+    ],
+    "offset": 0.112
+   },
+   "gain": -31.0,
+   "pitch": 0.476,
+   "dur": 1.3,
+   "why": "fan: held back (heard from inside the ceramic)"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l9",
+     "lọt"
+    ],
+    "offset": 0.699
+   },
+   "gain": -20.5,
+   "pitch": 1.22,
+   "dur": 0.07,
+   "why": "one electron slips through a gap"
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l9",
+     "đi"
+    ],
+    "offset": 0.05
+   },
+   "gain": -23.5,
+   "pitch": 1.1,
+   "dur": 0.05,
+   "why": "thin trickle: only a few get through"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l9",
+     6
+    ],
+    "offset": 0.082
+   },
+   "gain": -31.0,
+   "pitch": 0.476,
+   "dur": 1.3,
+   "why": "fan: held back (heard from inside the ceramic)"
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l10",
+     "điện"
+    ],
+    "offset": 0.0
+   },
+   "gain": -23.5,
+   "pitch": 0.96,
+   "dur": 0.05,
+   "why": "thin trickle: only a few get through"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l10",
+     2
+    ],
+    "offset": 0.077
+   },
+   "gain": -31.0,
+   "pitch": 0.476,
+   "dur": 1.3,
+   "why": "fan: held back (heard from inside the ceramic)"
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l10",
+     "thì"
+    ],
+    "offset": 0.2
+   },
+   "gain": -23.5,
+   "pitch": 1.14,
+   "dur": 0.05,
+   "why": "thin trickle: only a few get through"
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l10",
+     "gốm"
+    ],
+    "offset": 0.18
+   },
+   "gain": -23.5,
+   "pitch": 1.03,
+   "dur": 0.05,
+   "why": "thin trickle: only a few get through"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l10",
+     "không_nóng"
+    ],
+    "offset": 0.1
+   },
+   "gain": -23.5,
+   "pitch": 0.5,
+   "dur": 0.5,
+   "why": "heat column stops and holds"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l10",
+     4
+    ],
+    "offset": 0.157
+   },
+   "gain": -31.0,
+   "pitch": 0.476,
+   "dur": 1.3,
+   "why": "fan: held back (heard from inside the ceramic)"
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l10",
+     "thêm"
+    ],
+    "offset": -0.03
+   },
+   "gain": -23.5,
+   "pitch": 1.08,
+   "dur": 0.05,
+   "why": "thin trickle: only a few get through"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l10",
+     6
+    ],
+    "offset": 0.147
+   },
+   "gain": -31.0,
+   "pitch": 0.476,
+   "dur": 1.3,
+   "why": "fan: held back (heard from inside the ceramic)"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l11",
+     2
+    ],
+    "offset": 0.032
+   },
+   "gain": -28.8,
+   "pitch": 0.502,
+   "dur": 1.3,
+   "why": "fan: held back (heard from inside the ceramic)"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l11",
+     "hạ"
+    ],
+    "offset": -0.14
+   },
+   "gain": -16.5,
+   "pitch": 0.72,
+   "dur": 0.1,
+   "why": "fences sink again, softly"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l11",
+     "hạ"
+    ],
+    "offset": -0.09
+   },
+   "gain": -17.5,
+   "pitch": 0.66,
+   "dur": 0.1,
+   "why": "fences sink again, softly"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l11",
+     "hạ"
+    ],
+    "offset": -0.04
+   },
+   "gain": -18.5,
+   "pitch": 0.6,
+   "dur": 0.1,
+   "why": "fences sink again, softly"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l11",
+     4
+    ],
+    "offset": 0.152
+   },
+   "gain": -27.2,
+   "pitch": 0.522,
+   "dur": 1.3,
+   "why": "fan: medium (heard from inside the ceramic)"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l11",
+     "hạ"
+    ],
+    "offset": 0.01
+   },
+   "gain": -19.5,
+   "pitch": 0.54,
+   "dur": 0.1,
+   "why": "fences sink again, softly"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l11",
+     "hạ"
+    ],
+    "offset": 0.02
+   },
+   "gain": -22,
+   "pitch": 1.7,
+   "dur": 0.5,
+   "why": "more electrons run again"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l12",
+     "cần"
+    ],
+    "offset": -0.18
+   },
+   "gain": -23.5,
+   "pitch": 0.7,
+   "dur": 0.42,
+   "why": "lens closes, back to the room"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l12",
+     0
+    ],
+    "offset": 0.077
+   },
+   "gain": -27.5,
+   "pitch": 0.638,
+   "dur": 1.3,
+   "why": "fan: medium"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l12",
+     2
+    ],
+    "offset": 0.357
+   },
+   "gain": -27.8,
+   "pitch": 0.634,
+   "dur": 1.3,
+   "why": "fan: medium"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l12",
+     5
+    ],
+    "offset": 0.077
+   },
+   "gain": -30.5,
+   "pitch": 0.603,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l12",
+     "gốm"
+    ],
+    "offset": -0.03
+   },
+   "gain": -21.5,
+   "pitch": 1.2,
+   "dur": 0.26,
+   "why": "the ceramic did it: same ting as before"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l12",
+     7
+    ],
+    "offset": 0.157
+   },
+   "gain": -31.9,
+   "pitch": 0.585,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l12",
+     10
+    ],
+    "offset": 0.117
+   },
+   "gain": -31.4,
+   "pitch": 0.591,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l13",
+     "tự_ghìm"
+    ],
+    "offset": -0.1
+   },
+   "gain": -23.5,
+   "pitch": 0.4,
+   "dur": 0.5,
+   "why": "quilt slides in"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l13",
+     1
+    ],
+    "offset": 0.077
+   },
+   "gain": -31.0,
+   "pitch": 0.597,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l13",
+     "không_phải"
+    ],
+    "offset": -0.1
+   },
+   "gain": -15,
+   "pitch": 1.3,
+   "dur": 0.16,
+   "why": "Pip stops the quilt with a palm"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l13",
+     2
+    ],
+    "offset": 0.237
+   },
+   "gain": -30.7,
+   "pitch": 0.599,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l13",
+     4
+    ],
+    "offset": 0.357
+   },
+   "gain": -30.5,
+   "pitch": 0.602,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l13",
+     6
+    ],
+    "offset": 0.332
+   },
+   "gain": -30.3,
+   "pitch": 0.604,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l14",
+     0
+    ],
+    "offset": -0.04
+   },
+   "gain": -22.5,
+   "pitch": 0.35,
+   "dur": 0.84,
+   "why": "Pip pushes the bed away"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l14",
+     2
+    ],
+    "offset": 0.162
+   },
+   "gain": -30.1,
+   "pitch": 0.607,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l14",
+     "ít_nhất"
+    ],
+    "offset": -0.02
+   },
+   "gain": -21.5,
+   "pitch": 1.3,
+   "dur": 0.28,
+   "why": "tape shoots out"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l14",
+     3
+    ],
+    "offset": 0.322
+   },
+   "gain": -30.0,
+   "pitch": 0.608,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "một_mét"
+    ],
+    "offset": -0.02
+   },
+   "gain": -20.5,
+   "pitch": 0.8,
+   "dur": 0.6,
+   "why": "one metre: tape turns green"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l14",
+     4
+    ],
+    "offset": 0.442
+   },
+   "gain": -30.0,
+   "pitch": 0.608,
+   "dur": 1.3,
+   "why": "fan: held back"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l14",
+     "Đi_ngủ"
+    ],
+    "offset": -0.04
+   },
+   "gain": -17.5,
+   "pitch": 0.7,
+   "dur": 0.05,
+   "why": "room light goes out, SLEEP sign pops"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l14",
+     "ra_ngoài"
+    ],
+    "offset": -0.05
+   },
+   "gain": -20.5,
+   "pitch": 0.9,
+   "dur": 0.1,
+   "why": "OUT sign pops"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l14",
+     6
+    ],
+    "offset": 0.232
+   },
+   "gain": -30.0,
+   "pitch": 0.608,
+   "dur": 0.991,
+   "why": "fan: held back"
+  },
+  {
+   "type": "lock",
+   "at": {
+    "cue": [
+     "l14",
+     "phải_tắt"
+    ],
+    "offset": -0.05
+   },
+   "gain": -11,
+   "pitch": 1.0,
+   "dur": 0.28,
+   "why": "Pip switches the heater off, the fan runs down"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l14",
+     9
+    ],
+    "offset": 0.009
+   },
+   "gain": -29.6,
+   "pitch": 0.612,
+   "dur": 0.391,
+   "why": "fan: held back"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l15",
+     2
+    ],
+    "offset": 0.02
+   },
+   "gain": -24.3,
+   "pitch": 0.676,
+   "dur": 0.8,
+   "why": "fan: medium"
+  },
+  {
+   "type": "lock",
+   "at": {
+    "cue": [
+     "l15",
+     "kia"
+    ],
+    "offset": 0.02
+   },
+   "gain": -15,
+   "pitch": 1.15,
+   "dur": 0.28,
+   "why": "next morning: switched on again"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l15",
+     3
+    ],
+    "offset": 0.04
+   },
+   "gain": -21.0,
+   "pitch": 0.716,
+   "dur": 1.3,
+   "why": "fan: strong"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l15",
+     "nóng"
+    ],
+    "offset": -0.05
+   },
+   "gain": -21.5,
+   "pitch": 1.0,
+   "dur": 0.1,
+   "why": "small lens bubble opens"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l15",
+     "nóng"
+    ],
+    "offset": 0.1
+   },
+   "gain": -25,
+   "pitch": 2.1,
+   "dur": 0.8,
+   "why": "electrons race in the bubble, until the fences"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l15",
+     6
+    ],
+    "offset": 0.08
+   },
+   "gain": -21.0,
+   "pitch": 0.716,
+   "dur": 0.95,
+   "why": "fan: strong"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l15",
+     9
+    ],
+    "offset": 0.12
+   },
+   "gain": -21.0,
+   "pitch": 0.716,
+   "dur": 0.35,
+   "why": "fan: strong"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l15",
+     "lại"
+    ],
+    "offset": 0.0
+   },
+   "gain": -15,
+   "pitch": 0.95,
+   "dur": 0.1,
+   "why": "fences rise again in the bubble"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l15",
+     "lại"
+    ],
+    "offset": 0.06
+   },
+   "gain": -16,
+   "pitch": 1.05,
+   "dur": 0.1,
+   "why": "fences rise again in the bubble"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l15",
+     "lại"
+    ],
+    "offset": 0.12
+   },
+   "gain": -17,
+   "pitch": 1.0,
+   "dur": 0.1,
+   "why": "fences rise again in the bubble"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l15",
+     10
+    ],
+    "offset": 0.15
+   },
+   "gain": -31.0,
+   "pitch": 0.596,
+   "dur": 0.75,
+   "why": "fan: held back"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l15",
+     "lại"
+    ],
+    "offset": 0.18
+   },
+   "gain": -16,
+   "pitch": 1.15,
+   "dur": 0.1,
+   "why": "fences rise again in the bubble"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l15",
+     11
+    ],
+    "offset": 0.55
+   },
+   "gain": -22.0,
+   "pitch": 0.704,
+   "dur": 0.7,
+   "why": "fan: strong"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l15",
+     "lại"
+    ],
+    "offset": 0.74
+   },
+   "gain": -19.5,
+   "pitch": 0.9,
+   "dur": 0.09,
+   "why": "fences sink again in the bubble"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l15",
+     "lại"
+    ],
+    "offset": 0.78
+   },
+   "gain": -22,
+   "pitch": 2.0,
+   "dur": 0.4,
+   "why": "current is back, as in the first frame"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l15",
+     "lại"
+    ],
+    "offset": 0.81
+   },
+   "gain": -20.5,
+   "pitch": 0.8,
+   "dur": 0.09,
+   "why": "fences sink again in the bubble"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l15",
+     11
+    ],
+    "offset": 0.75
+   },
+   "gain": -22.0,
+   "pitch": 0.704,
+   "dur": 0.9,
+   "why": "fan: strong"
+  }
+ ]
+}

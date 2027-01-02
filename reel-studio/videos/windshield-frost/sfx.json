@@ -1,0 +1,807 @@
+{
+ "events": [
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l1",
+     "frost"
+    ],
+    "offset": 0
+   },
+   "gain": -19,
+   "pitch": 1.9,
+   "dur": 0.4,
+   "why": "gleam and sparks run over the white glass"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l1",
+     "frost"
+    ],
+    "offset": -0.03
+   },
+   "gain": -17,
+   "pitch": 2.2457,
+   "dur": 0.5,
+   "why": "gleam on the white glass"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l2",
+     "air"
+    ],
+    "offset": -0.03
+   },
+   "gain": -14,
+   "pitch": 0.8413,
+   "dur": 0.5,
+   "why": "AIR NOTE: the dial is read, always the same bell"
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l2",
+     "freezing"
+    ],
+    "offset": -0.05
+   },
+   "gain": -14,
+   "pitch": 0.8,
+   "why": "needle stops above 32"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l3",
+     "Same"
+    ],
+    "offset": -0.02
+   },
+   "gain": -15,
+   "pitch": 0.8413,
+   "dur": 0.8,
+   "why": "AIR NOTE: the dial is read, always the same bell"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l3",
+     "glass"
+    ],
+    "offset": 0
+   },
+   "gain": -15,
+   "pitch": 1.123,
+   "dur": 0.7,
+   "why": "CLEAR GLASS pair"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l3",
+     "glass"
+    ],
+    "offset": 0.06
+   },
+   "gain": -16,
+   "pitch": 1.4149,
+   "dur": 0.7,
+   "why": "CLEAR GLASS pair"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l4",
+     "froze"
+    ],
+    "offset": 0
+   },
+   "gain": -10,
+   "pitch": 2.2,
+   "dur": 0.13,
+   "why": "knuckle on the ice"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l4",
+     "froze"
+    ],
+    "offset": 0.13
+   },
+   "gain": -11,
+   "pitch": 2.4,
+   "dur": 0.13,
+   "why": "second knock"
+  },
+  {
+   "type": "rise",
+   "at": {
+    "cue": [
+     "l5",
+     "heat"
+    ],
+    "offset": -0.12
+   },
+   "gain": -16,
+   "pitch": 0.8,
+   "dur": 0.78,
+   "why": "HEAT LEAVES: warm tone climbs with the ribbon"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l6",
+     0
+    ],
+    "offset": -0.02
+   },
+   "gain": -14,
+   "pitch": 1.7,
+   "dur": 0.38,
+   "why": "rewind: the frost shrinks away"
+  },
+  {
+   "type": "rise",
+   "at": {
+    "cue": [
+     "l6",
+     "gives"
+    ],
+    "offset": -0.12
+   },
+   "gain": -18,
+   "pitch": 0.8,
+   "dur": 0.55,
+   "why": "HEAT LEAVES: warm tone climbs with the ribbon"
+  },
+  {
+   "type": "drain",
+   "at": {
+    "cue": [
+     "l7",
+     "enough"
+    ],
+    "offset": -0.1
+   },
+   "gain": -20,
+   "pitch": 1.7,
+   "dur": 0.4,
+   "why": "two thin ribbons come back: weak"
+  },
+  {
+   "type": "drain",
+   "at": {
+    "cue": [
+     "l8",
+     "colder"
+    ],
+    "offset": -0.08
+   },
+   "gain": -18,
+   "pitch": 1.9,
+   "dur": 0.42,
+   "why": "glass needle slides away from the air needle"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l8",
+     "air"
+    ],
+    "offset": -0.02
+   },
+   "gain": -16,
+   "pitch": 0.8413,
+   "dur": 0.5,
+   "why": "AIR NOTE: the dial is read, always the same bell"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l9",
+     0
+    ],
+    "offset": 0.35
+   },
+   "gain": -9,
+   "pitch": 1.3,
+   "dur": 0.24,
+   "why": "dial lands on the step"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l9",
+     "thirty-seven"
+    ],
+    "offset": -0.04
+   },
+   "gain": -15,
+   "pitch": 0.8413,
+   "dur": 0.8,
+   "why": "AIR NOTE: the dial is read, always the same bell"
+  },
+  {
+   "type": "drain",
+   "at": {
+    "cue": [
+     "l9",
+     "slip"
+    ],
+    "offset": -0.04
+   },
+   "gain": -19,
+   "pitch": 1.9,
+   "dur": 0.55,
+   "why": "needle slides to 32"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l9",
+     "below"
+    ],
+    "offset": 0
+   },
+   "gain": -13,
+   "pitch": 0.1403,
+   "dur": 1.3,
+   "why": "needle crosses 32: low bell"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l9",
+     "below"
+    ],
+    "offset": 0
+   },
+   "gain": -17,
+   "pitch": 0.5615,
+   "dur": 1,
+   "why": "needle crosses 32: low bell"
+  },
+  {
+   "type": "lock",
+   "at": {
+    "cue": [
+     "l9",
+     "thirty-two"
+    ],
+    "offset": 0.71
+   },
+   "gain": -13,
+   "pitch": 1.1,
+   "why": "dial clicks back on its post"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l10",
+     "ice"
+    ],
+    "offset": -0.04
+   },
+   "gain": -11,
+   "pitch": 1.1,
+   "why": "first crystal snaps open"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l10",
+     "ice"
+    ],
+    "offset": -0.03
+   },
+   "gain": -16,
+   "pitch": 1.123,
+   "dur": 0.4,
+   "why": "first crystal snaps open"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l10",
+     "crystals"
+    ],
+    "offset": -0.02
+   },
+   "gain": -16,
+   "pitch": 1.15,
+   "why": "the other crystals snap open"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l10",
+     "crystals"
+    ],
+    "offset": 0.07
+   },
+   "gain": -16,
+   "pitch": 1.27,
+   "why": "the other crystals snap open"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l10",
+     "crystals"
+    ],
+    "offset": 0.16
+   },
+   "gain": -16,
+   "pitch": 1.39,
+   "why": "the other crystals snap open"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l10",
+     "crystals"
+    ],
+    "offset": 0.25
+   },
+   "gain": -16,
+   "pitch": 1.51,
+   "why": "the other crystals snap open"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l10",
+     "grow"
+    ],
+    "offset": 0.02
+   },
+   "gain": -4.5,
+   "pitch": 0.75,
+   "dur": 0.18,
+   "why": "THE BURST: main hit, short and low, with the first frame of frost"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l10",
+     "grow"
+    ],
+    "offset": 0.02
+   },
+   "gain": -16,
+   "pitch": 1.3,
+   "dur": 0.34,
+   "why": "THE BURST: frost races over the glass, held down under the word"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l10",
+     "end"
+    ],
+    "offset": -0.01
+   },
+   "gain": -6,
+   "pitch": 1.1,
+   "dur": 0.17,
+   "why": "THE BURST: crackle blooms as the word ends"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l10",
+     "end"
+    ],
+    "offset": 0
+   },
+   "gain": -10,
+   "pitch": 0.2808,
+   "dur": 0.6,
+   "why": "THE BURST: chord tail blooms after the word"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l10",
+     "end"
+    ],
+    "offset": 0
+   },
+   "gain": -12,
+   "pitch": 1.123,
+   "dur": 0.6,
+   "why": "THE BURST: chord tail blooms after the word"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l10",
+     "end"
+    ],
+    "offset": 0
+   },
+   "gain": -13,
+   "pitch": 1.6826,
+   "dur": 0.6,
+   "why": "THE BURST: chord tail blooms after the word"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l10",
+     "end"
+    ],
+    "offset": 0
+   },
+   "gain": -14,
+   "pitch": 2.2457,
+   "dur": 0.6,
+   "why": "THE BURST: chord tail blooms after the word"
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l11",
+     "breeze"
+    ],
+    "offset": -0.1
+   },
+   "gain": -15,
+   "pitch": 0.75,
+   "dur": 1.2,
+   "why": "breeze over the glass, the only wind in the reel"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l12",
+     "back"
+    ],
+    "offset": 0.0
+   },
+   "gain": -18,
+   "pitch": 0.8413,
+   "dur": 0.7,
+   "why": "WARM CHORD: cloud sends heat down"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l12",
+     "back"
+    ],
+    "offset": 0.065
+   },
+   "gain": -18,
+   "pitch": 0.7075,
+   "dur": 0.7,
+   "why": "WARM CHORD: cloud sends heat down"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l12",
+     "back"
+    ],
+    "offset": 0.13
+   },
+   "gain": -18,
+   "pitch": 0.5615,
+   "dur": 0.7,
+   "why": "WARM CHORD: cloud sends heat down"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l12",
+     "carport"
+    ],
+    "offset": 0.06
+   },
+   "gain": -18,
+   "pitch": 0.8413,
+   "dur": 0.7,
+   "why": "WARM CHORD: roof does the same: same chord"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l12",
+     "carport"
+    ],
+    "offset": 0.125
+   },
+   "gain": -18,
+   "pitch": 0.7075,
+   "dur": 0.7,
+   "why": "WARM CHORD: roof does the same: same chord"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l12",
+     "carport"
+    ],
+    "offset": 0.19
+   },
+   "gain": -18,
+   "pitch": 0.5615,
+   "dur": 0.7,
+   "why": "WARM CHORD: roof does the same: same chord"
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l13",
+     "Cover"
+    ],
+    "offset": -0.1
+   },
+   "gain": -15,
+   "pitch": 0.5,
+   "dur": 0.3,
+   "why": "cloth is pulled over the glass"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l13",
+     "Cover"
+    ],
+    "offset": 0.19
+   },
+   "gain": -13,
+   "pitch": 1.5,
+   "dur": 0.2,
+   "why": "cloth drops flat"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l13",
+     "tonight"
+    ],
+    "offset": -0.06
+   },
+   "gain": -11,
+   "pitch": 0.85,
+   "why": "wipers snap onto the cloth"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l13",
+     "tonight"
+    ],
+    "offset": 0.35
+   },
+   "gain": -14,
+   "pitch": 1.123,
+   "dur": 0.3,
+   "why": "CLEAR GLASS pair"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l13",
+     "tonight"
+    ],
+    "offset": 0.41
+   },
+   "gain": -15,
+   "pitch": 1.4149,
+   "dur": 0.3,
+   "why": "CLEAR GLASS pair"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l14",
+     "don't"
+    ],
+    "offset": -0.06
+   },
+   "gain": -11,
+   "pitch": 1.7,
+   "dur": 0.17,
+   "why": "REFUSAL: no"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "don't"
+    ],
+    "offset": -0.06
+   },
+   "gain": -13,
+   "pitch": 0.2103,
+   "dur": 0.17,
+   "why": "REFUSAL: two low damped notes that rub"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "don't"
+    ],
+    "offset": -0.06
+   },
+   "gain": -13,
+   "pitch": 0.2228,
+   "dur": 0.17,
+   "why": "REFUSAL: two low damped notes that rub"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l14",
+     "don't"
+    ],
+    "offset": 0.165
+   },
+   "gain": -10,
+   "pitch": 1.35,
+   "dur": 0.17,
+   "why": "REFUSAL: no"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "don't"
+    ],
+    "offset": 0.165
+   },
+   "gain": -12,
+   "pitch": 0.1576,
+   "dur": 0.17,
+   "why": "REFUSAL: two low damped notes that rub"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "don't"
+    ],
+    "offset": 0.165
+   },
+   "gain": -12,
+   "pitch": 0.1769,
+   "dur": 0.17,
+   "why": "REFUSAL: two low damped notes that rub"
+  },
+  {
+   "type": "click",
+   "at": {
+    "cue": [
+     "l14",
+     "crack"
+    ],
+    "offset": -0.03
+   },
+   "gain": -11,
+   "pitch": 0.6,
+   "why": "drawn glass cracks"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l14",
+     "crack"
+    ],
+    "offset": -0.02
+   },
+   "gain": -14,
+   "pitch": 2.2,
+   "dur": 0.15,
+   "why": "the crack runs"
+  },
+  {
+   "type": "rise",
+   "at": {
+    "cue": [
+     "l15",
+     "check"
+    ],
+    "offset": 0.05
+   },
+   "gain": -18,
+   "pitch": 0.8,
+   "dur": 0.6,
+   "why": "HEAT LEAVES: warm tone climbs with the ribbon"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l15",
+     "thermometer"
+    ],
+    "offset": 0.02
+   },
+   "gain": -16,
+   "pitch": 0.8413,
+   "dur": 0.5,
+   "why": "AIR NOTE: the dial is read, always the same bell"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l15",
+     "end"
+    ],
+    "offset": 0.03
+   },
+   "gain": -17,
+   "pitch": 0.6303,
+   "dur": 0.45,
+   "why": "LOOP QUESTION, two notes"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l15",
+     "end"
+    ],
+    "offset": 0.14
+   },
+   "gain": -17,
+   "pitch": 0.7941,
+   "dur": 0.34,
+   "why": "LOOP QUESTION, left open"
+  }
+ ]
+}

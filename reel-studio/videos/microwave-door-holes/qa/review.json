@@ -1,0 +1,115 @@
+{
+ "stage": "final",
+ "round": 2,
+ "verdict": "pass",
+ "score": 88,
+ "pass_mark": 85,
+ "file": "out/microwave-door-holes.mp4",
+ "scores": {
+  "1 frame 1 and hook": "12/15",
+  "2 muted story": "18/20",
+  "3 word meets picture": "9/10",
+  "4 joins": "10/10",
+  "5 clean frame and labels": "13/15",
+  "6 objects and facts": "13/15",
+  "7 loop": "5/5",
+  "8 sound, from numbers only": "8/10"
+ },
+ "scores_note": "reel-check gives no point weights; these weights are the critic's own split over its seven checks plus sound.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "s4, 13.0-14.75 s, scenes/s4.js tag 'Holes enlarged'",
+   "problem": "The pill sticks out about 30 px past the oven's left edge.",
+   "fix": "Tag x -2.2 becomes -1.95.",
+   "owner": "animator"
+  },
+  {
+   "severity": "minor",
+   "where": "s8, 29.75-30.15 s, scenes/s8.js",
+   "problem": "Side effect of the earlier second hit: its ribbon enters while the first one is still leaving, so two ribbons cross for about 0.4 s. Still readable as waves bouncing inside.",
+   "fix": "First wave only: fade glow from h + 0.12 to h + 0.28 instead of h + 0.30 to h + 0.48.",
+   "owner": "animator"
+  },
+  {
+   "severity": "minor",
+   "where": "frame 0",
+   "problem": "Without text, frame 0 is a quiet thumbnail.",
+   "fix": "Use the frame at 1.68 s (HOLES with the gold ring) as the cover.",
+   "owner": "publisher"
+  }
+ ],
+ "previous": [
+  {
+   "n": 1,
+   "where": "s8, 30.53-30.90 s, scenes/s8.js (h2, wave fade) and props/oven.js:144",
+   "status": "fixed",
+   "note": "Fixed. Ring is gone at 30.5, before the label; the leak is a small soft blue spot at the window centre, 30.6-32.1."
+  },
+  {
+   "n": 2,
+   "where": "s4, 16.41-17.42 s, storyboard.json giants",
+   "status": "fixed",
+   "note": "Fixed. 100X stands 16.45-17.6, clear of tape, tags and caption."
+  },
+  {
+   "n": 3,
+   "where": "s4, 12.90-15.90 s, scenes/s4.js",
+   "status": "fixed",
+   "note": "Fixed. 'Holes enlarged' reads 13.0-14.75 and is gone before 'about 12 cm'. Overhangs the oven edge a little, see findings."
+  },
+  {
+   "n": 4,
+   "where": "s3, 12.20-12.52 s, scenes/s3.js",
+   "status": "fixed",
+   "note": "Fixed. 'about 1 mm' reads about 12.0-12.5; the wave starts at 12.45 and stands still by the join at 12.85. Pills no longer collide."
+  },
+  {
+   "n": 5,
+   "where": "s1, 2.56-2.95 s, scenes/s1.js:63",
+   "status": "fixed",
+   "note": "Fixed. Rays now reach across the door frame at 2.8 s; the s7 burst is still bigger."
+  },
+  {
+   "n": 6,
+   "where": "s1, 0-1.40 s, scenes/s1.js camera",
+   "status": "fixed",
+   "note": "Fixed. Push-in is smooth and back to default by 1.9 s; HOLES still sits behind the oven."
+  },
+  {
+   "n": 7,
+   "where": "s7, 26.60-27.30 s, scenes/s7.js camera",
+   "status": "fixed",
+   "note": "Fixed. P1 is whole at 26.7-27.3."
+  },
+  {
+   "n": 8,
+   "where": "sfx.json, l13 'out' (27.96 s), l6 (10.1 s), l12 (24.5 s)",
+   "status": "applied, not heard",
+   "note": "Applied in sfx.json and the mix was rebuilt. Not heard."
+  }
+ ],
+ "facts_checked": [
+  "about 1 mm: c3, ok. The giant '1 MM' lacks 'about'; voice, caption and label carry it",
+  "about 12 cm, measured crest to crest along the travel direction: c2, ok. Giant '12 CM' likewise",
+  "about a hundred times: c4, ok (the tape carries 120 dots)",
+  "glass does not stop microwaves, the metal screen does: c7, ok",
+  "almost like solid metal: c5, ok",
+  "light waves tiny, hole huge, 'Not to scale' shown: c8 and c9, ok",
+  "small leak, usually far below the limit, gauge without numbers: c11, wording ok, picture see finding 1",
+  "bent door or will not close firmly, stop using it: c15, ok. Oven is off and no waves are shown with the door open",
+  "100X: c4, with 'about' in voice and caption, ok"
+ ],
+ "numbers": "1080x1920, 30 fps, 37.97 s, 205 wpm, -14.1 LUFS, peak -4.4 dB, all automatic checks pass. Last frame against frame 0: PSNR 40 dB.",
+ "not_judged": [
+  "Nobody heard the audio: voice, pronunciation, effects and the new whooshes",
+  "Playback on a phone under the real Instagram interface",
+  "publish.json was not part of this review"
+ ],
+ "best": [
+  "One oven stays on stage; all eight joins are clean and the loop closes",
+  "The cutaway with the wave passing the glass and turning at the metal explains itself muted",
+  "The light burst at 28.0 s and the clear view of the soup pay off the hook",
+  "STOP with the plug pulled is instantly clear"
+ ]
+}

@@ -1,0 +1,346 @@
+{
+ "claims": [
+  {
+   "id": "c1",
+   "claim": "A windshield can frost although the measured air temperature stayed above freezing",
+   "status": "PASS",
+   "allowed": "Your windshield is frosted, but the air never hit freezing.",
+   "sources": [
+    {
+     "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/fog_stuff/Dew_Frost/Dew_Frost.htm",
+     "quote": "(paraphrase) A car at 37 F air and 35 F dew point can cool below 32 F and carry ice."
+    },
+    {
+     "url": "https://www.farmersalmanac.com/windshield-frost-above-freezing",
+     "quote": "(paraphrase) Frost on a windshield at 37 F air is possible on a clear, calm night."
+    },
+    {
+     "url": "https://van.physics.illinois.edu/ask/listing/21088",
+     "quote": "(paraphrase) Asked about a car in calm air under clear sky: yes, it can go below freezing."
+    }
+   ],
+   "note": "\"The air\" means air measured a few feet up (c9). Say clear, calm night within the first lines."
+  },
+  {
+   "id": "c2",
+   "claim": "Glass radiates heat as infrared, which the eye cannot see",
+   "status": "PASS",
+   "allowed": "The glass gives off heat you cannot see.",
+   "sources": [
+    {
+     "url": "https://blog.waikato.ac.nz/physicsstop/?p=291",
+     "quote": "(paraphrase) A windscreen readily radiates in the infrared."
+    },
+    {
+     "url": "https://www.farmersalmanac.com/windshield-frost-above-freezing",
+     "quote": "(paraphrase) After sunset the car loses heat as infrared radiation."
+    }
+   ],
+   "note": "Glass also loses heat by day; the night has no sunshine to make up for it."
+  },
+  {
+   "id": "c3",
+   "claim": "Under a clear sky less radiation comes back than leaves, so the glass cools below air temperature",
+   "status": "PASS",
+   "allowed": "An open sky does not send enough heat back, so the glass can get colder than the air.",
+   "sources": [
+    {
+     "url": "https://blog.waikato.ac.nz/physicsstop/?p=291",
+     "quote": "(paraphrase) Cold thin air overhead sends little heat; the windscreen ends up cooler than the air around it."
+    },
+    {
+     "url": "https://theconversation.com/how-can-i-get-ice-off-my-car-an-engineer-who-studies-airborne-particles-shares-some-quick-and-easy-techniques-220818",
+     "quote": "(paraphrase) Windshields facing the cold dark sky are radiatively cooled."
+    },
+    {
+     "url": "https://van.physics.illinois.edu/ask/listing/21088",
+     "quote": "(paraphrase) The sky looks a bit cooler than the air, so the car settles between air and sky."
+    }
+   ],
+   "note": "Do not say \"nothing\" or \"almost nothing\" comes back: the atmosphere does send heat down. Do not voice the NWS page's \"3 degrees above absolute zero\": that is space, not the sky as the glass meets it."
+  },
+  {
+   "id": "c4",
+   "claim": "How many degrees colder than the air the glass gets",
+   "status": "SOFTEN",
+   "allowed": "A few degrees. Use the example (c5) instead of a general figure.",
+   "sources": [
+    {
+     "url": "https://van.physics.illinois.edu/ask/listing/21088",
+     "quote": "(paraphrase) Rough calculation for a car: at least a few degrees."
+    },
+    {
+     "url": "https://cliffmass.blogspot.com/2017/04/frost-on-your-car-but-temperature-is.html",
+     "quote": "(paraphrase) Ground or rooftops: commonly 2-6 F cooler than air at 6 ft on calm, clear nights; author measured it."
+    },
+    {
+     "url": "https://www.wral.com/weather/blogpost/1183613/",
+     "quote": "(paraphrase) Radiatively cooled surfaces: 4, 6, 8, even ten degrees below the air above (unit not stated, US page)."
+    }
+   ],
+   "note": "No opened source gives a measurement on car glass. 2-6 F is ground and roofs, not glass."
+  },
+  {
+   "id": "c5",
+   "claim": "Example: air at 37 F, glass below 32 F",
+   "status": "PASS",
+   "allowed": "Air at thirty-seven Fahrenheit? The glass can slip below thirty-two.",
+   "sources": [
+    {
+     "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/fog_stuff/Dew_Frost/Dew_Frost.htm",
+     "quote": "(paraphrase) Worked sequence: air 37 F, dew point 35 F, car roof cools below 32 F, water on it freezes."
+    },
+    {
+     "url": "https://www.farmersalmanac.com/windshield-frost-above-freezing",
+     "quote": "(paraphrase) Opens with a 37 F morning and a frosted windshield."
+    }
+   ],
+   "note": "37 F = 2.8 C, 32 F = 0 C. Gap 5 F, inside the c4 ranges. NWS example is the car roof; the Almanac names the windshield. \"Can\", not \"will\". The two may not be fully independent: the Almanac cites NWS."
+  },
+  {
+   "id": "c6",
+   "claim": "Frost needs moisture: glass below freezing stays clear if the air is dry enough",
+   "status": "PASS",
+   "allowed": "Too dry? No frost.",
+   "sources": [
+    {
+     "url": "https://www.farmersalmanac.com/windshield-frost-above-freezing",
+     "quote": "(paraphrase) Glass can be below freezing and frost-free in sufficiently dry air."
+    },
+    {
+     "url": "https://www.rmets.org/metmatters/types-frost",
+     "quote": "(paraphrase) A couple of degrees below freezing with very dry air: the windscreen stays clear."
+    },
+    {
+     "url": "https://abc11.com/post/its-below-freezing-why-isnt-there-frost-on-my-car/5099208/",
+     "quote": "(paraphrase) Dew point far below the glass temperature: no frost formed."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c7",
+   "claim": "Damp air on glass below freezing forms ice, directly or as dew that then freezes",
+   "status": "PASS",
+   "allowed": "Damp air touches it, and ice crystals grow.",
+   "sources": [
+    {
+     "url": "https://www.farmersalmanac.com/windshield-frost-above-freezing",
+     "quote": "(paraphrase) Vapour can turn straight to ice, or dew forms first and freezes."
+    },
+    {
+     "url": "https://metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/business/sectors/how-does-frost-form.pdf",
+     "quote": "(paraphrase) Frost needs a surface below freezing and below the dew point; dew can also freeze later."
+    },
+    {
+     "url": "https://theconversation.com/how-can-i-get-ice-off-my-car-an-engineer-who-studies-airborne-particles-shares-some-quick-and-easy-techniques-220818",
+     "quote": "(paraphrase) Condensed water turns to frost once the glass is below freezing."
+    }
+   ],
+   "note": "Picture may show either route."
+  },
+  {
+   "id": "c8",
+   "claim": "Calm air matters: a breeze brings warmer air to the glass and can prevent frost",
+   "status": "PASS",
+   "allowed": "A breeze can stop it, too.",
+   "sources": [
+    {
+     "url": "https://www.farmersalmanac.com/windshield-frost-above-freezing",
+     "quote": "(paraphrase) A breeze brings warmer air to the surface, sometimes preventing frost."
+    },
+    {
+     "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/fog_stuff/Dew_Frost/Dew_Frost.htm",
+     "quote": "(paraphrase) Wind replaces the cooled air next to the car and reduces frost."
+    }
+   ],
+   "note": "\"Can\", not \"always\"."
+  },
+  {
+   "id": "c9",
+   "claim": "Forecast air temperature is measured a few feet up; air near a cold surface is colder",
+   "status": "PASS",
+   "allowed": "Caption only: thermometers sit a few feet above the ground.",
+   "sources": [
+    {
+     "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/fog_stuff/Dew_Frost/Dew_Frost.htm",
+     "quote": "(paraphrase) Shelter is four to five feet above the ground."
+    },
+    {
+     "url": "https://www.weather.gov/arx/why_frost",
+     "quote": "up to 10 degrees cooler than 4-5 feet above the surface"
+    },
+    {
+     "url": "https://cliffmass.blogspot.com/2017/04/frost-on-your-car-but-temperature-is.html",
+     "quote": "(paraphrase) Standard height is about 2 m."
+    }
+   ],
+   "note": "So part of the gap is where the air is measured. Belongs in the caption."
+  },
+  {
+   "id": "c10",
+   "claim": "Clouds reduce the cooling because they send heat back down",
+   "status": "PASS",
+   "allowed": "Clouds send heat back down.",
+   "sources": [
+    {
+     "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/fog_stuff/Dew_Frost/Dew_Frost.htm",
+     "quote": "(paraphrase) Clouds absorb and re-emit longwave radiation toward the surface, so it cools less."
+    },
+    {
+     "url": "https://cliffmass.blogspot.com/2017/04/frost-on-your-car-but-temperature-is.html",
+     "quote": "(paraphrase) Clouds emit infrared down to the ground and greatly lessen cooling."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c11",
+   "claim": "A carport roof keeps the glass warmer because it replaces the cold sky with a warmer surface",
+   "status": "PASS",
+   "allowed": "So does the carport roof.",
+   "sources": [
+    {
+     "url": "https://blog.waikato.ac.nz/physicsstop/?p=291",
+     "quote": "(paraphrase) Under a carport the windscreen faces a roof that radiates far more than clear sky."
+    },
+    {
+     "url": "https://www.farmersalmanac.com/windshield-frost-above-freezing",
+     "quote": "(paraphrase) A roof without walls still reduces the radiational cooling."
+    },
+    {
+     "url": "https://ww1.aaa.com/autorepair/articles/how-to-deice-your-cars-windshield",
+     "quote": "(paraphrase) Even a covered carport can help reduce ice in some situations."
+    }
+   ],
+   "note": "Helps; not a guarantee on a hard-frost night."
+  },
+  {
+   "id": "c12",
+   "claim": "Same night: open car frosted, carport car clear",
+   "status": "SOFTEN",
+   "allowed": "One staged example of a marginal night, in the voice as a scene, never as a rule.",
+   "sources": [
+    {
+     "url": "https://blog.waikato.ac.nz/physicsstop/?p=291",
+     "quote": "(paraphrase) Carport parking helps."
+    },
+    {
+     "url": "https://www.farmersalmanac.com/windshield-frost-above-freezing",
+     "quote": "(paraphrase) Carport can make a noticeable difference."
+    }
+   ],
+   "note": "Follows from c11. No source shows a measured side-by-side pair."
+  },
+  {
+   "id": "c13",
+   "claim": "A tree overhead works the same way",
+   "status": "SOFTEN",
+   "allowed": "Not voiced. Caption at most: a tree can help a little.",
+   "sources": [
+    {
+     "url": "https://metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/business/sectors/how-does-frost-form.pdf",
+     "quote": "(paraphrase) Roads covered by trees can be less frosty."
+    }
+   ],
+   "note": "One source, about roads. Same physics, but not confirmed for cars."
+  },
+  {
+   "id": "c14",
+   "claim": "Covering the windshield overnight can prevent frost on the glass",
+   "status": "PASS",
+   "allowed": "Cover the glass tonight.",
+   "sources": [
+    {
+     "url": "https://www.farmersalmanac.com/windshield-frost-above-freezing",
+     "quote": "(paraphrase) A fitted cover shields glass from open sky and can prevent frost on it."
+    },
+    {
+     "url": "https://ww1.aaa.com/autorepair/articles/how-to-deice-your-cars-windshield",
+     "quote": "(paraphrase) Without sheltered parking, covering the windshield works nearly as well."
+    }
+   ],
+   "note": "Counter: the Waikato author found a blanket did not help much, in far colder weather, because frost formed once it came off."
+  },
+  {
+   "id": "c15",
+   "claim": "Hot water can crack a frozen windshield",
+   "status": "PASS",
+   "allowed": "Do not pour hot water on it. It can crack.",
+   "sources": [
+    {
+     "url": "https://ww1.aaa.com/autorepair/articles/how-to-deice-your-cars-windshield",
+     "quote": "(paraphrase) Hot water can crack glass by thermal shock."
+    },
+    {
+     "url": "https://theconversation.com/how-can-i-get-ice-off-my-car-an-engineer-who-studies-airborne-particles-shares-some-quick-and-easy-techniques-220818",
+     "quote": "(paraphrase) Liquid much hotter than the glass will crack the windshield."
+    }
+   ],
+   "note": "Two AAA pages agree but count as one source. \"Hot\" covers boiling."
+  },
+  {
+   "id": "c16",
+   "claim": "A heat-reflecting (low-emissivity) coating also prevents most frost",
+   "status": "PASS",
+   "allowed": "Not voiced. Confirms the cause.",
+   "sources": [
+    {
+     "url": "https://saemobilus.sae.org/content/870038/",
+     "quote": "(paraphrase) Low-emissivity windshield cut scraping mornings by over 80% in Swedish coastal climate."
+    }
+   ],
+   "note": "One source (Volvo-related abstract, full paper not read). Strong support for radiation as the cause; exception accepted because it is not used."
+  },
+  {
+   "id": "c17",
+   "claim": "Side windows stay clear",
+   "status": "CUT",
+   "allowed": "Do not say.",
+   "sources": [
+    {
+     "url": "https://blog.waikato.ac.nz/physicsstop/?p=291",
+     "quote": "(paraphrase) Side windows get thinner ice because they face less sky."
+    }
+   ],
+   "note": "Thinner is not clear."
+  },
+  {
+   "id": "c18",
+   "claim": "The sky sends cold down",
+   "status": "CUT",
+   "allowed": "Use c3.",
+   "sources": [
+    {
+     "url": "https://blog.waikato.ac.nz/physicsstop/?p=291",
+     "quote": "(paraphrase) The glass radiates outward and gets less back."
+    }
+   ],
+   "note": "Heat leaves; cold does not arrive."
+  }
+ ],
+ "picture_facts": [
+  "Heat ribbons start at the glass and go UP and away. A few thinner ones come back from the clear sky; more come back from cloud or roof.",
+  "Infrared is invisible: any colour is an illustration, label it once.",
+  "Frost grows on the glass surface facing the sky, as small flat crystals, not as falling snow.",
+  "Thermometer dial stands beside the car at about chest height and reads above 32 F the whole time.",
+  "No wind in the main scene: no moving leaves, cover hangs still.",
+  "Carport has a roof and posts; the open sides are fine.",
+  "Cover lies flat against the glass and is held, e.g. under the wipers.",
+  "The kettle never pours."
+ ],
+ "counter": [
+  "Air right at the glass is cooled by it; \"air never hit freezing\" is true of the measured air.",
+  "On many frosty mornings the air really was below freezing. This reel is the other case.",
+  "With hard frost a carport or cover may not be enough.",
+  "Frost can also form inside the glass from damp cabin air; not covered here."
+ ],
+ "caption_notes": [
+  "Works on clear, calm nights with enough moisture in the air.",
+  "Thermometers sit a few feet above the ground; air touching the glass is colder.",
+  "37 F is about 3 C, 32 F is 0 C.",
+  "A cover or roof helps, but is no guarantee in a hard frost.",
+  "Sources: US National Weather Service, Met Office, University of Illinois Physics Van, University of Waikato, The Conversation, AAA."
+ ],
+ "verification": "2 Jan 2027: every listed page was downloaded and its text read, including the Met Office PDF; the SAE page is an abstract only. Quotes are short paraphrases except the weather.gov/arx one, which is verbatim. Seen only as search excerpts and not used: Met Office \"Forecasting frost\" (404 here), Hamberg et al. 1987 in Applied Optics, Irish AA."
+}

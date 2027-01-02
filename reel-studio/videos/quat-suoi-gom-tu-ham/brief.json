@@ -1,0 +1,48 @@
+{
+ "slug": "quat-suoi-gom-tu-ham",
+ "topic": "Quạt sưởi gốm tự ghìm điện",
+ "language": "vi",
+ "style": "midnight",
+ "target_seconds": 36,
+ "platform": "instagram-reels",
+ "object": "quạt sưởi gốm (loại PTC), loại nhỏ để bàn hoặc để sàn, không nhãn hiệu",
+ "contradiction": "Đang cắm điện, không ai bấm gì, mà nóng lên là nó tự ghìm lại.",
+ "answer": "Nóng quá một mức, ranh giới giữa các hạt gốm thành rào chặn điện.",
+ "score": {
+  "F": 4,
+  "C": 4,
+  "M": 4,
+  "S": 3,
+  "V": 5,
+  "N": 4,
+  "B": 5,
+  "total": 81
+ },
+ "why_now": "Rét đậm đầu tháng 1/2027; báo trong nước nêu quạt sưởi gốm trong nhóm được hỏi mua nhiều (xem handover/tonight/topics-vi.json).",
+ "leads": [
+  "https://www.murata.com/en-us/products/thermistor/library/basic/ptc",
+  "https://www.tdk-electronics.tdk.com/download/141178/22abc1c70cb555978705dd4188584463/ptc-thermistors-pp.pdf",
+  "https://eprints.whiterose.ac.uk/125445/1/1.4989396.pdf",
+  "https://www.imm.cnr.it/publications/direct-imaging-core-shell-effect-positive-temperature-coefficient-resistance-batio-3",
+  "https://catalog.pelonistechnologies.com/Asset/Honeycomb-PTC-Air-Heaters.pdf",
+  "https://www.cpsc.gov/s3fs-public/Portable_Electric_Heater_Safety_CPSC_Neighborhood_Safety_Network.pdf"
+ ],
+ "geometry": [
+  "hộp quạt bo góc, lưới trước, cánh quạt phía sau",
+  "miếng gốm có lá tản nhiệt, nằm giữa lưới và cánh quạt",
+  "hạt gốm: khối đa diện xếp khít",
+  "hàng rào mỏng ở ranh giới hạt, cao lên và hạ xuống",
+  "hạt sáng làm dòng điện",
+  "nhiệt kế có một vạch, không có số",
+  "chăn, màn, thước một mét"
+ ],
+ "risks": [
+  "Không bao giờ nói hoặc gợi ý là chống cháy, không cháy được, hay để bật qua đêm được. Quạt sưởi gốm đã từng bị thu hồi vì cháy.",
+  "Nói \"loại gốm PTC\": không phải quạt sưởi nào bán là \"gốm\" cũng đã được kiểm tra là PTC.",
+  "Dòng điện giảm, không về không: nói \"ghìm\", không nói \"ngắt\".",
+  "Quạt thật vẫn có công tắc, rơ le nhiệt, chống đổ. Chỉ nói việc ghìm này không cần công tắc.",
+  "Không diễn cảnh bịt miệng gió, phủ khăn hay tháo vỏ quạt: dùng hình nhìn xuyên.",
+  "Không nhãn hiệu, không số nhiệt độ trên hình.",
+  "Điểm 81, chỉ vừa qua ngưỡng 80."
+ ]
+}

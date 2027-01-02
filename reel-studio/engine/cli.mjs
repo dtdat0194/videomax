@@ -31,7 +31,7 @@ async function render({ scale = 1, samples = 8, workers, file, from = 0, to }) {
   run('ffmpeg', ['-v', 'error', '-y', '-framerate', String(fps), '-start_number', String(A), '-i', path.join(d, '%05d.jpg'), ...(wav ? ['-ss', String(from), '-i', wav, '-c:a', 'aac', '-b:a', '256k'] : []), '-frames:v', String(N), '-vf', 'scale=in_color_matrix=bt601:in_range=pc:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int+bicubic,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', '-t', String(N / fps), file]); console.log(file);
 }
 const C = {
-  async new() { if (fs.existsSync(V)) die('exists'); for (const d of ['voice', 'props', 'scenes', 'qa', 'out']) mk(path.join(V, d)); fs.writeFileSync(path.join(V, 'brief.json'), JSON.stringify({ slug, topic: opt.topic || '', language: 'en', style: 'midnight', target_seconds: 36, platform: 'instagram-reels' }, null, 2)); console.log(V); },
+  async new() { if (fs.existsSync(V)) die('exists'); for (const d of ['voice', 'props', 'scenes', 'qa', 'out']) mk(path.join(V, d)); fs.writeFileSync(path.join(V, 'brief.json'), JSON.stringify({ slug, topic: opt.topic || '', language: opt.lang || 'vi', style: 'midnight', target_seconds: 36, platform: 'instagram-reels' }, null, 2)); console.log(V); },
   async validate() { const e = validate(slug, opt._?.[0]); if (e.length) die(e.map(x => '✗ ' + x).join('\n')); console.log('✓ valid'); },
   async status() { console.log(status(slug)); },
   async done() { const e = validate(slug, opt._[0]); if (e.length) die(e.map(x => '✗ ' + x).join('\n')); markDone(slug, opt._[0]); console.log(status(slug)); },

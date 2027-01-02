@@ -12,6 +12,8 @@ Input: `script.json`, `voice/words.json`, `research.json`, `styles/midnight/`. O
 **Honest pictures.** Sizes, order and speed shown must match `research.json`. Mark simplified views in `notes`.
 **Pip, the mascot,** has a job in each scene: drops, holds, peeks, measures, reacts. Never stands idle over a second. About 200-240 px.
 **Giant words** (the house default, `giants` in the JSON; `"giants": []` only when the owner asks for the plain caption style): 6-10 per reel, one key word per beat, rising from behind the hero on the spoken word. Short words only (≤ 8 letters). Most of each letter must be readable for at least 0.5 s: move the word (`x`, `base`) away from Pip and the hero, or set `keep: true` so the caption still shows it. Skip a beat when the hero fills the frame. Never put the word under the wrong object (THUD belongs to the fresh cell). On white scenes change `color`. The last one leaves before the loop.
+**Stage ideas** to choose from (a stage that stays, an audience, a lens, frames that fill): `research/06-stage-and-audience.md`. Two or three per reel.
+**Vietnamese giant words** need room for their marks: `knowledge/vietnamese.md`.
 **Ending** returns to frame 1's framing.
 
 ```json

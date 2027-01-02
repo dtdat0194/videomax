@@ -1,0 +1,59 @@
+{
+ "slug": "frozen-pipe-burst",
+ "topic": "Frozen pipe bursts away from the ice",
+ "language": "en",
+ "style": "midnight",
+ "target_seconds": 36,
+ "platform": "instagram-reels",
+ "object": "copper pipe with a faucet",
+ "contradiction": "The ice is here, but the pipe splits over there.",
+ "answer": "Growing ice squeezes water trapped against a closed faucet.",
+ "score": {
+  "F": 4,
+  "C": 5,
+  "M": 5,
+  "S": 4,
+  "V": 5,
+  "N": 2,
+  "B": 5,
+  "total": 87
+ },
+ "why_now": "UK cold spell after New Year 2027 and steady US/UK frozen-pipe news (topic entry, not re-checked). Weakest point: novelty. Small videos already use the twist.",
+ "angle": "A whodunit: the ice looks guilty, but the closed faucet was its accomplice. Second turn: the split often stays quiet until the thaw.",
+ "leads": [
+  "https://www.gi.alaska.edu/alaska-science-forum/where-pipes-freeze",
+  "https://leancrew.com/all-this/2026/01/freezing-pipes/",
+  "https://portal.ct.gov/cid/-/media/cid/1_consumerresources/freezingdamagepamphletresidential.pdf",
+  "https://www.acg.aaa.com/connect/blogs/4c/home/prevent-frozen-pipes-how-to",
+  "https://www.pmmag.com/articles/103261-pipe-freeze-investigations",
+  "https://www.thisoldhouse.com/plumbing/how-a-frozen-pipe-bursts",
+  "https://secure.in.gov/oucc/watersewer/tips-and-publications/preventing-frozen-pipes",
+  "https://extension.usu.edu/preparedness/articles-and-research/advice-to-prevent-frozen-pipes.php",
+  "http://hyperphysics.gsu.edu/hbase/permot3.html",
+  "https://www.jlconline.com/how-to/plumbing/understanding-how-water-pipes-freeze_o"
+ ],
+ "geometry": [
+  "long horizontal copper pipe along the lower half (the stage)",
+  "faucet with turning handle at the right end",
+  "cutaway half of the pipe",
+  "ice plug that grows along the bore",
+  "trapped water between plug and faucet",
+  "pressure gauge without numbers",
+  "pipe bulge and lengthwise split",
+  "main shutoff valve",
+  "round magnifier"
+ ],
+ "motion_ideas": [
+  "a stage that stays (the pipe)",
+  "an audience (five small Pips as detectives)",
+  "a lens (magnifier on the plug and on the split)"
+ ],
+ "risks": [
+  "Say 'often', never 'always': the split comes at the weakest spot.",
+  "Pressure figures differ widely between sources: never give one as the burst pressure.",
+  "A trickle lowers the risk; it does not promise a safe pipe.",
+  "Never show a flame, boiling water or a heat gun on the pipe.",
+  "After a burst: main water off first. Water near outlets is an electrical hazard.",
+  "No brand on the faucet."
+ ]
+}
