@@ -1,0 +1,356 @@
+{
+ "claims": [
+  {
+   "id": "c1",
+   "claim": "PTC ceramic is used as a self-regulating heating element, including in fan heaters",
+   "status": "PASS",
+   "allowed": "Quạt sưởi có miếng gốm loại PTC.",
+   "sources": [
+    {
+     "url": "https://cdn.automationdirect.com/static/specs/pfht_fan_heaters.pdf",
+     "quote": "PTC technology provides fast, self-regulating heating",
+     "read": "pdf text"
+    },
+    {
+     "url": "https://www.tdk-electronics.tdk.com/download/141178/22abc1c70cb555978705dd4188584463/ptc-thermistors-pp.pdf",
+     "quote": "self-regulating heater elements in hot plates and hot-glue guns",
+     "read": "pdf text"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Barium_titanate",
+     "quote": "self-regulating electrical heaters",
+     "read": "page"
+    }
+   ],
+   "note": "The AutomationDirect unit is a cabinet fan heater, not a room heater. Pelonis sells 1100-2000 W PTC assemblies."
+  },
+  {
+   "id": "c2",
+   "claim": "Every heater sold as \"ceramic\" is PTC",
+   "status": "CUT",
+   "allowed": "Nói \"loại gốm PTC\". Không nói mọi quạt sưởi gốm.",
+   "sources": [
+    {
+     "url": "https://vnreview.vn/thread-old/quat-suoi-gom-la-gi-uu-nhuoc-diem-so-voi-cac-loai-quat-suoi-khac.2762070/",
+     "quote": "paraphrase: shop article lists PTC for one model only",
+     "read": "page"
+    }
+   ],
+   "note": "Not established. Wikipedia defines ceramic heaters as PTC, but no product survey was found."
+  },
+  {
+   "id": "c3",
+   "claim": "Above a certain temperature the resistance of PTC ceramic rises sharply",
+   "status": "PASS",
+   "allowed": "Nóng tới một mức thì điện khó qua hẳn.",
+   "sources": [
+    {
+     "url": "https://www.tdk-electronics.tdk.com/download/141178/22abc1c70cb555978705dd4188584463/ptc-thermistors-pp.pdf",
+     "quote": "resistance rapidly increases when a certain temperature is exceeded",
+     "read": "pdf text"
+    },
+    {
+     "url": "https://catalog.pelonistechnologies.com/Asset/Honeycomb-PTC-Air-Heaters.pdf",
+     "quote": "Curie Temperature point at which the PTC resistance increases drastically",
+     "read": "pdf text"
+    },
+    {
+     "url": "https://www.irsm.cas.cz/materialy/cs_content/2016_doi/Liu_CS_2016_0008.pdf",
+     "quote": "resistance jumps over four orders of magnitude",
+     "read": "pdf text"
+    }
+   ],
+   "note": "The jump size is for air-sintered lab ceramics. Do not voice it."
+  },
+  {
+   "id": "c4",
+   "claim": "The material is doped barium titanate, a ceramic made of many small grains",
+   "status": "PASS",
+   "allowed": "Miếng gốm toàn hạt li ti, dính sát vào nhau.",
+   "sources": [
+    {
+     "url": "https://www.murata.com/en-us/products/thermistor/library/basic/ptc",
+     "quote": "Barium titanate (BaTiO3), the main component of ceramic PTC",
+     "read": "page"
+    },
+    {
+     "url": "https://eprints.whiterose.ac.uk/125445/1/1.4989396.pdf",
+     "quote": "average measured grain size diameter of 4 µm",
+     "read": "pdf text"
+    }
+   ],
+   "note": "4 µm is one commercial ceramic. Barium titanate is not voiced."
+  },
+  {
+   "id": "c5",
+   "claim": "The rise happens at the grain boundaries: an electrical barrier there blocks electrons above the Curie temperature",
+   "status": "PASS",
+   "allowed": "Giữa các hạt dựng lên hàng rào chặn điện.",
+   "sources": [
+    {
+     "url": "https://www.murata.com/en-us/products/thermistor/library/basic/ptc",
+     "quote": "trapped at the boundary between the grains of the ceramic, which blocks the flow of electrons",
+     "read": "page"
+    },
+    {
+     "url": "https://eprints.whiterose.ac.uk/125445/1/1.4989396.pdf",
+     "quote": "resistive barriers at the grain boundaries are restored leading to a high resistance state",
+     "read": "pdf text"
+    },
+    {
+     "url": "https://www.imm.cnr.it/publications/direct-imaging-core-shell-effect-positive-temperature-coefficient-resistance-batio-3",
+     "quote": "paraphrase: effect sits at grain boundaries and outer grain shells, seen by C-AFM 25-250 °C",
+     "read": "abstract only"
+    }
+   ],
+   "note": "\"Hàng rào\" is a picture of an electrical potential barrier, not a wall of matter. Peer-reviewed review text calls the finer details \"far from well understood\"; the Heywang-Jonker model is the accepted one."
+  },
+  {
+   "id": "c6",
+   "claim": "Below that temperature the crystal's own electric polarization cancels most of the barrier, so current passes easily",
+   "status": "PASS",
+   "allowed": "Lúc còn nguội, điện chạy qua các hạt dễ dàng.",
+   "sources": [
+    {
+     "url": "https://www.murata.com/en-us/products/thermistor/library/basic/ptc",
+     "quote": "electric dipoles electrically cancel out oxygen ions, and electrons flow smoothly",
+     "read": "page"
+    },
+    {
+     "url": "https://eprints.whiterose.ac.uk/125445/1/1.4989396.pdf",
+     "quote": "effectively lowers the potential barrier in the vicinity of grain boundaries",
+     "read": "pdf text"
+    }
+   ],
+   "note": "The boundary is always somewhat more resistive than the grain, so draw a very low kerb when cold, not nothing."
+  },
+  {
+   "id": "c7",
+   "claim": "Current falls but does not stop",
+   "status": "PASS",
+   "allowed": "Điện vẫn lọt qua, nhưng ít hẳn đi.",
+   "sources": [
+    {
+     "url": "https://www.murata.com/en-us/products/thermistor/library/basic/ptc",
+     "quote": "resistance value rises due to self-heating, which can suppress the current",
+     "read": "page"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Self-regulating_heater",
+     "quote": "Above that temperature, the element produces little heating power",
+     "read": "page"
+    }
+   ],
+   "note": "DBK says \"non-conductive\" and Pelonis \"virtually\" an open circuit: loose wording. Heat output continues while the fan runs, so current must flow."
+  },
+  {
+   "id": "c8",
+   "claim": "The element settles where heat made equals heat carried away; cooler means lower resistance and more power again",
+   "status": "PASS",
+   "allowed": "Ít điện thì gốm không nóng thêm nữa. Nguội bớt thì rào lại hạ.",
+   "sources": [
+    {
+     "url": "https://www.murata.com/en-us/products/thermistor/library/basic/ptc",
+     "quote": "self-control function to balance heat generation and heat dissipation",
+     "read": "page"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Self-regulating_heater",
+     "quote": "they tend to maintain that temperature even if the applied voltage",
+     "read": "page"
+    },
+    {
+     "url": "https://catalog.pelonistechnologies.com/Asset/Honeycomb-PTC-Air-Heaters.pdf",
+     "quote": "the higher the air flow, the higher the heat output",
+     "read": "pdf text"
+    }
+   ],
+   "note": "In steady use it settles; it need not visibly pulse. Picture: one or two swings that die out."
+  },
+  {
+   "id": "c9",
+   "claim": "PTC heaters warm up fast",
+   "status": "PASS",
+   "allowed": "Nên ấm rất nhanh.",
+   "sources": [
+    {
+     "url": "https://cdn.automationdirect.com/static/specs/pfht_fan_heaters.pdf",
+     "quote": "PTC technology provides fast, self-regulating heating",
+     "read": "pdf text"
+    },
+    {
+     "url": "https://vnreview.vn/thread-old/quat-suoi-gom-la-gi-uu-nhuoc-diem-so-voi-cac-loai-quat-suoi-khac.2762070/",
+     "quote": "Quạt sưởi gốm làm ấm khá nhanh, nhanh hơn quạt sưởi dầu",
+     "read": "page"
+    },
+    {
+     "url": "https://catalog.pelonistechnologies.com/Asset/Honeycomb-PTC-Air-Heaters.pdf",
+     "quote": "paraphrase: inrush current occurs within the first 5 seconds",
+     "read": "pdf text"
+    }
+   ],
+   "note": "Maker and retail wording, no independent timing found. Means the heater and its air, not the room. No seconds in the voice."
+  },
+  {
+   "id": "c10",
+   "claim": "The ceramic does this by itself, with no switch",
+   "status": "SOFTEN",
+   "allowed": "Việc ghìm này chẳng cần công tắc. Chính miếng gốm ghìm.",
+   "sources": [
+    {
+     "url": "https://www.murata.com/en-us/products/thermistor/library/basic/ptc",
+     "quote": "has a self-control function",
+     "read": "page"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Ceramic_heater",
+     "quote": "paraphrase: output falls off once the material reaches a set temperature",
+     "read": "page"
+    },
+    {
+     "url": "https://cdn.automationdirect.com/static/specs/pfht_fan_heaters.pdf",
+     "quote": "PTC heating elements and integrated adjustable thermostat",
+     "read": "pdf text"
+    }
+   ],
+   "note": "Never \"quạt không có công tắc\": real heaters add thermostats and cut-offs, as the third source shows."
+  },
+  {
+   "id": "c11",
+   "claim": "Typical temperatures: pure barium titanate changes at about 120-130 °C; heater grades are tuned higher, with element surfaces often about 180-240 °C",
+   "status": "PASS",
+   "allowed": "Chỉ dùng trong caption: tuỳ loại gốm, bề mặt miếng gốm có thể tới khoảng 200 độ C.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Barium_titanate",
+     "quote": "Its Curie temperature is approximately 120–130 °C.",
+     "read": "page"
+    },
+    {
+     "url": "https://dbk-usa.squarespace.com/ptc-heating",
+     "quote": "a temperature between 356°F and 464°F is recommended",
+     "read": "page"
+    },
+    {
+     "url": "https://www.tdk-electronics.tdk.com/download/141178/22abc1c70cb555978705dd4188584463/ptc-thermistors-pp.pdf",
+     "quote": "table: 230 V rectangular parts, reference 50-270 °C, surface 100-280 °C",
+     "read": "pdf text"
+    }
+   ],
+   "note": "356-464 °F = 180-240 °C. Wikipedia Ceramic heater says below 200 °C; the TDK table shows parts above that. Outlet air and case are much cooler. No number in voice or on screen."
+  },
+  {
+   "id": "c12",
+   "claim": "A ceramic heater cannot catch fire or overheat",
+   "status": "CUT",
+   "allowed": "Nói ngược lại: tự ghìm không phải là chống cháy.",
+   "sources": [
+    {
+     "url": "https://www.cpsc.gov/Recalls/2019/Amazon-Recalls-AmazonBasics-Ceramic-Space-Heaters-Due-to-Fire-and-Burn-Hazards-Recall-Alert",
+     "quote": "The heater can overheat, posing fire and burn hazards.",
+     "read": "page"
+    },
+    {
+     "url": "https://www.fox5ny.com/news/space-heaters-recalled-after-reports-fires-burn-injury",
+     "quote": "17 reports of units igniting (DREO ceramic heaters, October 2026)",
+     "read": "page"
+    },
+    {
+     "url": "https://dbk-usa.squarespace.com/ptc-heating",
+     "quote": "PTC heating elements cannot overheat (maker claim about the element only)",
+     "read": "page"
+    }
+   ],
+   "note": "The recall pages say ceramic, not PTC. Cord, plug, fan and things placed near the heater are outside what the ceramic controls. Brand names stay out of the reel and the caption."
+  },
+  {
+   "id": "c13",
+   "claim": "Keep heaters about 1 m or more from bedding and curtains",
+   "status": "PASS",
+   "allowed": "Để cách chăn màn ít nhất một mét.",
+   "sources": [
+    {
+     "url": "https://www.cpsc.gov/s3fs-public/Portable_Electric_Heater_Safety_CPSC_Neighborhood_Safety_Network.pdf",
+     "quote": "at least 3 feet from beds, clothes, curtains",
+     "read": "pdf text"
+    },
+    {
+     "url": "https://uab.edu/ehs/images/docs/SpaceHeaterSafety.pdf",
+     "quote": "at least three feet away from anything that can burn",
+     "read": "pdf text"
+    },
+    {
+     "url": "https://baohatinh.vn/canh-bao-nguy-co-chay-no-khi-su-dung-thiet-bi-suoi-am-post299864.html",
+     "quote": "tối thiểu 1-1,5m",
+     "read": "page"
+    }
+   ],
+   "note": "3 ft = 0.91 m; the Vietnamese fire advice is at least 1-1.5 m, so \"ít nhất một mét\" satisfies both."
+  },
+  {
+   "id": "c14",
+   "claim": "Turn the heater off when sleeping or leaving",
+   "status": "PASS",
+   "allowed": "Đi ngủ hay ra ngoài là phải tắt.",
+   "sources": [
+    {
+     "url": "https://www.cpsc.gov/s3fs-public/Portable_Electric_Heater_Safety_CPSC_Neighborhood_Safety_Network.pdf",
+     "quote": "Never leave the heater operating while unattended or while you are sleeping.",
+     "read": "pdf text"
+    },
+    {
+     "url": "https://uab.edu/ehs/images/docs/SpaceHeaterSafety.pdf",
+     "quote": "Turn it off when you're leaving a room.",
+     "read": "pdf text"
+    },
+    {
+     "url": "https://baohatinh.vn/canh-bao-nguy-co-chay-no-khi-su-dung-thiet-bi-suoi-am-post299864.html",
+     "quote": "Tắt thiết bị khi không sử dụng hoặc trước khi đi ngủ.",
+     "read": "page"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c15",
+   "claim": "Self-regulating ceramic does not make the heater fireproof: ceramic heaters have overheated and caught fire",
+   "status": "PASS",
+   "allowed": "Tự ghìm không phải là chống cháy đâu nhé.",
+   "sources": [
+    {
+     "url": "https://www.cpsc.gov/Recalls/2019/Amazon-Recalls-AmazonBasics-Ceramic-Space-Heaters-Due-to-Fire-and-Burn-Hazards-Recall-Alert",
+     "quote": "The heater can overheat, posing fire and burn hazards.",
+     "read": "page"
+    },
+    {
+     "url": "https://www.fox5ny.com/news/space-heaters-recalled-after-reports-fires-burn-injury",
+     "quote": "paraphrase: 17 reports of ceramic heaters igniting, October 2026",
+     "read": "page"
+    }
+   ],
+   "note": "Recall texts say ceramic, not PTC. The general heater rules in c13 and c14 make no exception for ceramic ones."
+  }
+ ],
+ "picture_facts": [
+  "Cấu tạo: cánh quạt phía sau, miếng gốm ở giữa, lưới phía trước; gió đi từ quạt qua gốm ra lưới. Đây là bố cục thường gặp, không phải của một máy cụ thể. Nguồn chỉ nói quạt đưa gió qua miếng gốm.",
+  "Hạt gốm xếp khít, không có khe hở, không tròn như bi.",
+  "Khi nguội, ranh giới hạt chỉ là gờ rất thấp; quá mức nhiệt thì vọt cao. Không vẽ rào chắn kín: vài đốm sáng vẫn lọt.",
+  "Miếng gốm không đỏ rực như dây may so: dùng màu ấm dịu, có chữ \"Minh hoạ\".",
+  "Nhiệt kế chỉ có một vạch, không có số.",
+  "Hàng rào và đốm sáng là hình minh hoạ, không đúng tỉ lệ."
+ ],
+ "counter": [
+  "Điện trở giảm nhẹ trước khi tăng vọt (Murata, Pelonis), nên câu \"càng nóng càng ít điện\" là sai ở lúc đầu. Không dùng.",
+  "Quá nóng nữa hoặc quá điện áp thì gốm mất tính chất này (Murata: TN point). Khả năng tự ghìm có giới hạn.",
+  "Nhiều gió hơn thì miếng gốm lấy nhiều điện hơn. Nó giữ nhiệt độ miếng gốm, không giữ nhiệt độ phòng.",
+  "Tự ghìm không có nghĩa là tiết kiệm điện. Không nói tới tiền điện.",
+  "Quạt sưởi gốm đã từng bị thu hồi vì quá nhiệt và cháy (2019, 10/2026)."
+ ],
+ "caption_notes": [
+  "Nói về loại gốm PTC; không phải quạt sưởi nào cũng dùng loại này, xem thông số máy.",
+  "Tự ghìm không thay cho an toàn: cách chăn màn ít nhất một mét, cắm thẳng ổ tường, tắt khi ngủ hoặc ra khỏi phòng.",
+  "Hình minh hoạ, không đúng tỉ lệ. Hàng rào là rào điện, không phải vật thật.",
+  "Nguồn: Murata; TDK; Holsgrove và cộng sự, APL Materials, 2017; CPSC (Mỹ); Báo Hà Tĩnh."
+ ],
+ "verification": "\"pdf text\": file fetched and the passage read in extracted text. \"page\": opened through a fetch tool that returns short quotes, so surrounding text was not all seen. \"abstract only\": Fiorenza 2009, full paper not read. The fox5ny recall counts are as relayed by the fetch tool. Not reached: Durham thesis (too large), Springer and Southampton abstracts, mass.gov; none is cited. No test was done on a real heater."
+}

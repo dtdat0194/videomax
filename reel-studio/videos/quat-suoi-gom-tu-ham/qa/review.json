@@ -1,0 +1,53 @@
+{
+ "stage": "final",
+ "round": 2,
+ "file": "out/quat-suoi-gom-tu-ham.mp4, written 2 Jan 03:20, 1080x1920, 36.10 s, 1083 frames",
+ "verdict": "pass",
+ "score": 88,
+ "pass_mark": 85,
+ "scores": {
+  "1 frame 1 and hook": "13/15",
+  "2 muted story": "18/20",
+  "3 word meets picture": "9/10",
+  "4 joins": "10/10",
+  "5 clean frame, labels, framing": "13/15",
+  "6 objects and facts": "13/15",
+  "7 loop": "4/5",
+  "8 sound, from numbers only": "8/10"
+ },
+ "scores_note": "Same split as round 1 (83). No blocker, no major.",
+ "round1_check": [
+  "1 s9 gauge against fences: fixed. Gauge falls to about .4 as the fences rise, 35.3-35.5 s, and is back up before the loop.",
+  "2 less current without sound: fixed. Gauge in the grain view reads full, then low, then middle; parked dots faded, so the few that pass stand out at 300 px.",
+  "3 s2 cold slab: mostly fixed. Slab stays amber under 'miếng gốm'; off, cold and on again now happen under 'Lúc mới bật'. See finding 1.",
+  "4 'Minh hoạ' in s9: fixed, readable from about 34.1 to 35.9 s.",
+  "5 ticks: fixed. Crossed-out power signs, icons now end near x 957.",
+  "6 locked camera: fixed. Push-in on the grains from 'giữa' through the fence wave.",
+  "7 blanket: fixed. Reads as bed, blanket and curtain at about x 962. KHÔNG PHẢI is complete; the curtain touches the last letter only for a frame or two while the word rises."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "s2, 8.1-8.65 s",
+   "problem": "The pill 'Lúc mới bật' is legible but on screen only about 0.5 s, next to the giant PTC. It appears while the heater is still on and glowing, then the heater goes off under it, and Pip waves instead of pressing. So for about 0.3 s the label 'just switched on' sits over a heater switching off. The cold start after it is right.",
+   "fix": "Start the pill at the switch-on (about 8.5 s) and hold it to 9.25 s, until the gauge is full in s3. If there is time, put Pip's hand on the button at the switch-on.",
+   "owner": "animator"
+  },
+  {
+   "severity": "minor",
+   "where": "s9, 35.5-36.0 s",
+   "problem": "The low gauge with fences up holds only about 0.3 s, then fences drop and current returns within about 0.2 s. Correct, but easy to miss.",
+   "fix": "Start the gauge fall 0.15 s earlier, at 35.1 s with the first fences, so the low state holds about 0.45 s.",
+   "owner": "animator"
+  }
+ ],
+ "best": [
+  "Fence wave in close-up with the gauge falling at the same moment: the whole idea in one second, without sound.",
+  "KHÔNG PHẢI stands complete, all marks readable, from 28.2 to 29.7 s, and 'chống cháy' appears under it in time.",
+  "1 MÉT with the green measure line from heater to bed is clear at 300 px. The heater is never covered.",
+  "PHẢI TẮT: hand on the button, grille dark, gauge at zero. The morning restart says someone is present.",
+  "All eight joins and the loop are clean."
+ ],
+ "checked": "Fresh extraction of all 1083 frames; contact sheet; triples at all 8 joins and the loop; close runs over 6.7-9.7 s, 11-25.3 s, 27.6-33.6 s and 34.0-36.1 s; 8 frames at 300 px. I viewed samples, not every frame. Captions, giant words and labels in them are spelled right with their tone marks.",
+ "not_checked": "Nobody here can hear. Sound scored on numbers only: -14.0 LUFS, peak -4.4 dBTP, 227 words/min, longest pause 0.36 s. Pronunciation of 'PTC' and 'ghìm', voice warmth and effect timing need an ear. The Instagram button area is estimated, not tested in the app."
+}

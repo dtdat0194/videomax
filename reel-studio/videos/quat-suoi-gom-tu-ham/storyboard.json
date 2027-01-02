@@ -1,0 +1,1212 @@
+{
+ "hero": "One small rounded ceramic fan heater in a cold blue room corner. Solid case, turns to glass where it stands, shows one warm ceramic slab; the slab's grains and the fences between them are seen through a lens that becomes the stage. Cool blue room, one warm orange thing.",
+ "shade": 0.9,
+ "tail": 0.7,
+ "rules": [
+  "Times are word cues plus 'offset' in seconds. 'on' is when the key moment is SEEN; start the move 0.1-0.3 s earlier. Seconds in the text are durations. A cue on a joined word uses _: cue('l8','dựng_lên').",
+  "One scene owns each frame (pre/post 0). Same-pose joins: first and last frame of a scene match the named pose to 0.02 units. All drift, sway, shake and wobble are 0 at every edge.",
+  "Each scene builds its own props with S.prop(). Every prop is a THREE.Group with set({...}), a pure function of its arguments: no clock, no random (rng(seed)). Pass EVERY control you ever change on EVERY call, frames render out of order.",
+  "Something always moves: dots in the cord, air ribbons, fan, dots on the grains. No still stretch over 0.5 s.",
+  "THE CURRENT NEVER STOPS while the heater is on: gauge never under 0.25, at least 5 moving dots in view. Zero only from 'phải_tắt' to the morning switch-on in s9.",
+  "The slab is soft amber when hot (#E59A4C), never red, never glowing like a wire. No flames anywhere, no temperature or other figures except '1 m'.",
+  "Nothing ever covers, touches or stands in front of the grille: no blanket, no cloth, no Pip, no gauge. Nobody opens the case.",
+  "Colours have one meaning: cyan #7FE3FF = current, amber = heat, white pickets = fence.",
+  "Nothing essential below y 1600 px or in the caption band y 318-485 px. Only the lens ring may cross the band, for under 0.25 s."
+ ],
+ "poses": {
+  "units": "100 px = 1 unit, frame centre = 0,0, y up, z toward the viewer. Angles in radians. Screen px below were computed with the engine's camera (fov 20, distance 54.44).",
+  "CAM-ROOM": "rx 0.20, ry 0, zoom 1, tx 0, ty 0, tz 0. The only camera, except CAM-WIDE.",
+  "CAM-WIDE": "rx 0.20, zoom 0.38, tx 9.5, ty 7.1, tz 0. True scale: the heater is 30 cm tall = 4.9 units, so 1 m = 16.3 units. Heater then stands at px x 80-287, y 1174-1401; the floor keeps its place on screen.",
+  "SCREEN(sx,sy,d)": "keeps a thing at a fixed place on screen under either camera: R=(1,0,0), U=(0,cos rx,-sin rx), N=(0,sin rx,cos rx), f=(1-d*zoom/54.44)/zoom; position=(tx,ty,tz)+R*sx*f+U*sy*f+N*d; scale=size*f; rotation.x=-rx (only for flat things). Recompute while the camera moves.",
+  "FLOOR": "top at y -4.2. room prop at (0,-4.2,0), always.",
+  "HEATER-FRONT": "heater at (0,-4.2,0), rotation.y 0.5: grille faces right-front, control side faces Pip on the left. Screen px x 267-817, y 846-1437. glass 0.",
+  "HEATER-OPEN": "same place, rotation.y 1.0, glass 1. Fan, slab and grille stand side by side: centres at px x 465, 569, 685, y about 1090. Outline x 273-798, y 842-1443.",
+  "BUTTON": "local (-2.2,1.7,0.3) on the control side: world (-1.79,-2.5,1.32) in HEATER-FRONT = px 359,1235. Read it from heater.btn.getWorldPosition().",
+  "PIP-HOME": "feet (-3.9,-4.2,1.0), s 0.9, turn 0.35, lean 0, squash 0, armL 0.8, armR 0.8 (both empty hands up, clear of the heater), eyes 'wide'. Px x about 70-230, y 1198-1393.",
+  "PIP-PRESS": "feet (-2.85,-4.2,1.4), s 0.9, turn 0.5, armR 0.62, hand on BUTTON (use the pipRig idea of battery-bounce-v2/scenes/s1.js, copied, not imported).",
+  "HOME": "FRAME 0 = LAST FRAME. CAM-ROOM. room night 0, haze 1. HEATER-FRONT, heat 0.8, spin 0 (mod 2 pi), air 1, airRun 0 (mod 1), ring 1, on 1, pulse 0, outline 0. cord gauge 0.85, ghost 1, density 0.85, run 0 (mod 1). PIP-HOME. No lens, grains, bedside, labels or giant.",
+  "MACRO group": "a THREE.Group owned by the scene that carries grains, Pip and thermometer. MACRO-FULL: position SCREEN(0,0,10) without the rotation, scale 0.816, rotation 0. Inside it write coordinates as if they were world coordinates; the picture is the same as at the origin.",
+  "BED-FULL": "inside MACRO: grains at (0,-1.9,0), rotation.x 0.30 (seen 0.5 from above together with the camera). Far edge of the top at px y 961, near edge 1366, bottom 1475. Fences of height 1.4 at the far edge reach px y 843.",
+  "THERMO": "inside MACRO: grains.thermo origin (its foot) at (-4.35,-5.0,4.6). 4.4 tall, top at about px y 1020, left edge of the stage.",
+  "PIP-BED": "inside MACRO: feet (3.5,-4.75,4.8), s 0.8, turn -0.4, lean 0, squash 0, arms 0.12, eyes open. It stands on the ledge in front of the grains, never on a fence.",
+  "LENS-SLAB": "lens at SCREEN(0.29,-1.31,6), size 1: ring inner radius 2.35, centred on the slab. disc 1. MACRO then has scale 0.36*0.816 and is placed so that the centre of the bed lies on the lens centre at d 10. The bed is 4.0 wide on screen and fits inside the ring. Hide Pip and thermo while MACRO scale is under 0.7 of full.",
+  "LENS-FULL": "lens at SCREEN(0,-1.3,6), size 5.6 (ring out of frame). disc fades 1 to 0 in 0.1 s; room, heater and cord are visible=false from the moment the ring has left the frame. disc colour is exactly the background #202020, so the fade itself cannot be seen.",
+  "LENS-BUBBLE": "lens at SCREEN(0.17,-1.31,6), size 0.85; MACRO scale 0.306*0.816 centred on it, no Pip, no thermo.",
+  "GRAINS-COLD": "fence 0.06, heat 0.05, level 0.12, block 0.",
+  "GRAINS-HELD": "fence 1, heat 0.9, level 0.80 (mark at 0.75), block 1."
+ },
+ "props": [
+  {
+   "id": "heater",
+   "what": "HERO. Small floor-standing ceramic fan heater, invented, no brand, no logo. Soft rounded box, off-white case #E9EEF2 with a slate-blue base #3C5A78: the one light object in a blue room.",
+   "parts": [
+    "case 4.4 wide (x), 4.9 high, 3.4 deep (z), corner radius 0.9, thin seam all round 0.9 above the floor, 4 rubber feet, one small scuff low on a corner",
+    "grille on the front (+z): rounded opening 3.5 x 3.3, centre local y 2.9, 9 horizontal slats #2A3138; behind them the warm slab is visible as amber light",
+    "control side (-x): power button radius 0.34 at local (-2.2,1.7,0.3) with a power sign and a small lamp; above it a thermostat dial radius 0.5 at (-2.2,3.1,0.3) with plain ticks, no figures. Both stay solid in glass mode: the real machine has its own controls",
+    "fan: 5 blades, radius 1.35, slate #6F8FAE, axis z, centre (0,2.9,-0.9), small motor behind it",
+    "ceramic slab: 3.0 x 2.8 x 0.55, centre (0,2.9,0.35): 5 ceramic bars #8E9AA6 with thin zigzag metal fins between them, two contact rails left and right",
+    "two thin inner wires from the lower back (0,0.5,-1.6) to the rails, with cyan dots",
+    "5 air ribbons: soft translucent amber bands that start at the grille and flow along local +z, slightly down, about 2.6 long, fading to 0. Base colour and alpha low (max 0.35)",
+    "dashed white ring, radius 0.55, faces the camera, centred on the button"
+   ],
+   "controls": [
+    "glass 0..1: case goes from solid to clear shell with bright edges, along a soft line from front to back",
+    "on 0|1: button lamp (fades in 0.1)",
+    "heat 0..1: slab grey to soft amber #E59A4C and the light behind the slats",
+    "spin: fan angle in radians",
+    "air 0..1: strength of the ribbons",
+    "airRun 0..1: phase of the ribbons, loops",
+    "feed 0..1: density of dots in the inner wires and through the slab",
+    "feedRun 0..1: their phase, loops",
+    "ring 0..1: dashed ring opacity and draw-on",
+    "ringRot: its rotation in radians",
+    "press 0..1: button 0.08 in",
+    "outline 0..1: white line round the slab",
+    "pulse 0..1: slab 8% bigger",
+    "dim 0..1: night, the whole prop 65% darker except the lamp",
+    "squash 0..1"
+   ],
+   "exports": [
+    "g.btn, g.slab: Object3D anchors"
+   ],
+   "size_units": "Origin: centre of the base on the floor. 1 unit = 6.1 cm."
+  },
+  {
+   "id": "room",
+   "what": "THE STAGE. Cold corner of a bedroom: floor, skirting, half-height wall panel. No back wall above the panel, because giant words stand behind it.",
+   "parts": [
+    "floor plate x -9..34, z -5..5.5, 0.5 thick, top at local y 0, cool grey-blue boards #41566B with long joints, front edge #2E3F50",
+    "wall panel x -9..34 at z -4, from the floor to local y 3.8, deep blue #27415C, 8 cm-look vertical grooves, light top rail #3B5B7B (top edge px y 922 in CAM-ROOM, 1200 in CAM-WIDE)",
+    "corner: one darker vertical line at x -4.9 and the skirting turning toward us",
+    "haze: flat plane at z -3.9 above the panel, blue #1F3D5C, alpha 0.14 at the rail, 0 at px y 560. If it greys the giant words, set it to 0",
+    "soft contact blobs under the heater and under Pip's place"
+   ],
+   "controls": [
+    "night 0..1: everything to 30% brightness and a little bluer; 0 = morning/day look",
+    "haze 0..1",
+    "patch 0..1: pale warm light patch of a window on the floor at the right (x 2.5..8, z 1..4), only in the morning in s9"
+   ],
+   "size_units": "Origin: on the floor under the heater; placed at (0,-4.2,0)."
+  },
+  {
+   "id": "cord",
+   "what": "Power cord with the current running in it, and a clip-on gauge that shows how much. It makes the mystery visible from frame 0.",
+   "parts": [
+    "cable radius 0.11, slate #51677D, semi-clear so the dots show; spline through (-0.9,0.25,-1.6), (-2.9,0.11,-0.6), (-1.9,0.11,2.9), (-2.7,0.11,4.0), (-3.6,0.11,4.2), (-6.8,0.11,3.2). It leaves the frame on the left",
+    "60 cyan dots radius 0.085, glow, travelling from the left toward the heater, InstancedMesh",
+    "gauge: round clip-on meter, diameter 1.3, 0.3 deep, stands on the cable at (-2.7,0,4.0), faces the camera (px x 190-315, y 1347-1481). Pale face, thick arc of 210 degrees in cyan, dark needle, a small lightning sign, NO figures. Under 0.5 units of text: none",
+    "ghost: a paler second needle at value 1 and a small curved arrow from it down to the real needle"
+   ],
+   "controls": [
+    "run: travelled phase, loops at 1",
+    "density 0..1: share of the 60 dots that is visible; dots go out by a fixed order with a 0.15 fade, never below 6 dots unless 0",
+    "gauge 0..1",
+    "ghost 0..1",
+    "dim 0..1"
+   ],
+   "size_units": "Origin = room origin, placed at (0,-4.2,0). The heater turns, the cord does not."
+  },
+  {
+   "id": "grains",
+   "what": "THE INSIDE OF THE CERAMIC as a stage: a slab of tightly packed many-sided grains, cut flat on top, with fences that rise on the borders between them. Plus the thermometer.",
+   "parts": [
+    "bed 11.2 x 8.4 (x,z), 1.2 thick, about 36 grains from a seeded Voronoi pattern, 1.3-2.2 across, tightly packed: NO gaps, no balls. Each grain has its own slight tilt, tone and bevel 0.05; the front cut face shows the same grains",
+    "grain colour cold #566A80, hot #C9803E, matte ceramic",
+    "border line between grains: thin, pale",
+    "fence on EVERY border: white picket fence #F6F2EA, flat pickets with pointed tops, 0.16 wide, one each 0.24, two thin rails, slate shadow side so it stays readable on amber. Every fence has ONE gap 0.3 wide. InstancedMesh",
+    "48 electrons: cyan glowing balls radius 0.13 with short tail, in 8 lanes, moving from -x to +x just above the grains, wrapping at x +-6. 9 of them are 'passers', whose path goes through the gaps; 39 are 'waiters'",
+    "thermometer `g.thermo` (own group, placed by the animator): white rounded tube 0.55 wide, 4.4 tall, amber column, ONE thick dark mark at 0.75 of the column with a small triangle, no figures"
+   ],
+   "controls": [
+    "fence 0..1.6: height = 1.4*fence. 0.06 = a very low kerb (cold state, never fully 0)",
+    "wave null or 0..1: fences rise from left to right; each fence reaches `fence` when the front passes it, with a small overshoot. null = all equal",
+    "run: travelled units of the electrons (1 lane = 12 units)",
+    "block 0..1 with stopRun: when fences rise at run=stopRun, every waiter runs on to the next border on its right, bumps back 0.12 and stays there, shivering (shiver comes from `run`). Passers go on. block 0 = everybody runs",
+    "goRun null or value, goShare 0..1: from run=goRun this share of the waiters is released and runs on from where it stood",
+    "heat 0..1: grain colour",
+    "edge 0..1: a light runs along all borders (shows 'packed tightly')",
+    "pop 0..1: grains lift 0.15 in turn from left to right and settle",
+    "cool 0..1: pale blue air wisps across the bed from left to right",
+    "coolRun 0..1",
+    "level 0..1: thermometer column",
+    "markPulse 0..1: the mark blinks white",
+    "thermoOn 0..1: thermometer visible"
+   ],
+   "size_units": "Origin: centre of the top face. A picture of an electrical barrier, not of a wall of matter: the label 'Minh hoạ, không đúng tỉ lệ' is on whenever this prop is full size. Under 150k triangles."
+  },
+  {
+   "id": "lens",
+   "what": "Round magnifier without handle that grows until it is the stage, and shrinks back.",
+   "parts": [
+    "brushed steel ring, inner radius 2.35, outer 2.6, 0.25 deep",
+    "disc radius 2.4, MeshBasic #202020, opaque, writes depth",
+    "soft inner shadow at the rim"
+   ],
+   "controls": [
+    "disc 0..1: opacity of the disc",
+    "ring 0..1: opacity of the ring"
+   ],
+   "size_units": "Origin: centre. Faces +z. Scaled by the scene through SCREEN(): `size` 0..5.6."
+  },
+  {
+   "id": "bedside",
+   "what": "The things that must stay 1 m away, the measure line, and two signs for 'sleeping' and 'going out'.",
+   "parts": [
+    "bed corner: low wooden bed 5.2 high at the mattress, 12 long to the right, with a thick quilt #7E6FB5 with simple squares that hangs over the left edge down to 0.5 above the floor; one pillow",
+    "curtain behind it: plain cloth #C7B9DE with 7 folds, from local y 0.4 to 14.5, x 1.0..11, z -3, on a rod",
+    "measure line `g.tape`: flat yellow tape 0.5 wide on the floor at z 2.2, end caps, from x0 to x1; label '1 m' (drawn for 64 px on screen in CAM-WIDE) above its middle",
+    "sign SLEEP: round token diameter 1.5, ink blue, moon over a pillow",
+    "sign OUT: round token, open door with a little figure walking out",
+    "each sign has a tick badge in green, lower right"
+   ],
+   "controls": [
+    "x: world x of the quilt's left edge (bed and curtain move with it)",
+    "sway 0..1: curtain and quilt hem swing",
+    "tape0, tape1: world x of its ends",
+    "tapeA 0..1",
+    "ok 0..1: tape turns from white to green #35C57A, label '1 m' pops in",
+    "sleep 0..1, out 0..1: signs pop (g.sleep, g.out are placed by the scene with SCREEN)",
+    "tick 0..1",
+    "dim 0..1"
+   ],
+   "size_units": "Origin: on the floor, placed at (0,-4.2,0) like the room; `x` moves the contents."
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "from": "start",
+   "to": [
+    "l3",
+    0
+   ],
+   "lines": [
+    "l1",
+    "l2"
+   ],
+   "props": [
+    "room",
+    "heater",
+    "cord"
+   ],
+   "enter": "HOME. It already shows the mystery: heater running, both of Pip's hands in the air, a dashed ring round the untouched button, and the gauge needle on its way down from the pale ghost needle.",
+   "action": [
+    {
+     "on": [
+      "l1",
+      0
+     ],
+     "do": "Dots stream, ribbons flow, fan light flickers softly from t=0. Ring turns slowly (ringRot)"
+    },
+    {
+     "on": [
+      "l1",
+      "gốm"
+     ],
+     "do": "Camera zoom 1 to 1.04 and back by 'tự', eased, so frame 0 has motion"
+    },
+    {
+     "on": [
+      "l1",
+      "nóng"
+     ],
+     "do": "Light behind the slats grows: heat 0.8 to 1, ribbons swell for 0.3 s. Pip leans away from the warmth"
+    },
+    {
+     "on": [
+      "l1",
+      "tự"
+     ],
+     "do": "Needle starts to drop, dots in the cord begin to go out one by one"
+    },
+    {
+     "on": [
+      "l1",
+      "ghìm"
+     ],
+     "do": "gauge 0.85 to 0.35, density 0.85 to 0.3, air 1 to 0.6, done by +0.3 s. Giant GHÌM. Pip jumps back a little, squash, looks at its own hands"
+    },
+    {
+     "on": [
+      "l2",
+      "ai"
+     ],
+     "do": "Pip turns both empty palms to us (arms 0.6, turn 0), eyes wide"
+    },
+    {
+     "on": [
+      "l2",
+      "bấm"
+     ],
+     "do": "Dashed ring jumps (radius +15%) and pulses twice; the button does not move"
+    },
+    {
+     "on": [
+      "l2",
+      "gì_đâu"
+     ],
+     "do": "Pip shakes its whole body: no. 2 swings, 0.3 s"
+    }
+   ],
+   "exit": "CAM-ROOM. HEATER-FRONT, heat 1, air 0.6, ring 1. cord gauge 0.35, ghost 1, density 0.3. Pip: PIP-HOME but armL armR 0.12, eyes open.",
+   "transition": "Same picture goes on.",
+   "mascot": "Hands up the whole time: the witness that nobody touches it",
+   "camera": "CAM-ROOM with one small push",
+   "labels": [],
+   "sound": [
+    "soft fan from 0, drops in pitch on ghìm",
+    "falling tone on ghìm",
+    "two soft pings for the ring on bấm"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s2",
+   "from": [
+    "l3",
+    0
+   ],
+   "to": [
+    "l5",
+    0
+   ],
+   "lines": [
+    "l3",
+    "l4"
+   ],
+   "props": [
+    "room",
+    "heater",
+    "cord"
+   ],
+   "enter": "Exactly s1 exit.",
+   "action": [
+    {
+     "on": [
+      "l3",
+      "ai"
+     ],
+     "do": "Pip walks to the heater (feet x -3.9 to -3.2) and looks at it from below"
+    },
+    {
+     "on": [
+      "l3",
+      "ghìm"
+     ],
+     "do": "Pip knocks on the case with one hand (away from the button): heater squash 0.03, dots jump"
+    },
+    {
+     "on": [
+      "l3",
+      "lại"
+     ],
+     "do": "Pip shrugs to us, ghost needle and ring fade (ghost 0, ring 0)"
+    },
+    {
+     "on": [
+      "l4",
+      "xuyên"
+     ],
+     "do": "Case turns to glass: glass 0 to 1 in 0.45 s, front to back. Nobody opens it"
+    },
+    {
+     "on": [
+      "l4",
+      "trong"
+     ],
+     "do": "Heater turns on the spot, rotation.y 0.5 to 1.0 in 0.5 s, so that fan and slab stand side by side. Pip steps back to PIP-HOME place"
+    },
+    {
+     "on": [
+      "l4",
+      "cánh_quạt"
+     ],
+     "do": "Fan spins up and lights up; label 'Cánh quạt' with a short line to it"
+    },
+    {
+     "on": [
+      "l4",
+      "miếng_gốm"
+     ],
+     "do": "Slab pulses and gets its white outline; label 'Miếng gốm'. Fan label to 50%"
+    },
+    {
+     "on": [
+      "l4",
+      "gốm"
+     ],
+     "do": "Second, smaller pulse. Slab fades from amber to its plain ceramic grey (heat 1 to 0.1 until 'PTC'): we look at it before it is hot"
+    },
+    {
+     "on": [
+      "l4",
+      "PTC"
+     ],
+     "do": "Giant PTC behind the heater, outline flashes once, labels go out 0.5 s later. Pip points at the slab"
+    }
+   ],
+   "exit": "CAM-ROOM. HEATER-OPEN, heat 0.1, air 0.3, ring 0, outline 0, feed 0.1. cord gauge 0.35, ghost 0, density 0.3. Pip: PIP-HOME place, arms 0.12, eyes open.",
+   "transition": "Same picture goes on.",
+   "mascot": "Searches, knocks, points",
+   "camera": "CAM-ROOM, still",
+   "labels": [
+    "Cánh quạt (46 px pill at SCREEN(-3.0,0.25,6), line to the fan)",
+    "Miếng gốm (46 px pill at SCREEN(3.2,0.25,6), line to the slab)"
+   ],
+   "sound": [
+    "two knocks on ghìm",
+    "glass shimmer on xuyên",
+    "fan spin-up",
+    "clear ceramic 'ting' on miếng_gốm"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s3",
+   "from": [
+    "l5",
+    0
+   ],
+   "to": [
+    "l7",
+    0
+   ],
+   "lines": [
+    "l5",
+    "l6"
+   ],
+   "props": [
+    "room",
+    "heater",
+    "cord",
+    "lens",
+    "grains"
+   ],
+   "enter": "Exactly s2 exit. Lens size 0, MACRO invisible.",
+   "action": [
+    {
+     "on": [
+      "l5",
+      "chạy"
+     ],
+     "do": "Dense cyan dots pour out of the cord, through the inner wires and across the slab: density 0.3 to 1, gauge 0.35 to 1, feed 1, in 0.3 s"
+    },
+    {
+     "on": [
+      "l5",
+      "nóng"
+     ],
+     "do": "Slab warms from grey to soft amber (heat 0.1 to 0.8), air ribbons come out behind the grille side (air 1)"
+    },
+    {
+     "on": [
+      "l6",
+      0
+     ],
+     "do": "Lens pops in on the slab: size 0 to 1 at LENS-SLAB in 0.25 s. Inside: the small grain bed, cold look"
+    },
+    {
+     "on": [
+      "l6",
+      "gần"
+     ],
+     "do": "Lens grows: size 1 to 5.6 and MACRO to MACRO-FULL in 0.45 s (ease in-out). Done 0.15 s before 'miếng_gốm'. Pip and thermometer pop in at their places"
+    },
+    {
+     "on": [
+      "l6",
+      "miếng_gốm"
+     ],
+     "do": "Stage is the grain bed, BED-FULL. Label 'Minh hoạ, không đúng tỉ lệ' on. A few dots cross slowly"
+    },
+    {
+     "on": [
+      "l6",
+      "hạt"
+     ],
+     "do": "pop 0 to 1: grains lift one after another from left to right in 0.5 s. Giant HẠT behind the far edge"
+    },
+    {
+     "on": [
+      "l6",
+      "li_ti"
+     ],
+     "do": "Pip holds two hands close together: tiny"
+    },
+    {
+     "on": [
+      "l6",
+      "dính"
+     ],
+     "do": "edge 0 to 1 to 0: a light runs along all borders: no gap anywhere"
+    },
+    {
+     "on": [
+      "l6",
+      "vào"
+     ],
+     "do": "Pip pushes the front grain with its shoulder, nothing moves, squash 0.15"
+    }
+   ],
+   "exit": "CAM-ROOM. MACRO-FULL, BED-FULL, GRAINS-COLD, run 3.0, stopRun null, pop 0, edge 0. THERMO, thermoOn 1. PIP-BED. Lens, room, heater, cord invisible. Label 'Minh hoạ, không đúng tỉ lệ' on.",
+   "transition": "Same picture goes on.",
+   "mascot": "Shows how tiny, tests how tight",
+   "camera": "CAM-ROOM, still; the lens does the travelling",
+   "labels": [
+    "Minh hoạ, không đúng tỉ lệ (46 px pill at SCREEN(0,-5.55,12), px y about 1515; stays until the lens closes in s7)"
+   ],
+   "sound": [
+    "electric tickle on chạy",
+    "warm swell on nóng",
+    "glass slide and whoosh as the lens grows",
+    "row of tiny clicks on hạt"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s4",
+   "from": [
+    "l7",
+    0
+   ],
+   "to": [
+    "l8",
+    0
+   ],
+   "lines": [
+    "l7"
+   ],
+   "props": [
+    "grains"
+   ],
+   "enter": "Exactly s3 exit.",
+   "action": [
+    {
+     "on": [
+      "l7",
+      "nguội"
+     ],
+     "do": "Thermometer blinks at its low column, bed has the cold blue-grey look. Pip shivers once"
+    },
+    {
+     "on": [
+      "l7",
+      "chạy"
+     ],
+     "do": "Electrons line up at the left and start: run speed 2 to 5 units/s"
+    },
+    {
+     "on": [
+      "l7",
+      "băng_băng"
+     ],
+     "do": "All 48 race across grain after grain, speed 14 units/s, tails long, hopping the low kerbs by 0.1 without slowing. Giant BĂNG BĂNG. Pip's sprout and arms are blown to the right"
+    },
+    {
+     "on": [
+      "l7",
+      "các"
+     ],
+     "do": "A second dense pulse follows, bed warms a little (heat 0.05 to 0.25)"
+    },
+    {
+     "on": [
+      "l7",
+      "ấm"
+     ],
+     "do": "Column climbs fast: level 0.12 to 0.5, heat to 0.55, colour runs in from the left"
+    },
+    {
+     "on": [
+      "l7",
+      "nhanh"
+     ],
+     "do": "level 0.62, heat 0.65. Pip warms its hands, eyes happy"
+    }
+   ],
+   "exit": "MACRO-FULL, BED-FULL. fence 0.06, block 0, heat 0.65, level 0.62, run = s4 end value R4 (export it from scenes/s4.js; free choice, about 40), speed 12 units/s. THERMO. PIP-BED.",
+   "transition": "Same picture goes on, electrons keep their speed.",
+   "mascot": "Gets blown about by the rush, then enjoys the warmth",
+   "camera": "CAM-ROOM, still",
+   "labels": [
+    "Minh hoạ, không đúng tỉ lệ (stays)"
+   ],
+   "sound": [
+    "fast fizzing stream from băng_băng",
+    "rising tone with the column"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s5",
+   "from": [
+    "l8",
+    0
+   ],
+   "to": [
+    "l9",
+    0
+   ],
+   "lines": [
+    "l8"
+   ],
+   "props": [
+    "grains"
+   ],
+   "enter": "Exactly s4 exit.",
+   "action": [
+    {
+     "on": [
+      "l8",
+      "nóng"
+     ],
+     "do": "Column goes on, heat 0.65 to 0.85, electrons still racing"
+    },
+    {
+     "on": [
+      "l8",
+      "mức"
+     ],
+     "do": "Column touches the mark (level 0.75): mark blinks white, a short 'stop' of 0.1 s in the climb. Pip looks at it"
+    },
+    {
+     "on": [
+      "l8",
+      "hạt"
+     ],
+     "do": "The low kerbs tremble (fence 0.06 to 0.12 and back, twice). Everything slows down a touch: the breath before the big moment"
+    },
+    {
+     "on": [
+      "l8",
+      "dựng_lên"
+     ],
+     "do": "THE BIG MOMENT. wave 0 to 1 in 0.35 s, fence 0.06 to 1 with overshoot 1.12: fences shoot up on every border from left to right. Camera kick: zoom 1 to 1.06 to 1, shake 0.06 for 0.25 s. block 1, stopRun = run now. Pip is thrown 0.8 up by the shock and lands, eyes wide"
+    },
+    {
+     "on": [
+      "l8",
+      "hàng_rào"
+     ],
+     "do": "Waiters bump into the pickets and pile up in rows, 0.15 s apart. Giant HÀNG RÀO behind the last fence. Gaps are visible"
+    },
+    {
+     "on": [
+      "l8",
+      "hàng_rào"
+     ],
+     "do": "Passers keep squeezing through: at least 5 dots are moving in every frame",
+     "offset": 0.3
+    }
+   ],
+   "exit": "MACRO-FULL, BED-FULL. fence 1, wave null, block 1, stopRun R5, goRun null, heat 0.88, level 0.78. run speed 4 units/s. THERMO. PIP-BED, eyes wide.",
+   "transition": "Same picture goes on.",
+   "mascot": "Lifted off its feet by the fences",
+   "camera": "CAM-ROOM, one kick on dựng_lên, back to rest by +0.4 s",
+   "labels": [
+    "Minh hoạ, không đúng tỉ lệ (stays)"
+   ],
+   "sound": [
+    "ticking up to mức",
+    "0.1 s of near silence before dựng_lên",
+    "row of fast wooden clacks left to right with a low thump",
+    "small soft bumps on hàng_rào"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s6",
+   "from": [
+    "l9",
+    0
+   ],
+   "to": [
+    "l11",
+    0
+   ],
+   "lines": [
+    "l9",
+    "l10"
+   ],
+   "props": [
+    "grains"
+   ],
+   "enter": "Exactly s5 exit.",
+   "action": [
+    {
+     "on": [
+      "l9",
+      "vẫn"
+     ],
+     "do": "One electron slides along a fence, finds the gap"
+    },
+    {
+     "on": [
+      "l9",
+      "lọt"
+     ],
+     "do": "It slips through with a bright tail; two more follow through other gaps. Pip cheers it on and points"
+    },
+    {
+     "on": [
+      "l9",
+      "ít_hẳn"
+     ],
+     "do": "Behind the fences nearly all stand still, in front only a thin trickle: waiters dim to 60%, the 9 passers get bright. Giant ÍT HẲN"
+    },
+    {
+     "on": [
+      "l9",
+      "đi"
+     ],
+     "do": "Pip counts the trickle with its finger: 3 nods"
+    },
+    {
+     "on": [
+      "l10",
+      "gốm"
+     ],
+     "do": "Grains: heat stops at 0.9"
+    },
+    {
+     "on": [
+      "l10",
+      "không_nóng"
+     ],
+     "do": "Column slows and STOPS a little over the mark (level 0.78 to 0.80, one tiny overshoot). Mark and column top get a thin white line: it holds"
+    },
+    {
+     "on": [
+      "l10",
+      "nữa"
+     ],
+     "do": "Passers go on, same few. Pip wipes its brow, relaxed"
+    }
+   ],
+   "exit": "MACRO-FULL, BED-FULL, GRAINS-HELD, goRun null, cool 0. run speed 4. THERMO. PIP-BED, eyes open.",
+   "transition": "Same picture goes on.",
+   "mascot": "Roots for the ones that get through, then checks the thermometer",
+   "camera": "CAM-ROOM, still",
+   "labels": [
+    "Minh hoạ, không đúng tỉ lệ (stays)"
+   ],
+   "sound": [
+    "single light blips for each passer from lọt",
+    "thin trickle of sound instead of the stream",
+    "soft settle tone on không_nóng"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s7",
+   "from": [
+    "l11",
+    0
+   ],
+   "to": [
+    "l13",
+    0
+   ],
+   "lines": [
+    "l11",
+    "l12"
+   ],
+   "props": [
+    "grains",
+    "lens",
+    "room",
+    "heater",
+    "cord"
+   ],
+   "enter": "Exactly s6 exit.",
+   "action": [
+    {
+     "on": [
+      "l11",
+      0
+     ],
+     "do": "Cool air wisps sweep over the bed from the left (cool 1), column dips: level 0.80 to 0.68, heat 0.9 to 0.75"
+    },
+    {
+     "on": [
+      "l11",
+      "rào"
+     ],
+     "do": "Fences tremble"
+    },
+    {
+     "on": [
+      "l11",
+      "hạ"
+     ],
+     "do": "Fences sink to fence 0.45 in 0.25 s; goShare 0.5 of the waiters run on: visibly more dots. Pip ducks along with the fences"
+    },
+    {
+     "on": [
+      "l12",
+      0
+     ],
+     "do": "One smaller swing back in 0.3 s: fence 0.75, level 0.76: it settles by itself",
+     "offset": -0.15
+    },
+    {
+     "on": [
+      "l12",
+      "cần"
+     ],
+     "do": "Lens shrinks: LENS-FULL to LENS-SLAB in 0.4 s (disc 1 first), then size 0 in 0.15 s. Around it: HEATER-OPEN, just as in s3. Label 'Minh hoạ, không đúng tỉ lệ' goes with the lens"
+    },
+    {
+     "on": [
+      "l12",
+      "công_tắc"
+     ],
+     "do": "Dashed ring comes up round the button, a small cross swipe through the ring, ring fades. The button and the dial stay where they are: label 'Ghìm điện: không nhờ nút này'"
+    },
+    {
+     "on": [
+      "l12",
+      "gốm"
+     ],
+     "do": "Slab pulses, white outline on. Giant GỐM. Pip hops and points at the slab with both arms; button label gone"
+    },
+    {
+     "on": [
+      "l12",
+      "ghìm"
+     ],
+     "do": "Needle dips by itself 0.5 to 0.4 and holds; dots in the cord thin out a little"
+    },
+    {
+     "on": [
+      "l12",
+      "lại"
+     ],
+     "do": "Pip nods to the slab, satisfied"
+    }
+   ],
+   "exit": "CAM-ROOM. HEATER-OPEN, heat 0.85, air 0.7, ring 0, outline 0, feed 0.4. cord gauge 0.4, ghost 0, density 0.35. PIP-HOME place, arms 0.12, eyes happy. Lens and MACRO invisible.",
+   "transition": "Same picture goes on.",
+   "mascot": "Ducks with the fences, then presents the slab",
+   "camera": "CAM-ROOM, still",
+   "labels": [
+    "Ghìm điện: không nhờ nút này (46 px pill, two lines allowed, SCREEN(-2.6,0.15,6), line to the button; from 'công_tắc' to 'miếng')"
+   ],
+   "sound": [
+    "cool breath on nguội",
+    "soft wooden row going down on hạ",
+    "stream gets a little fuller",
+    "lens whoosh backwards",
+    "ceramic ting on gốm"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s8",
+   "from": [
+    "l13",
+    0
+   ],
+   "to": [
+    "l14",
+    "Đi_ngủ"
+   ],
+   "lines": [
+    "l13",
+    "l14"
+   ],
+   "props": [
+    "room",
+    "heater",
+    "cord",
+    "bedside"
+   ],
+   "enter": "Exactly s7 exit. bedside x 7.0 (outside the frame), tapeA 0.",
+   "action": [
+    {
+     "on": [
+      "l13",
+      0
+     ],
+     "do": "Glass turns solid again in 0.35 s, heater turns back to rotation.y 0.5"
+    },
+    {
+     "on": [
+      "l13",
+      "tự_ghìm"
+     ],
+     "do": "The hem of a quilt slides in at the right edge of the frame: bedside x 7.0 to 4.6. It stops well beside the heater, never in front of the grille"
+    },
+    {
+     "on": [
+      "l13",
+      "không_phải"
+     ],
+     "do": "Pip has jumped to the right side, feet (3.6,-4.2,2.2), between quilt and heater, back to the heater, raised palm toward the quilt: STOP. Giant KHÔNG PHẢI. Quilt recoils to x 5.0, air ribbons at 0.3"
+    },
+    {
+     "on": [
+      "l13",
+      "chống_cháy"
+     ],
+     "do": "Pip shakes its head hard, arms crossed in front, eyes effort"
+    },
+    {
+     "on": [
+      "l14",
+      0
+     ],
+     "do": "Camera CAM-ROOM to CAM-WIDE in 0.5 s. Pip keeps its size ON SCREEN (s = 0.9/zoom)"
+    },
+    {
+     "on": [
+      "l14",
+      "cách"
+     ],
+     "do": "Pip shoves bed and curtain to the right: x 5.0 to 19.0, done on 'màn' +0.35 s, curtain swings"
+    },
+    {
+     "on": [
+      "l14",
+      "chăn_màn"
+     ],
+     "do": "Quilt and curtain both flash in a white outline, one after the other"
+    },
+    {
+     "on": [
+      "l14",
+      "ít_nhất"
+     ],
+     "do": "White tape shoots out from the heater's side (tape0 2.65) to the quilt (tape1 19.0)"
+    },
+    {
+     "on": [
+      "l14",
+      "một_mét"
+     ],
+     "do": "ok 1: tape turns green, '1 m' pops over it. Giant 1 MÉT stands on the wall rail. Pip stands at the quilt's side with arms wide, holding it back"
+    }
+   ],
+   "exit": "CAM-WIDE. HEATER-FRONT, heat 0.8, air 0.5, glass 0. cord gauge 0.4, density 0.35. bedside x 19.0, tape 2.65 to 19.0, tapeA 1, ok 1, sleep 0, out 0. Pip feet at SCREEN px (760,1400), s 0.9/0.38, turn 0.3, eyes happy. night 0.",
+   "transition": "Same picture goes on.",
+   "mascot": "Body-guard: stops the quilt, pushes it away",
+   "camera": "CAM-ROOM to CAM-WIDE from l14 start, 0.5 s eased, then still",
+   "labels": [
+    "1 m (part of bedside)"
+   ],
+   "sound": [
+    "cloth slide",
+    "short firm stop knock on không_phải",
+    "long push slide on cách",
+    "tape zip",
+    "ding on một_mét"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s9",
+   "from": [
+    "l14",
+    "Đi_ngủ"
+   ],
+   "to": "end",
+   "lines": [
+    "l14",
+    "l15"
+   ],
+   "props": [
+    "room",
+    "heater",
+    "cord",
+    "bedside",
+    "lens",
+    "grains"
+   ],
+   "enter": "Exactly s8 exit.",
+   "action": [
+    {
+     "on": [
+      "l14",
+      "Đi_ngủ"
+     ],
+     "do": "Light goes out in the room: night 0 to 0.7 in 0.25 s. Sign SLEEP pops at SCREEN(3.6,0.2,8), size 1. Tape fades"
+    },
+    {
+     "on": [
+      "l14",
+      "hay"
+     ],
+     "do": "Camera back to CAM-ROOM in 0.45 s; bed and curtain leave the frame on the right. Pip runs to PIP-PRESS"
+    },
+    {
+     "on": [
+      "l14",
+      "ra_ngoài"
+     ],
+     "do": "Sign OUT pops at SCREEN(3.6,-1.6,8), size 1"
+    },
+    {
+     "on": [
+      "l14",
+      "phải_tắt"
+     ],
+     "do": "Pip presses the button, press 1: lamp out, all dots in the cord go out from the button backwards, gauge to 0, slats dark, ribbons gone, in 0.2 s. Giant PHẢI TẮT. Both signs get a green tick (0.1 s apart). Hold: everything off for at least 0.45 s"
+    },
+    {
+     "on": [
+      "l15",
+      0
+     ],
+     "do": "Morning: night to 0 in 0.25 s, window patch on the floor, signs pop away. Label 'Sáng hôm sau, có người ở cạnh'"
+    },
+    {
+     "on": [
+      "l15",
+      "kia"
+     ],
+     "do": "Pip presses again: lamp on, dots run, gauge 0 to 1, heat 0 to 0.8, air to 1. Pip hops back to PIP-HOME, label goes"
+    },
+    {
+     "on": [
+      "l15",
+      "nóng"
+     ],
+     "do": "Small lens bubble opens on the case (LENS-BUBBLE, 0.2 s): grains, already warm, heat 0.6 to 0.9, dots racing"
+    },
+    {
+     "on": [
+      "l15",
+      "rào"
+     ],
+     "do": "In the bubble the fences begin to tremble"
+    },
+    {
+     "on": [
+      "l15",
+      "dựng"
+     ],
+     "do": "wave: fences up to 1.5 (higher, because the bubble is small), dots stop. Needle outside goes from 1 to 0.85 by itself, ghost needle and arrow appear, ring draws itself round the button"
+    },
+    {
+     "on": [
+      "l15",
+      "end"
+     ],
+     "do": "Bubble closes in 0.2 s (start at +0.1). Pip throws both hands up, eyes wide: PIP-HOME. All values reach HOME by +0.5 and hold to the end"
+    }
+   ],
+   "exit": "HOME, exact: last frame = frame 0. Phases run, airRun, spin and ringRot must land on a whole turn.",
+   "transition": "Loop: the voice goes on with 'Quạt sưởi gốm này, nóng lên...'",
+   "mascot": "Switches it off for the night, on again in the morning, then hands off",
+   "camera": "CAM-WIDE to CAM-ROOM from 'hay', then still",
+   "labels": [
+    "Sáng hôm sau, có người ở cạnh (46 px pill at SCREEN(1.6,0.15,8), from l15 start to 'nóng')"
+   ],
+   "sound": [
+    "light switch on Đi_ngủ",
+    "two soft pops for the signs",
+    "firm click on phải_tắt, fan runs down to silence",
+    "click and fan start on kia",
+    "small version of the wooden clacks on dựng"
+   ],
+   "pre": 0,
+   "post": 0
+  }
+ ],
+ "giants": [
+  {
+   "on": [
+    "l1",
+    "ghìm"
+   ],
+   "text": "GHÌM",
+   "base": 850,
+   "cap": 260,
+   "x": 540,
+   "to": [
+    "l2",
+    "gì_đâu"
+   ],
+   "offset": 0.35,
+   "keep": true
+  },
+  {
+   "on": [
+    "l4",
+    "PTC"
+   ],
+   "text": "PTC",
+   "base": 850,
+   "cap": 275,
+   "x": 540,
+   "to": [
+    "l5",
+    0
+   ],
+   "offset": 0.2
+  },
+  {
+   "on": [
+    "l6",
+    "hạt"
+   ],
+   "text": "HẠT",
+   "base": 850,
+   "cap": 260,
+   "x": 540,
+   "to": [
+    "l7",
+    0
+   ],
+   "offset": 0
+  },
+  {
+   "on": [
+    "l7",
+    "băng_băng"
+   ],
+   "text": "BĂNG BĂNG",
+   "base": 850,
+   "cap": 200,
+   "x": 540,
+   "to": [
+    "l7",
+    "ấm"
+   ],
+   "offset": 0.1,
+   "keep": true
+  },
+  {
+   "on": [
+    "l8",
+    "hàng_rào"
+   ],
+   "text": "HÀNG RÀO",
+   "base": 850,
+   "cap": 230,
+   "x": 540,
+   "to": [
+    "l9",
+    "lọt"
+   ],
+   "offset": 0
+  },
+  {
+   "on": [
+    "l9",
+    "ít_hẳn"
+   ],
+   "text": "ÍT HẲN",
+   "base": 850,
+   "cap": 240,
+   "x": 540,
+   "to": [
+    "l10",
+    "không_nóng"
+   ],
+   "offset": 0,
+   "keep": true
+  },
+  {
+   "on": [
+    "l12",
+    "gốm"
+   ],
+   "text": "GỐM",
+   "base": 850,
+   "cap": 265,
+   "x": 540,
+   "to": [
+    "l13",
+    0
+   ],
+   "offset": 0,
+   "keep": true
+  },
+  {
+   "on": [
+    "l13",
+    "không_phải"
+   ],
+   "text": "KHÔNG PHẢI",
+   "base": 850,
+   "cap": 190,
+   "x": 540,
+   "to": [
+    "l14",
+    0
+   ],
+   "offset": 0,
+   "keep": true
+  },
+  {
+   "on": [
+    "l14",
+    "một_mét"
+   ],
+   "text": "1 MÉT",
+   "base": 1195,
+   "cap": 270,
+   "x": 450,
+   "to": [
+    "l14",
+    "Đi_ngủ"
+   ],
+   "offset": 0.05
+  },
+  {
+   "on": [
+    "l14",
+    "phải_tắt"
+   ],
+   "text": "PHẢI TẮT",
+   "base": 850,
+   "cap": 235,
+   "x": 540,
+   "to": [
+    "l15",
+    0
+   ],
+   "offset": 0.15
+  }
+ ],
+ "giants_clearance": [
+  "Measured in the giant font: with marks the words reach up to 1.40 x cap above the base (ÍT HẲN), HẠT goes 0.23 x cap below it. All tops stay at px y 499 or lower, under the caption band.",
+  "Room scenes: heater top at px y 842-846, wall rail at 922. The words stand just behind the heater; Pip's hands end near 1190.",
+  "Grain scenes: far edge at 961, fences at full height reach 843. HẠT: dot ends at about 912, above the bed. Overshoot of the fences (1.12) may cover at most 25 px of the feet of HÀNG RÀO.",
+  "1 MÉT stands on the wall rail (px y 1200) in CAM-WIDE, x 118-782. The quilt starts at px x 895. The camera must have arrived and the bed must be at x 19 on the word. Pip stands in front of the T at most: keep Pip right of px x 700.",
+  "Not used on purpose: BẤM, CHỐNG CHÁY, NÓNG, CÔNG TẮC: alone they say the opposite of their line."
+ ],
+ "animators": {
+  "A": "s1, s2, s9. Owns HOME, HEATER-FRONT, HEATER-OPEN, PIP-PRESS.",
+  "B": "s3, s4, s5. Owns SCREEN, MACRO, BED-FULL, the lens travel, R4, R5.",
+  "C": "s6, s7, s8. Owns CAM-WIDE and the bed push. s7 uses B's lens travel backwards, s9 uses it for the bubble.",
+  "shared": "The scene that ENDS at a join owns the pose there; the next scene copies it. If a prop is wrong, tell the modeler."
+ },
+ "modelers": [
+  "M1: heater, cord (check both turns, 0.5 and 1.0, and glass on #202020)",
+  "M2: grains, lens (first test: fence 0.06 / 1, block 1, at 300 px tall: is it a fence, are the gaps visible?)",
+  "M3: room, bedside (check in CAM-WIDE)"
+ ],
+ "notes": [
+  "Fences, electrons as balls and grain size are a picture (c5): label on screen whenever the grains are the stage. The short bubble in s9 repeats a known picture and has no label.",
+  "Cold state has a very low kerb, not nothing (c6). Current falls, never to zero (c7): passers, gauge 0.25 or more.",
+  "s2/s3: the slab goes back to grey so that we can tell the story from the cold start. It is a step back in time, as in the voice 'Lúc còn nguội'.",
+  "s7: one swing that dies out (c8). In steady use it settles; do not let it pulse on.",
+  "c10: button AND thermostat dial stay visible on the heater, also in glass mode, and the label speaks only of this holding back. Never cross out the button itself for long: the cross goes through the dashed ring only and is gone in 0.3 s.",
+  "s8: the quilt is stopped at the side of the frame, then everything is shown at true scale: heater 30 cm, gap 1 m. No burning, no covering. 1 m is a minimum: 'ít nhất' stays in the caption.",
+  "s9: off at night and when leaving; on again in the morning with Pip next to it (c14), said by the label.",
+  "The gauge is our clip-on picture of 'how much current', no figures. It is not part of the heater.",
+  "Steps in the curve that we skip: resistance falls a little before it rises (research, counter). We never say or show 'the hotter, the less' from the start.",
+  "Stage ideas used: a stage that stays, change in place (glass), the lens that becomes the stage. No audience row (microwave reel has it), so the three small Pips of the script's picture notes are left out.",
+  "Differs from the script's picture notes: curtain and quilt are shown at true distance in a wide view; fences also get a gap so that 'lọt' can be seen."
+ ]
+}

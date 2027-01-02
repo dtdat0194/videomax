@@ -1,0 +1,56 @@
+{
+ "caption": "Không ai bấm gì, sao quạt sưởi gốm lại tự ghìm?\n\nVì miếng gốm bên trong, loại gốm PTC, nóng tới một mức thì tự cản bớt điện. Điện giảm đi nhiều nhưng không về 0, nên quạt vẫn ấm mà miếng gốm không nóng thêm nữa.\n\nNói vậy không có nghĩa là quạt không có bộ chỉnh nhiệt. Máy vẫn có thể có thêm bộ này, còn miếng gốm chỉ tự ghìm phần của nó. Cũng không phải quạt sưởi gốm nào cũng chắc chắn dùng loại này, bạn xem thông số máy nhé.\n\n⚠️ Tự ghìm KHÔNG có nghĩa là chống cháy. Đã có quạt sưởi gốm bị thu hồi vì quá nóng, có thể gây cháy.\n• Để cách rèm, chăn màn ít nhất 1 mét.\n• Đừng bao giờ phủ đồ lên quạt.\n• Đi ngủ hay ra ngoài là phải tắt.\n\nHàng rào trong video chỉ là hình minh hoạ, không đúng tỉ lệ.\n\nNguồn: Murata; TDK; Holsgrove và cộng sự, APL Materials, 2017; AutomationDirect; Uỷ ban An toàn Sản phẩm Tiêu dùng Mỹ (CPSC); Báo Hà Tĩnh.\n\nGửi cho người hay bật quạt sưởi lúc đi ngủ nhé.\n\n#quatsuoi #antoandien #muadong #khoahoc #khampha",
+ "cover_time": 1.8,
+ "cover_text": "GHÌM",
+ "alt_text": "Một chiếc quạt sưởi gốm màu trắng đang bật trên sàn gỗ xanh, lưới phía trước sáng màu cam. Cạnh dây điện có đồng hồ đo, kim đang chỉ mức thấp. Linh vật nhỏ màu vàng đứng bên trái, dang hai tay, không chạm vào nút bấm. Phía trên là chữ lớn GHÌM.",
+ "hashtags": [
+  "#quatsuoi",
+  "#antoandien",
+  "#muadong",
+  "#khoahoc",
+  "#khampha"
+ ],
+ "sources": [
+  {
+   "name": "Murata, PTC thermistor basics",
+   "url": "https://www.murata.com/en-us/products/thermistor/library/basic/ptc"
+  },
+  {
+   "name": "TDK Electronics, PTC thermistors",
+   "url": "https://www.tdk-electronics.tdk.com/download/141178/22abc1c70cb555978705dd4188584463/ptc-thermistors-pp.pdf"
+  },
+  {
+   "name": "Holsgrove et al., APL Materials, 2017",
+   "url": "https://eprints.whiterose.ac.uk/125445/1/1.4989396.pdf"
+  },
+  {
+   "name": "AutomationDirect, PTC fan heaters (with thermostat)",
+   "url": "https://cdn.automationdirect.com/static/specs/pfht_fan_heaters.pdf"
+  },
+  {
+   "name": "CPSC, portable heater safety",
+   "url": "https://www.cpsc.gov/s3fs-public/Portable_Electric_Heater_Safety_CPSC_Neighborhood_Safety_Network.pdf"
+  },
+  {
+   "name": "CPSC, ceramic heater recall, 2019",
+   "url": "https://www.cpsc.gov/Recalls/2019/Amazon-Recalls-AmazonBasics-Ceramic-Space-Heaters-Due-to-Fire-and-Burn-Hazards-Recall-Alert"
+  },
+  {
+   "name": "Báo Hà Tĩnh",
+   "url": "https://baohatinh.vn/canh-bao-nguy-co-chay-no-khi-su-dung-thiet-bi-suoi-am-post299864.html"
+  },
+  {
+   "name": "GEICO space heater safety tips (never cover it)",
+   "url": "https://www.geico.com/living/space-heater-safety-tips/"
+  }
+ ],
+ "ai_label": true,
+ "checks_before_posting": [
+  "The thermostat line rests on one cabinet fan heater data sheet, not on a room heater. Check the manual of a home model.",
+  "Listen to the whole reel on a phone, especially 'PTC' and 'ghìm' (nobody in the studio can hear).",
+  "Turn on Instagram's AI label (the voice is synthetic).",
+  "A Vietnamese speaker reads the caption and script and listens once.",
+  "Watch the full video once at normal speed after the re-render (the publisher looked only at frames from the first 3 seconds).",
+  "Set the cover at 1.8 s and check the 3:4 grid preview."
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "file": "videos/quat-suoi-gom-tu-ham/out/quat-suoi-gom-tu-ham.mp4",
+ "results": [
+  {
+   "id": "size",
+   "ok": true,
+   "value": "1080x1920",
+   "want": "9:16"
+  },
+  {
+   "id": "fps",
+   "ok": true,
+   "value": "30/1",
+   "want": "30/1"
+  },
+  {
+   "id": "audio",
+   "ok": true,
+   "value": "aac",
+   "want": "present"
+  },
+  {
+   "id": "length",
+   "ok": true,
+   "value": "36.10",
+   "want": "36.12"
+  },
+  {
+   "id": "loudness",
+   "ok": true,
+   "value": -14,
+   "want": "-14 ±1 LUFS"
+  },
+  {
+   "id": "peak",
+   "ok": true,
+   "value": -4.4,
+   "want": "≤ -1 dBTP"
+  },
+  {
+   "id": "pace",
+   "ok": true,
+   "value": 227,
+   "want": "215-310 words/min"
+  },
+  {
+   "id": "speech starts",
+   "ok": true,
+   "value": 0.045,
+   "want": "< 0.15 s"
+  },
+  {
+   "id": "longest pause",
+   "ok": true,
+   "value": "0.36",
+   "want": "≤ 0.6 s"
+  },
+  {
+   "id": "key words shown",
+   "ok": true,
+   "value": "41%",
+   "want": "30-62%"
+  },
+  {
+   "id": "longest still picture",
+   "ok": true,
+   "value": "0.0 s ending 0",
+   "want": "≤ 0.6 s"
+  },
+  {
+   "id": "empty stage",
+   "ok": true,
+   "value": [],
+   "want": "never"
+  },
+  {
+   "id": "below y=1600",
+   "ok": true,
+   "value": "1 of 361 samples 24.8",
+   "want": "< 20% of samples"
+  },
+  {
+   "id": "scene length",
+   "ok": true,
+   "value": "3.4 5.2 4.8 3.3 2.9 3.5 4.3 4.0 4.6",
+   "want": "≤ 6 s each"
+  }
+ ]
+}
