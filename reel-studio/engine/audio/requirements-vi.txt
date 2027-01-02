@@ -1,2 +1,2 @@
 # Vietnamese narration, on top of requirements.txt
-vieneu
+vieneu==3.9.2

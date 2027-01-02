@@ -4,7 +4,7 @@
 python voice.py --script script.json --out dir [--provider kokoro|vieneu|piper-vi|elevenlabs] [--voice V] [--speed S]
 Default provider: vieneu when the script says "lang": "vi", else kokoro.
 """
-import argparse, base64, hashlib, json, os, re, subprocess, sys
+import argparse, base64, hashlib, json, os, re, subprocess, sys, zlib
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -171,23 +171,31 @@ class ElevenLabs:
 
 class Vietnamese:
     """Base for engines that return sound only: word times come from a Vietnamese recogniser, matched to the known text."""
-    LAG = 0.0
+    takes, heard = 1, {}
 
     def __init__(self):
         from vietnamese import recogniser
         self.rec = recogniser()
 
     def line(self, say_words, line, prev, nxt, voice, speed):
-        from vietnamese import word_times
-        audio, sr = self.say(" ".join(say_words), voice, speed)
-        if self.stretch and speed != 1:
-            audio = tempo(audio, sr, speed)
-        return audio, sr, word_times(self.rec, say_words, audio, sr)
+        from vietnamese import misheard, word_times
+        best = None
+        for take in range(self.takes):  # sampling differs per take: keep the one the recogniser understands best, tones included
+            np.random.seed(zlib.crc32(f"{voice}|{say_words}|{take}".encode()))  # same words, same recording
+            audio, sr = self.say(" ".join(say_words), voice, speed)
+            if self.stretch and speed != 1:
+                audio = tempo(audio, sr, speed)
+            bad = misheard(self.rec, say_words, audio, sr, self.heard)
+            if best is None or bad < best[0]:
+                best = bad, audio
+            if not bad:
+                break
+        return best[1], sr, word_times(self.rec, say_words, best[1], sr)
 
 
 class VieNeu(Vietnamese):
     """VieNeu-TTS v3 Turbo (Apache 2.0, 48 kHz, 25 built-in voices). `pip install -r requirements-vi.txt`; weights download once."""
-    default_voice, stretch = "Phạm Tuyên", True
+    default_voice, stretch, takes = "Trúc Ly", True, 5
 
     def __init__(self):
         super().__init__()
@@ -286,6 +294,7 @@ def render(script, out, provider=None):
     eng, lines = PROVIDERS[provider](), [l for l in script["lines"] if l["text"].strip()]
     if not lines:
         sys.exit("script has no lines")
+    eng.heard = script.get("heard", {})
     voice, say = script.get("voice") or eng.default_voice, script.get("say", {})
     parts, words, t = [], [], 0.0
     for i, l in enumerate(lines):

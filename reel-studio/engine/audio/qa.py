@@ -24,7 +24,13 @@ def norm(w):
 
 
 def norm_vi(w):
-    return re.sub(r"[\W_]", " ", w.lower()).split()
+    """Syllables, with the consonants that northern speech merges written one way: chống and trống sound the same. Tones stay."""
+    return [re.sub(r"^(tr|s|gi(?=\w)|r)", lambda m: {"tr": "ch", "s": "x"}.get(m[0], "d"), x) for x in re.sub(r"[\W_]", " ", w.lower()).split()]
+
+
+def respell(heard, table):
+    """`heard` in the script: {"oxyt": "ô xít"}, recogniser spellings of a word that was said correctly."""
+    return [(table.get(w, w), t) for w, t in heard]
 
 
 def edit(a, b):
@@ -113,7 +119,7 @@ if __name__ == "__main__":
     args = a.dir / "voice.wav", json.loads((a.dir / "words.json").read_text())
     if sc.get("lang") == "vi":
         import vietnamese as vi
-        r = check(*args, vi.recogniser(), sc.get("say"), norm_vi, vi.words)
+        r = check(*args, vi.recogniser(), sc.get("say"), norm_vi, lambda *x: respell(vi.words(*x), sc.get("heard", {})))
     else:
         r = check(*args, parakeet(), sc.get("say"))
     r.pop("_on")

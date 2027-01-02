@@ -37,6 +37,11 @@ def bare(w):
     return "".join(c for c in unicodedata.normalize("NFD", w.lower().replace("đ", "d")) if c.isalnum())
 
 
+def misheard(rec, units, audio, sr, table):
+    from qa import edit, norm_vi, respell
+    return edit(norm_vi(" ".join(units)), norm_vi(" ".join(w for w, _ in respell(words(rec, audio, sr), table))))[0]
+
+
 def word_times(rec, units, audio, sr):
     """(start, end) of each caption unit. Syllables the recogniser confirms are anchors; the others are spread evenly
     between them, which is fair because Vietnamese syllables are close to equal in length."""
@@ -60,8 +65,8 @@ def word_times(rec, units, audio, sr):
     loud = np.flatnonzero(db > db.max() - 35)
     at[0], at[n] = loud[0] / 100, (loud[-1] + 1) / 100
     known, prev = [0], at[0]
-    for k in sorted(at)[1:]:  # drop anchors that would squeeze the syllables before them
-        if at[k] - prev >= 0.05 * (k - known[-1]) or k == n:
+    for k in sorted(at)[1:]:  # drop anchors that would squeeze the syllables before or after them
+        if k == n or at[k] - prev >= 0.05 * (k - known[-1]) and at[n] - at[k] >= 0.12 * (n - k):  # it stamps a clipped last syllable at its end
             known.append(k)
             prev = at[k]
     start = np.interp(range(n + 1), known, [at[k] for k in known])

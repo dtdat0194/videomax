@@ -20,7 +20,7 @@ Vietnamese reels (`"lang":"vi"`, the default here): `knowledge/vietnamese.md` re
 - Spoken call to action only when there is something real to send. Otherwise end on a line people can repeat.
 
 ```json
-{ "style":"midnight", "lang":"vi", "voice":"Phạm Tuyên", "speed":1.0, "say":{}, "hooks":[{"text":"","pattern":"","score":0}],
+{ "style":"midnight", "lang":"vi", "voice":"Trúc Ly", "speed":1.0, "say":{}, "hooks":[{"text":"","pattern":"","score":0}],
   "lines":[{"id":"l1","text":"","picture":"what moves, on which word","claims":["c1"],"pause_after":0.15,"speed":1.12}],
   "emph":{"l1":["thud"]} }
 ```
