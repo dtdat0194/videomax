@@ -1,0 +1,218 @@
+[
+ {
+  "topic": "Used AA battery bounces",
+  "fact": "Bounciness climbs, then levels off near half charge",
+  "score": {
+   "F": 5,
+   "C": 5,
+   "M": 4,
+   "S": 5,
+   "V": 4,
+   "N": 4,
+   "B": 5,
+   "total": 93
+  },
+  "status": "chosen",
+  "lead": "https://www.physics.rutgers.edu/~croft/papers/206a-Bhadra-bounce-bat2015.pdf",
+  "geometry": "Cylinders, particles",
+  "note": "Chosen: videos/battery-bounce"
+ },
+ {
+  "topic": "Foil has two faces",
+  "fact": "Two sheets are rolled together; touching faces turn dull",
+  "score": {
+   "F": 5,
+   "C": 4,
+   "M": 5,
+   "S": 4,
+   "V": 5,
+   "N": 3,
+   "B": 5,
+   "total": 89
+  },
+  "status": "queued",
+  "lead": "https://alustory.international-aluminium.org//wp-content/uploads/2022/03/FS6_Foil_3.pdf",
+  "geometry": "Cylinders, planes",
+  "note": "From research/02 section 4; not re-checked"
+ },
+ {
+  "topic": "Microwave door holes",
+  "fact": "Holes about 1 mm; the wave is about 12 cm",
+  "score": {
+   "F": 5,
+   "C": 5,
+   "M": 4,
+   "S": 3,
+   "V": 5,
+   "N": 3,
+   "B": 5,
+   "total": 87
+  },
+  "status": "queued",
+  "lead": "https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html",
+  "geometry": "Box, perforated plane, sine tubes",
+  "note": "From research/02 section 4; not re-checked"
+ },
+ {
+  "topic": "Safety match",
+  "fact": "Red phosphorus is in the striker, not the head",
+  "score": {
+   "F": 4,
+   "C": 5,
+   "M": 4,
+   "S": 4,
+   "V": 5,
+   "N": 3,
+   "B": 5,
+   "total": 86
+  },
+  "status": "queued",
+  "lead": "https://chem.washington.edu/lecture-demos/match-head-reaction",
+  "geometry": "Boxes, sphere; fire-safety review",
+  "note": "From research/02 section 4; not re-checked"
+ },
+ {
+  "topic": "Falling spring toy",
+  "fact": "Bottom stays still until the collapse reaches it",
+  "score": {
+   "F": 4,
+   "C": 5,
+   "M": 5,
+   "S": 4,
+   "V": 5,
+   "N": 2,
+   "B": 4,
+   "total": 85
+  },
+  "status": "queued",
+  "lead": "https://www.physics.sydney.edu.au/~wheat/slinky/",
+  "geometry": "Helix tube",
+  "note": "From research/02 section 4; not re-checked"
+ },
+ {
+  "topic": "Six 2x4 bricks",
+  "fact": "915,103,765 configurations",
+  "score": {
+   "F": 4,
+   "C": 4,
+   "M": 4,
+   "S": 4,
+   "V": 5,
+   "N": 3,
+   "B": 5,
+   "total": 82
+  },
+  "status": "queued",
+  "lead": "https://web.math.ku.dk/~eilers/lego.html",
+  "geometry": "Boxes, cylinders; avoid the brand",
+  "note": "From research/02 section 4; not re-checked"
+ },
+ {
+  "topic": "Coffee stain ring",
+  "fact": "Pinned edge pulls liquid and grains outward",
+  "score": {
+   "F": 5,
+   "C": 3,
+   "M": 5,
+   "S": 3,
+   "V": 5,
+   "N": 3,
+   "B": 4,
+   "total": 80
+  },
+  "status": "queued",
+  "lead": "https://chronicle.uchicago.edu/971023/coffee.shtml",
+  "geometry": "Flat dome, particles",
+  "note": "From research/02 section 4; not re-checked"
+ },
+ {
+  "topic": "Sticky tape X-rays",
+  "fact": "Peeling emits X-rays, only in vacuum",
+  "score": {
+   "F": 5,
+   "C": 5,
+   "M": 3,
+   "S": 2,
+   "V": 5,
+   "N": 3,
+   "B": 4,
+   "total": 79
+  },
+  "status": "hold",
+  "lead": "https://www.npr.org/2008/10/25/96139621/sticky-tape-gives-off-x-rays",
+  "geometry": "Torus roll, ribbon",
+  "note": "Fact depends on a vacuum: kill unless the hook says so"
+ },
+ {
+  "topic": "Bubble wrap",
+  "fact": "Began as a 1957 textured-wallpaper attempt",
+  "score": {
+   "F": 5,
+   "C": 4,
+   "M": 2,
+   "S": 4,
+   "V": 5,
+   "N": 2,
+   "B": 5,
+   "total": 78
+  },
+  "status": "hold",
+  "lead": "https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/",
+  "geometry": "Plane, hemispheres",
+  "note": "Fails M >= 3"
+ },
+ {
+  "topic": "Golf ball dimples",
+  "fact": "A smooth ball travels about half as far",
+  "score": {
+   "F": 4,
+   "C": 5,
+   "M": 4,
+   "S": 3,
+   "V": 5,
+   "N": 1,
+   "B": 4,
+   "total": 77
+  },
+  "status": "hold",
+  "lead": "https://www.scientificamerican.com/article/how-do-dimples-in-golf-ba/",
+  "geometry": "Sphere, streamlines",
+  "note": "From research/02 section 4; not re-checked"
+ },
+ {
+  "topic": "Coin ridges",
+  "fact": "118 on a dime, 119 on a quarter; reason still needs sourcing",
+  "score": {
+   "F": 5,
+   "C": 3,
+   "M": 3,
+   "S": 4,
+   "V": 4,
+   "N": 2,
+   "B": 5,
+   "total": 75
+  },
+  "status": "hold",
+  "lead": "https://www.usmint.gov/learn/coin-and-medal-programs/coin-specifications",
+  "geometry": "Knurled cylinder",
+  "note": "From research/02 section 4; not re-checked"
+ },
+ {
+  "topic": "Hourglass",
+  "fact": "Sand flow barely depends on fill height (lead only, not read)",
+  "score": {
+   "F": 3,
+   "C": 4,
+   "M": 4,
+   "S": 3,
+   "V": 3,
+   "N": 4,
+   "B": 5,
+   "total": 73
+  },
+  "status": "hold",
+  "lead": "https://arxiv.org/pdf/1005.2884",
+  "geometry": "Lathe, particles",
+  "note": "Fails V >= 4"
+ }
+]

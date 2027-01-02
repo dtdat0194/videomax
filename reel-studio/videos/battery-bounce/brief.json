@@ -1,0 +1,45 @@
+{
+ "slug": "battery-bounce",
+ "topic": "Why does a used battery bounce?",
+ "language": "en",
+ "style": "midnight",
+ "target_seconds": 36,
+ "platform": "instagram-reels",
+ "object": "alkaline AA battery",
+ "contradiction": "A fresh battery thuds, but a used one bounces.",
+ "answer": "Zinc oxide links the gel's grains, so it stops soaking up hits.",
+ "score": {
+  "F": 5,
+  "C": 5,
+  "M": 4,
+  "S": 5,
+  "V": 4,
+  "N": 4,
+  "B": 5,
+  "total": 93
+ },
+ "why_now": "Evergreen. Testable at home with two AAs, so sendable. Chosen by the producer.",
+ "leads": [
+  "https://www.physics.rutgers.edu/~croft/papers/206a-Bhadra-bounce-bat2015.pdf",
+  "https://www.princeton.edu/news/2015/03/30/battery-bounce-test-often-bounces-target",
+  "https://www.scientificamerican.com/article/bounce-a-battery-to-learn-if-it-is-still-good-really-video/",
+  "https://micro.magnet.fsu.edu/electromag/electricity/batteries/alkaline.html",
+  "https://energizer.com/wp-content/uploads/2024/05/alkaline_appman.pdf"
+ ],
+ "geometry": [
+  "cylinder (can, cathode ring, separator, gel core)",
+  "lathed positive button and negative cap",
+  "brass pin",
+  "grain particles",
+  "short ZnO links",
+  "bulb",
+  "charge gauge",
+  "table plane"
+ ],
+ "risks": [
+  "The bounce result comes from one study (paper, press release and articles are one source). Owner should film the drop test with fresh and used alkaline AAs before release.",
+  "Alkaline only: say or show \"alkaline\". Do not drop lithium cells. Never show opening a real battery as something to try.",
+  "Bounce means not fresh, never dead.",
+  "Brand, drop height, angle and surface change the result."
+ ]
+}

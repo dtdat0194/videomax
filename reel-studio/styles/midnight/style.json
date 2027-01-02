@@ -1,0 +1,17 @@
+{
+  "name": "midnight",
+  "canvas": { "w": 1080, "h": 1920, "fps": 30 },
+  "bg": "#202020",
+  "safe": { "subjectTop": 480, "subjectBottom": 1510, "captionTop": 318, "captionBottom": 485 },
+  "fonts": { "sans": "fonts/sans.woff2", "mono": "fonts/mono.woff2", "giant": "fonts/giant.woff2" },
+  "palette": {
+    "accent": "#FFC233", "blue": "#3F7FD7", "red": "#FF5A4F", "green": "#35C57A",
+    "white": "#FCFAF8", "grey": "#808080", "copper": "#D98A4E", "steel": "#C9CDD2", "zinc": "#9FB0C3", "ink": "#16171A"
+  },
+  "caption": {
+    "size": 72, "y": 360, "pitch": 82, "maxWidth": 640, "maxWords": 5,
+    "active": "#FFFFFF", "spoken": "#808080", "activeWeight": 700, "spokenWeight": 340,
+    "inSec": 0.09, "outSec": 0.08,
+    "box": { "color": "#3F7FD7", "fill": 0.18, "pad": 12, "h": 82, "stroke": 3, "handle": 11, "buildSec": 0.2 }
+  }
+}

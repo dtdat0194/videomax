@@ -1,0 +1,1019 @@
+{
+ "hero": "One AA alkaline cell. Its drop opens the reel, its round inside is the stage of the middle, its bounce is the payoff.",
+ "tail": 0.5,
+ "rules": [
+  "Fresh left, used right, same slab, same height, every time.",
+  "Times are word cues plus 'offset' in seconds; seconds quoted in text are durations.",
+  "One scene owns each frame (pre/post 0). Joins are same-pose joins, so first and last frame must match the named pose to 0.02 units.",
+  "Names in capitals are defined in poses and moves."
+ ],
+ "poses": {
+  "units": "100 px = 1 unit, frame centre = 0,0, y up. Camera is the default (zoom 1, no tilt, no offset) at EVERY scene edge. Idle drift must also be 0 at every edge.",
+  "SLAB": "slab origin (top centre) at (0,-4.6,0), always. Nothing else is ever a floor in the outside world.",
+  "cell sizes": "scale 1 = 5.0 tall, radius 0.718. Origin = centre of the flat end. Always button up, label facing camera (rotation 0).",
+  "REST-L / REST-R": "cell standing on the slab: position (-2,-4.6,0) / (2,-4.6,0), scale 1, rotation 0. Fresh is ALWAYS left, used ALWAYS right.",
+  "HELD-L / HELD-R": "same x, position y = -0.6 (4.0 above the slab, cell top at y 4.4).",
+  "SEAT": "slab control seat = height of the small seat above the slab, x=0. Pip stands on it: feet at (0, -4.6+seat, 0), s=1. Top seat = 5.5 (feet y 0.9).",
+  "GRIP": "Pip arm value 0.5 = hand touches the side of a cell at x=+-2. While gripping, seat = (cell base y + 4.6) + 1.5. So held = seat 5.5, resting = seat 1.5. Lifting a cell = the seat rises with Pip and the cell together. Letting go = arm 0.5 to 0.72 in 0.08 s.",
+  "CORE-FACE": "core at (0,-0.5,0), scale 1, rotation.x 0 (face-on, radius 4.4), lens 0, necks 0, outer 1, dent 0. No cell, slab or gauge visible.",
+  "ARENA": "core at (0,-0.5,0), scale 1, rotation.x = -42 deg (a round floor seen from above). Put Pip on it with core.localToWorld(u,v,0.2).",
+  "PIP-AIR": "Pip in mid jump: feet (0,2.6,1.5), s=0.7, rot 0, lean 0, squash 0, turn 0, armL=armR=0.8, eyes wide.",
+  "PIP-TOP": "Pip on seat 5.5, s=1, rot/lean/squash/turn/sway 0, armL=armR=0.12, eyes open.",
+  "PIP-HOLD": "PIP-TOP with armL=armR=0.5.",
+  "ROW": "s8 exit = s9 enter. Three cells at scale 0.8, see 0, rotation 0: full x -3, half x 0, empty x 3; base y = -4.43, -3.45, -3.21 (rebound of a 3.2 drop: 5, 36, 44%). Gauges scale 0.42 at (x,-5.06,2.55), levels 1, 0.5, 0. Seat 0, tags 0, marks 0. Pip s 0.7 on the half cell: feet (0,0.55,0), arms 0.12, eyes open. Exported as ROW from scenes/s8.js."
+ },
+ "moves": {
+  "DROP": "Every real-speed drop: bounceHeight(t, hit-0.258, 4.0, rest, 120), y = -4.6 + result. Fresh rest=[0.23,0.23] (hop 0.21 = 5%). Used rest=[0.66,0.66,0.66] (hops 1.74 = 44%, 0.76, 0.33; still again 0.72 s after the hit). 'hit' is the contact time. Cell squash at contact max 3%, 0.1 s. Slab dips 0.06, 0.15 s. The fall is slowed for readability but identical for both cells.",
+  "DIVE(k)": "Given by the modeler as core.dive(cell, k, {x,y}, world), so all scenes match. k 0 = outside, 1 = CORE-FACE. {x,y} = cell base position. Caller passes linear k; easing is inside. Scene must put slab, other cells, gauge and bag in one group `world` (Pip and the dived cell stay outside it).",
+  "PUSH": "slow-motion close view by camera only: zoom 1.7, tx = -1.06 (left cell) or +1.06 (right cell), ty = -1.75, ease inOut 0.4 s. Objects do not change scale. Back to default before the scene ends."
+ },
+ "props": [
+  {
+   "id": "cell",
+   "what": "HERO. AA alkaline cell, real proportions 50.5 x 14.5 mm. Teal printed wrap (#1FA6A0) with a warm-white band on the top quarter, invented brand 'OOMF' large, 'ALKALINE' clearly readable under it, small + near the button, - near the base; rolled steel rim, steel button (radius .27, top y 5.0, shoulder y 4.78), flat steel base, thin wrap seam, one small scuff. No copper/black, no real brand. Fresh and used use the same object: outside is ALWAYS identical.",
+   "parts": [
+    "wrap+can (upper and lower half, parted at y=2.35, seam invisible when closed)",
+    "dark MnO2 ring (hollow)",
+    "thin pale sleeve",
+    "zinc gel column with ~250 instanced grains",
+    "thin brass pin from the flat end up to y 4.0, not touching button or can",
+    "light ring for the hit"
+   ],
+   "controls": [
+    "see 0..1: wrap, can and dark ring turn to clear shell with bright edges; grains and pin visible. Keep a faint print so it is still the same cell",
+    "split 0..1: upper half rises 1.6 along its axis and shrinks to nothing (0-.5 rises, .5-1 shrinks); no tool, no sparks",
+    "ox 0..1: grains turn pale from the sleeve inward",
+    "stiff 0..1: 1 = grains joined by short necks, slip has no effect",
+    "slip 0..1: each grain moves sideways/past its neighbour by up to 0.09 with its own phase; strongest at the height of the wave",
+    "wave 0..1: height of the light ring, 0 flat end, 1 top",
+    "waveI 0..1: brightness of the ring; grains near it light up too",
+    "squash 0..1: 1 = 6% shorter, 3% wider, base fixed"
+   ],
+   "size_units": "5.0 tall, radius 0.718 at scale 1. Origin: centre of flat end. Must read at 300 px and hold up at 850 px tall."
+  },
+  {
+   "id": "core",
+   "what": "HERO INSIDE. (the 'grains' macro view) Round slice of the cell, face toward +z: teal wrap line and steel can (r 4.4-4.15), dark ring (to 3.05), thin pale sleeve (to 2.9), zinc gel disc (r 2.9), brass pin r 0.25 at the centre standing 0.5 proud, ~90 lumpy grey zinc grains in the gel. The same object is used whole (1x) and as a macro (5x), so grains need good close-up surface.",
+   "parts": [
+    "rings",
+    "gel disc, bluish, translucent, slightly domed",
+    "grains r .20-.25, pitch ~.58, gaps of about .1 between them, irregular. Five FIXED grains (local x, y, r): A(-1.92,-.52,.25) B(-1.34,-.60,.24) C(-.80,-.48,.22) D(-1.64,0,.23) E(-1.08,-.06,.24)",
+    "pale shell per grain: +8% radius, chalky #F1EEE6",
+    "necks: short waisted pale links between neighbours, about half as thick as a grain. Gaps stay open: porous network, not a plug"
+   ],
+   "controls": [
+    "grains 0..1: 0 = smooth gel, 1 = all grains risen to half out of the gel; pops spread outward from `from:[u,v]` with small overshoot",
+    "outer 0..1: 1 normal; 0 = can, dark ring and sleeve sink 0.5 and dim to 25%",
+    "sweep 0..1: a light ring travelling from r 4.4 to r 2.9 (0 and 1 = off)",
+    "dent {u,v,k}: soft hole r 0.9, depth 0.35*k, raised lip, k may go negative for the wobble",
+    "glow 0..1: gel lights from inside",
+    "ox 0..1: oxide front at r = 2.9 - 2.55*ox; grains outside the front have shells, soft step of 0.4",
+    "hero [ab,be,ed] 0..1: necks A-B, B-E, E-D one by one",
+    "necks 0..1: all necks, spreading out from grain A",
+    "jiggle 0..1 with time t passed in: unlinked grains shake up to 0.03; 0 when necks = 1",
+    "flex -1..1: whole disc bows 3% along z as one body",
+    "lens 0..1: only grains and necks within 1.0 of F=(-1.4,-.2) stay, the rest (rings, gel, pin, far grains) shrink or fade to nothing, so the macro is a round island on the dark stage",
+    "dive(cell,k,{x,y},world): see formula"
+   ],
+   "dive_formula": "s1 = clamp(k/.35); r = inOut(clamp((k-.25)/.75)); sc = 6.128^r; M = lerp((x,y+2.35,0), (0,-.5,0), r). cell.set split=s1; cell.rotation.x = r*90deg; cell.scale = sc; cell.position = M - R(cell)*(0,2.35*sc,0); core.position = M; core.rotation.x = (r-1)*90deg; core.scale = sc*.1632; core.visible = k>.02; cell.visible = k<.98; world.scale = sc; world.position = M - sc*(x,y+2.35,0). Keep the other cell controls unchanged. While split > 0 the lower half ends 0.1 below the cut plane so it does not flicker against the core.",
+   "size_units": "radius 4.4, 0.6 thick behind z=0. Origin: centre of the face."
+  },
+  {
+   "id": "slab",
+   "what": "The landing surface plus Pip's lift. Slim bench plate, dark grey (#3B3E45) with a light bevelled front edge that clearly separates from the #202020 stage, soft contact shadow under cells. A thin steel post with a small round seat rises from its centre.",
+   "parts": [
+    "plate 10 wide, 5 deep, 0.85 thick",
+    "post .16 wide + seat disc 1.1 wide, flush when down",
+    "tags on the front face: FRESH at x -2, USED at x +2, cap height about .3",
+    "two bright height marks: short thin bars at x -0.85 (left) and +0.85 (right), from x .35 to 1.2"
+   ],
+   "controls": [
+    "seat 0..5.5: height of the seat above the plate",
+    "tagL 0..1, tagR 0..1: tags light up (0 = invisible)",
+    "markL, markR: height above the plate in units, 0 = hidden",
+    "shadowL, shadowR: height of the cell at x -2 / +2 above the plate, shadow gets wider and weaker; null = no shadow",
+    "dip 0..1: plate moves 0.06 down"
+   ],
+   "size_units": "Origin: centre of the top face, at (0,-4.6,0) in every scene."
+  },
+  {
+   "id": "gauge",
+   "what": "Charge gauge: battery-shaped outline lying on its side, thick rounded white frame, nub right, one solid fill. No numbers.",
+   "parts": [
+    "frame",
+    "nub",
+    "fill"
+   ],
+   "controls": [
+    "level 0..1: fill from the left; green above .5, amber .2-.5, red below",
+    "pop 0..1: scale in with overshoot"
+   ],
+   "size_units": "3.4 x 1.7 x .3 at scale 1, origin centre. s5: rotated +90 deg (nub up). s8 and s9: scale .26 on the slab front."
+  },
+  {
+   "id": "beanbag",
+   "what": "Small cloth sack, warm red-brown, stitched side seam, tied neck.",
+   "parts": [
+    "sack",
+    "tie"
+   ],
+   "controls": [
+    "slump 0..1: 0 = hanging from the neck, 2.6 tall, 1.3 wide; 1 = collapsed heap 1.1 tall, 2.0 wide, no spring-back"
+   ],
+   "size_units": "Origin: bottom centre."
+  },
+  {
+   "id": "bin",
+   "what": "Round open waste bin, light grey, ribbed, rolled rim, dark inside. Front wall must hide what is lowered into it.",
+   "parts": [
+    "body",
+    "rim"
+   ],
+   "controls": [],
+   "size_units": "2.8 tall, rim 2.3 wide, base 1.8. Origin: bottom centre."
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "from": "start",
+   "to": [
+    "l3",
+    0
+   ],
+   "lines": [
+    "l1",
+    "l2"
+   ],
+   "props": [
+    "cell x2",
+    "slab"
+   ],
+   "enter": "HELD-L fresh, HELD-R used, both see 0. PIP-HOLD on seat 5.5. Tags FRESH and USED at 1. Marks 0. This is also the last frame of the reel.",
+   "action": [
+    {
+     "on": [
+      "l1",
+      0
+     ],
+     "do": "From t=0: cells and Pip sway together, +-1.5 deg, sine starting at 0. Not a frozen start"
+    },
+    {
+     "on": [
+      "l1",
+      "fresh"
+     ],
+     "do": "Pip turns and leans to the left cell, tag FRESH pulses; on 'battery' gives the cell one small shake"
+    },
+    {
+     "on": [
+      "l1",
+      "thud"
+     ],
+     "do": "DROP fresh, contact here. Dead stop, one 0.21 hop, stands. Slab dips. Height mark left shoots to 0.21 and stays. Pip (left arm open) squints"
+    },
+    {
+     "on": [
+      "l2",
+      "used"
+     ],
+     "do": "Pip swings its look and lean to the right cell, tag USED pulses"
+    },
+    {
+     "on": [
+      "l2",
+      "bounces"
+     ],
+     "do": "DROP used, contact here. Leaps 1.74, then 0.76, 0.33. Mark right is pushed up by the base to 1.74 and stays. On contact Pip is popped 0.5 off the seat, eyes wide, lands 0.35 s later, looks from the low mark to the high mark"
+    }
+   ],
+   "exit": "REST-L fresh, REST-R used, see 0. PIP-TOP, seat 5.5. Tags 1, markL 0.21, markR 1.74.",
+   "transition": "Same picture continues in s2.",
+   "mascot": "Holds both, drops one after the other, gets popped up",
+   "camera": "Locked. At the used contact only: 0.08 shake, gone in 0.2 s",
+   "labels": [
+    "FRESH",
+    "USED"
+   ],
+   "sound": [
+    "fresh contact: dull low thud, no ring",
+    "used contacts x4: brighter tick-tock, each quieter",
+    "small cloth pop for Pip"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s2",
+   "from": [
+    "l3",
+    0
+   ],
+   "to": [
+    "l5",
+    0
+   ],
+   "lines": [
+    "l3",
+    "l4"
+   ],
+   "props": [
+    "cell x2",
+    "slab",
+    "core"
+   ],
+   "enter": "Exactly s1 exit.",
+   "action": [
+    {
+     "on": [
+      "l3",
+      0
+     ],
+     "do": "Marks drop to 0, seat sinks to 0, cells slide to x -0.72 and +0.72 (0.25 s). Pip stays in the air"
+    },
+    {
+     "on": [
+      "l3",
+      "size"
+     ],
+     "do": "Cells touch, shoulder to shoulder. Pip lands with one foot on each top (feet (0,0.18), level): same height"
+    },
+    {
+     "on": [
+      "l3",
+      "shape"
+     ],
+     "do": "Cells slide into each other at x 0 and become ONE outline (hide the right one when x < .02). Pip steps up on the button, feet (0,0.4). Bright rim flash round the outline"
+    },
+    {
+     "on": [
+      "l3",
+      "changed"
+     ],
+     "do": "They shoot apart to x -2 and +2 (0.22 s). Pip drops between them to the slab, feet (0,-4.6), lands 0.28 s later with squash, looks left, right, shrugs. Tags go out"
+    },
+    {
+     "on": [
+      "l4",
+      "Shrink"
+     ],
+     "do": "Pip shrinks s 1 to 0.115 in two quick steps with a squeeze, at (-0.7,-4.6)"
+    },
+    {
+     "on": [
+      "l4",
+      "down"
+     ],
+     "do": "Left (fresh) cell: k of DIVE starts, upper half lifts off by itself. k 0 to .3 until 'step'"
+    },
+    {
+     "on": [
+      "l4",
+      "step"
+     ],
+     "do": "Tiny Pip leaps in an arc up and over the open half. From here Pip size = 0.115 x sc (sc of DIVE), path ends in PIP-AIR"
+    },
+    {
+     "on": [
+      "l4",
+      "inside"
+     ],
+     "do": "Main zoom: k .3 to 1, finished at this word's end (7.3 s). Rings and smooth gel fill the frame, Pip above them"
+    }
+   ],
+   "exit": "CORE-FACE, grains 0, ox 0, glow 0. PIP-AIR. World off frame.",
+   "transition": "Scale change: the cut cell tips toward us and its round inside becomes the stage.",
+   "mascot": "Levels the tops, falls between, shrinks, jumps in",
+   "camera": "Default all through. The zoom is done by DIVE, not the camera",
+   "labels": [
+    "FRESH",
+    "USED"
+   ],
+   "sound": [
+    "two clicks on size and shape",
+    "whoosh apart",
+    "descending chirp on Shrink",
+    "soft lid pop on down",
+    "long inward whoosh on inside"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s3",
+   "from": [
+    "l5",
+    0
+   ],
+   "to": [
+    "l6",
+    0
+   ],
+   "lines": [
+    "l5"
+   ],
+   "props": [
+    "core"
+   ],
+   "enter": "Exactly s2 exit.",
+   "action": [
+    {
+     "on": [
+      "l5",
+      0
+     ],
+     "do": "Core tips back to ARENA (0.35 s) while Pip falls"
+    },
+    {
+     "on": [
+      "l5",
+      "middle"
+     ],
+     "do": "Pip lands at local (0.9,-0.9), small ripple, looks round"
+    },
+    {
+     "on": [
+      "l5",
+      "alkaline"
+     ],
+     "do": "sweep 0 to 1 over 0.5 s: light runs from can to dark ring to sleeve, pointing to the middle. Pip turns with it"
+    },
+    {
+     "on": [
+      "l5",
+      "battery"
+     ],
+     "do": "outer 1 to 0: can, dark ring and sleeve sink and dim. Only gel and pin are left bright"
+    },
+    {
+     "on": [
+      "l5",
+      "thick"
+     ],
+     "do": "Pip crouches, jumps 1.6 up"
+    },
+    {
+     "on": [
+      "l5",
+      "gel"
+     ],
+     "do": "Pip lands at the same spot: dent k 1, slow heavy wobble (freq 2, decay 3), glow to 1. Pip sinks in to the knees, pulls one foot out with effort eyes"
+    },
+    {
+     "on": [
+      "l5",
+      "zinc"
+     ],
+     "do": "First 6 grains pop up round Pip, dent closes"
+    },
+    {
+     "on": [
+      "l5",
+      "grains"
+     ],
+     "do": "grains to 1, spreading from Pip in 0.3 s. One grain lifts Pip 0.3; Pip balances, rolls it with its feet"
+    },
+    {
+     "on": [
+      "l5",
+      "grains"
+     ],
+     "do": "Leave: core tips to face-on, outer back to 1, glow to 0, Pip jumps to PIP-AIR, all done at the scene end",
+     "offset": 0.5
+    }
+   ],
+   "exit": "CORE-FACE, grains 1, ox 0, glow 0. PIP-AIR.",
+   "transition": "Pull back: s4 runs DIVE backwards from this exact pose.",
+   "mascot": "Lands in the gel, gets stuck, is lifted by a grain",
+   "camera": "Default",
+   "labels": [
+    "Not to scale (34 px, grey, y -5.3)"
+   ],
+   "sound": [
+    "soft splat on middle",
+    "shimmer on sweep",
+    "thick gel gulp on gel",
+    "quick run of dry pops on grains"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s4",
+   "from": [
+    "l6",
+    0
+   ],
+   "to": [
+    "l8",
+    0
+   ],
+   "lines": [
+    "l6",
+    "l7"
+   ],
+   "props": [
+    "cell",
+    "core",
+    "slab",
+    "beanbag"
+   ],
+   "enter": "Exactly s3 exit (= DIVE k 1 with base (-2,-0.6)). In `world`: slab, and beanbag slump 0 with its bottom at (2,-0.6).",
+   "action": [
+    {
+     "on": [
+      "l6",
+      0
+     ],
+     "do": "DIVE k 1 to 0 in 0.45 s: fresh cell closes round the core, now HELD-L, see 0.85, ox 0, stiff 0. Pip flies from PIP-AIR to the seat (5.5), s .7 to 1, and grips: cell left, neck of the bag right. Tag FRESH on"
+    },
+    {
+     "on": [
+      "l6",
+      "lands"
+     ],
+     "do": "Pip looks at cell, then bag, lifts both a hair (0.15) as anticipation"
+    },
+    {
+     "on": [
+      "l6",
+      "beanbag"
+     ],
+     "do": "Both released together at -0.258, both contact here (bag falls the same path, no rebound). Bag slumps in 0.2 s, cell makes its 0.21 hop. Same dead stop, side by side"
+    },
+    {
+     "on": [
+      "l6",
+      "beanbag"
+     ],
+     "do": "PUSH left. Bag slides off right to x 7. Seat comes down to 1.5, Pip grips the cell, lifts it 0.6 (seat 2.1)",
+     "offset": 0.25
+    },
+    {
+     "on": [
+      "l7",
+      "grains"
+     ],
+     "do": "Slow motion: cell sinks back, touches the slab at +0.1. Light ring is born at the flat end: wave 0, waveI 1, squash 1 easing out"
+    },
+    {
+     "on": [
+      "l7",
+      "slide"
+     ],
+     "do": "Wave climbs 0.1 to 0.5 until 'soak'. slip 1: grains visibly roll past each other round it. Pip's body wobbles with them"
+    },
+    {
+     "on": [
+      "l7",
+      "soak"
+     ],
+     "do": "waveI 1 to 0 by the end of 'up', ring stops at 0.55 and NEVER reaches the top. Grains settle. Pip wipes its brow"
+    },
+    {
+     "on": [
+      "l7",
+      "the#2"
+     ],
+     "do": "Camera back to default, seat lifts Pip and cell to HELD-L, done at -0.28 before 'thud'"
+    },
+    {
+     "on": [
+      "l7",
+      "thud"
+     ],
+     "do": "Real speed: DROP fresh, contact here. Dead stop, 0.21 hop, markL to 0.21"
+    }
+   ],
+   "exit": "REST-L fresh, see 0.85, ox 0, stiff 0, slip 0, waveI 0. PIP-TOP, seat 5.5. tagL 1, tagR 0, markL 0.21, markR 0. Right half of the slab empty.",
+   "transition": "Same picture continues in s5.",
+   "mascot": "Drops cell and bag, watches from beside the cell, lifts it again",
+   "camera": "Default, PUSH left from 'beanbag'+.25 to 'the#2' (l7), default again 0.35 s later",
+   "labels": [
+    "FRESH"
+   ],
+   "sound": [
+    "reverse whoosh at start",
+    "cloth flop + thud together on beanbag",
+    "everything dull and slow in the push: low swell that dies on soak up",
+    "dry grain rustle on slide",
+    "thud = same sample as s1"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s5",
+   "from": [
+    "l8",
+    0
+   ],
+   "to": [
+    "l10",
+    0
+   ],
+   "lines": [
+    "l8",
+    "l9"
+   ],
+   "props": [
+    "cell",
+    "core",
+    "slab",
+    "gauge"
+   ],
+   "enter": "Exactly s4 exit.",
+   "action": [
+    {
+     "on": [
+      "l8",
+      0
+     ],
+     "do": "Gauge pops up on the slab at right: centre (2,-2.9), rotated 90 deg, level 1, green. markL and tag FRESH go out"
+    },
+    {
+     "on": [
+      "l8",
+      "drains"
+     ],
+     "do": "Level falls 1 to 0.25 in 0.55 s, green to amber. Seat sinks with it from 5.5 to 1.5, Pip droops, eyes shut. Inside the see-through cell ox starts at the sleeve (0 to 0.1)"
+    },
+    {
+     "on": [
+      "l8",
+      "zinc"
+     ],
+     "do": "DIVE k 0 to 1 in 0.75 s, base (-2,-4.6). Pip shrinks at once (0.15 s) and jumps in, same path idea as s2, ends in PIP-AIR"
+    },
+    {
+     "on": [
+      "l8",
+      "zinc#2"
+     ],
+     "do": "Core tips to ARENA, grains 1, outer 0.5. Pip lands at local (1.6,-0.8), eyes open"
+    },
+    {
+     "on": [
+      "l8",
+      "oxide"
+     ],
+     "do": "ox 0 to 0.15: only grains touching the sleeve snap into pale shells, going round the rim in 0.3 s. Pip jumps"
+    },
+    {
+     "on": [
+      "l9",
+      "starts"
+     ],
+     "do": "Pip runs to the rim at local (2.1,-1.2), bends to one pale grain, taps it. ox creeps to 0.22"
+    },
+    {
+     "on": [
+      "l9",
+      "edge"
+     ],
+     "do": "Whole outer ring pale and bright at once: ox 0.3, one flash round the rim. Pip starts back"
+    },
+    {
+     "on": [
+      "l9",
+      "works"
+     ],
+     "do": "ox 0.3 to 0.85 until the end of 'inward': the pale ring closes in and chases Pip, who runs to the middle"
+    },
+    {
+     "on": [
+      "l9",
+      "inward"
+     ],
+     "do": "Pip jumps onto the pin, feet at local (0,0,0.5), arms in, eyes wide. Pale front stops just short of it"
+    }
+   ],
+   "exit": "ARENA, grains 1, outer 0.5, ox 0.85, necks 0, lens 0. Pip s=0.7 on the pin, feet at core.localToWorld(0,0,0.5), armL=armR=0.3, eyes wide, turn 0.",
+   "transition": "Zoom in on the same object in s6.",
+   "mascot": "Sinks with the charge, touches the first pale grain, is chased to the pin",
+   "camera": "Default",
+   "labels": [
+    "Magnified, illustration (34 px, grey, y -5.3, from 'zinc#2')"
+   ],
+   "sound": [
+    "pop for the gauge",
+    "falling tone on drains",
+    "inward whoosh",
+    "frost crackle on oxide and edge, rising on inward"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s6",
+   "from": [
+    "l10",
+    0
+   ],
+   "to": [
+    "l12",
+    0
+   ],
+   "lines": [
+    "l10",
+    "l11"
+   ],
+   "props": [
+    "core",
+    "cell x2",
+    "slab"
+   ],
+   "enter": "Exactly s5 exit.",
+   "action": [
+    {
+     "on": [
+      "l10",
+      0
+     ],
+     "do": "Zoom 0.35 s: core scale 1 to 5 (log), rotation.x -42 to -35 deg, lens 0 to 1, ox to 1, position so that F stays centred: position = (0,-0.5,0) - R*(5*F). Pip jumps from the pin to grain A, s .7 to .85. MACRO pose: round island of big pale grains with clear gaps"
+    },
+    {
+     "on": [
+      "l10",
+      "tiny"
+     ],
+     "do": "Pip on A leans over the gap to B, one arm out, cannot reach"
+    },
+    {
+     "on": [
+      "l10",
+      "bridges"
+     ],
+     "do": "Neck A-B snaps across (0.12 s, overshoot). Pip startled, then walks over it to B"
+    },
+    {
+     "on": [
+      "l10",
+      "grain"
+     ],
+     "do": "Neck B-E snaps. Pip hops along it to E"
+    },
+    {
+     "on": [
+      "l10",
+      "grain#2"
+     ],
+     "do": "Neck E-D snaps. Pip lands on D"
+    },
+    {
+     "on": [
+      "l11",
+      "loose"
+     ],
+     "do": "Grains that are not linked shake (jiggle 1). Pip wobbles on D, arms out"
+    },
+    {
+     "on": [
+      "l11",
+      "lock"
+     ],
+     "do": "necks 0 to 1 in 0.25 s, spreading out from A. jiggle to 0 at once: everything stops dead together. Short pale flash"
+    },
+    {
+     "on": [
+      "l11",
+      "one"
+     ],
+     "do": "Whole island rocks 4 deg as ONE body, and back"
+    },
+    {
+     "on": [
+      "l11",
+      "block"
+     ],
+     "do": "Pip stamps on D: flex -1 then springs to +0.6, wobble freq 6. The block throws Pip up 1.5: first hint of the bounce"
+    },
+    {
+     "on": [
+      "l11",
+      "block"
+     ],
+     "do": "Whip back, 0.30 s after the word starts until the scene end: first half core to CORE-FACE (scale 1, lens 0), second half DIVE k 1 to 0 with base (2,-0.6). `world` holds slab and the fresh cell at REST-L. Pip, still in the air, lands on the seat and grips right",
+     "offset": 0.3
+    }
+   ],
+   "exit": "REST-L fresh, see 0. HELD-R used, see 0.85, ox 1, stiff 1. Pip on seat 5.5, s=1, armL 0.12, armR 0.5, eyes open. tagL 1, tagR 1, markL 0.21, markR 0.",
+   "transition": "One continuous pull-back from grain to battery, x30.",
+   "mascot": "Crosses the first bridges, is thrown up by the locked block",
+   "camera": "Default. Zoom is done with the core scale",
+   "labels": [
+    "Magnified, illustration (until 'block')"
+   ],
+   "sound": [
+    "zoom whoosh",
+    "one hard click per neck",
+    "rattle on loose, cut to silence on lock with one solid clack",
+    "hollow knock + spring on block",
+    "fast reverse whoosh"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s7",
+   "from": [
+    "l12",
+    0
+   ],
+   "to": [
+    "l15",
+    0
+   ],
+   "lines": [
+    "l12",
+    "l13",
+    "l14"
+   ],
+   "props": [
+    "cell x2",
+    "slab"
+   ],
+   "enter": "Exactly s6 exit.",
+   "action": [
+    {
+     "on": [
+      "l12",
+      0
+     ],
+     "do": "Pip lifts the used cell 0.15, looks at the viewer"
+    },
+    {
+     "on": [
+      "l12",
+      "drop"
+     ],
+     "do": "Pip lets go here. Contact 0.258 s later. AT CONTACT time stops: cell stays on the slab at squash 1, no rebound yet. PUSH right (0.4 s), seat down to 1.5"
+    },
+    {
+     "on": [
+      "l13",
+      0
+     ],
+     "do": "Slow motion: wave 0, waveI 1, same ring, same start as s4"
+    },
+    {
+     "on": [
+      "l13",
+      "block"
+     ],
+     "do": "Ring climbs through the pale linked core. slip 0: nothing slides, the column only flexes (squash 1 to -0.4)"
+    },
+    {
+     "on": [
+      "l13",
+      "less"
+     ],
+     "do": "Ring hits the top: wave 1, waveI still 0.85. Flash at the top. Pip, leaning in, eyes wide"
+    },
+    {
+     "on": [
+      "l13",
+      "more"
+     ],
+     "do": "Ring runs down again, wave 1 to 0, waveI 0.8"
+    },
+    {
+     "on": [
+      "l13",
+      "back"
+     ],
+     "do": "Ring reaches the flat end: bright flash between base and slab, the cell lifts 0.4 slowly, Pip grips it"
+    },
+    {
+     "on": [
+      "l13",
+      "back"
+     ],
+     "do": "Camera back to default, see 0.85 to 0, seat carries Pip and cell to HELD-R, done at -0.28 before 'bounce'",
+     "offset": 0.1
+    },
+    {
+     "on": [
+      "l14",
+      "bounce"
+     ],
+     "do": "Real speed: DROP used, contact here. Identical to the hook: 1.74, 0.76, 0.33. markR pushed to 1.74, next to markL 0.21. Pip popped up 0.25, happy"
+    }
+   ],
+   "exit": "REST-L fresh, REST-R used, both see 0. PIP-TOP, seat 5.5. tagL 1, tagR 1, markL 0.21, markR 1.74. (= s1 exit)",
+   "transition": "Same picture continues in s8.",
+   "mascot": "Lets go, watches the hit return, is popped up again",
+   "camera": "Default, PUSH right from contact to 'back'+.1, default 0.32 s later. On 'bounce' the hook's camera: bouncePush(S, t, hit, cam, 1) from scenes/s1.js",
+   "labels": [
+    "FRESH",
+    "USED"
+   ],
+   "sound": [
+    "contact cut off short",
+    "low swell that does NOT die: up, ping at the top, down",
+    "bounce = same samples as s1"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s8",
+   "from": [
+    "l15",
+    0
+   ],
+   "to": [
+    "l17",
+    0
+   ],
+   "lines": [
+    "l15",
+    "l16"
+   ],
+   "props": [
+    "cell x3",
+    "slab",
+    "bin",
+    "gauge x3"
+   ],
+   "enter": "Exactly s7 exit.",
+   "action": [
+    {
+     "on": [
+      "l15",
+      0
+     ],
+     "do": "Marks and tags go out. Seat drops to 1.5, Pip grips the used cell, rides up again to HELD-R by 'throw'"
+    },
+    {
+     "on": [
+      "l15",
+      "throw"
+     ],
+     "do": "Bin slides in from the right along the slab and stops under the cell, at (2,-4.6)"
+    },
+    {
+     "on": [
+      "l15",
+      "out"
+     ],
+     "do": "Cell, Pip and seat start down into the bin (GRIP rule)"
+    },
+    {
+     "on": [
+      "l15",
+      "yet"
+     ],
+     "do": "Hard stop with the base at y -2.5, just inside the rim. Pip holds on with effort eyes, all wobble 0.3 s. Nothing falls in"
+    },
+    {
+     "on": [
+      "l15",
+      "yet",
+      "e"
+     ],
+     "do": "Held cell pulled out, bin shoots off right, seat drops to 0. Each of three cells (scale 0.8) leaps to base 3.2 above the slab and falls from there: fresh = full at x -3, the saved one = half at x 0, a new one = empty at x 3. Gauges 1, 0.5, 0 pop under them. Pip s 0.7 arcs left"
+    },
+    {
+     "on": [
+      "l16",
+      "bounce"
+     ],
+     "do": "Contacts full, half, empty at -0.05, +0.05, +0.15. Each STOPS at the top of its first rebound: 0.17, 1.15, 1.39 (5, 36, 44%), held on an amber bar. Pip lands on the full cell at +0.06 and leaps, drawing the steep white line"
+    },
+    {
+     "on": [
+      "l16",
+      "levels"
+     ],
+     "do": "Pip lands on the half cell. Word 'half' appears on its bar. Until the end of 'off' Pip runs to the empty cell and draws the level part in amber; a dashed level guide runs from the half bar to the right edge"
+    },
+    {
+     "on": [
+      "l16",
+      "half"
+     ],
+     "do": "Pip leaps back and lands on the half cell here. Bar, gauge and 'half' pulse"
+    },
+    {
+     "on": [
+      "l16",
+      "charge"
+     ],
+     "do": "Pip points along the level part, a light runs along it. Chart holds until +0.46, then retracts"
+    }
+   ],
+   "exit": "ROW",
+   "transition": "Same three cells continue in s9.",
+   "mascot": "Nearly bins it, holds it back, climbs the one big step, runs the level part, stamps on half",
+   "camera": "Default; zoom 1.28, ty -0.9 from just before 'bounce' until the last 0.2 s",
+   "labels": [
+    "half"
+   ],
+   "sound": [
+    "bin scrape",
+    "rubber stop on yet",
+    "three contacts left to right: a thud, then two nearly equal knocks",
+    "quick steps on levels off",
+    "stamp + ping on half"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s9",
+   "from": [
+    "l17",
+    0
+   ],
+   "to": "end",
+   "lines": [
+    "l17"
+   ],
+   "props": [
+    "cell x3",
+    "slab",
+    "gauge x3"
+   ],
+   "enter": "Exactly s8 exit (ROW).",
+   "action": [
+    {
+     "on": [
+      "l17",
+      0
+     ],
+     "do": "Empty cell and the full and empty gauges vanish first (0.12 s). Full cell slides and grows to REST-L. Pip hops straight up; the half cell slips out from under it to x 2, growing to scale 1, gauge 0.5 goes along"
+    },
+    {
+     "on": [
+      "l17",
+      "bouncy"
+     ],
+     "do": "Saved cell lands at +0.08, hops 0.95, then 0.28. Nothing in front of it; Pip stays at x <= 0"
+    },
+    {
+     "on": [
+      "l17",
+      "doesn't"
+     ],
+     "do": "Pip lands on the seat at 1.5, then puts the right hand on the saved cell (+0.24)"
+    },
+    {
+     "on": [
+      "l17",
+      "dead"
+     ],
+     "do": "Light runs from the cell up the arm; antenna lights: two flickers, then steady. Gauge pulses. Pip happy"
+    },
+    {
+     "on": [
+      "l17",
+      "It"
+     ],
+     "do": "Right hand STAYS on the saved cell, light keeps running. Pip looks at the fresh cell, on 'means' at the saved one"
+    },
+    {
+     "on": [
+      "l17",
+      "used"
+     ],
+     "do": "Hand lifts off and the lamp goes out with it",
+     "offset": -0.1
+    },
+    {
+     "on": [
+      "l17",
+      "used"
+     ],
+     "do": "Gauge gone, tags FRESH and USED pop. Pip grips both, seat 1.5 to 5.5 in 0.4 s from +0.05, overshoot 0.1, settle"
+    }
+   ],
+   "exit": "Exactly s1 enter: HELD-L fresh, HELD-R used, see 0, PIP-HOLD, seat 5.5, tags 1, marks 0. Sway 0 at the very last frame, so the loop is invisible.",
+   "transition": "Loops into s1.",
+   "mascot": "Lights up only while touching the half-used cell, then lifts both for the next round",
+   "camera": "Default; zoom 1.16 from 'mean' to 'used'",
+   "labels": [
+    "FRESH",
+    "USED"
+   ],
+   "sound": [
+    "soft hop",
+    "warm electric hum on dead",
+    "lift ratchet up, ends open for the loop"
+   ],
+   "pre": 0,
+   "post": 0
+  }
+ ],
+ "notes": [
+  "Simplified: layer thickness, grain size and grain count are not to scale (labels say so). Pale colour of oxide is an illustration choice.",
+  "Necks really grow together with the oxide; shown after it so each idea gets its own moment.",
+  "The light ring is a picture of the hit, not a measured wave. Same start brightness in s4 and s7 so the comparison is fair.",
+  "Drop height 4.0 units is about 4 cm, real size relative to the cell. Fall is slowed to 0.26 s.",
+  "Used cell in s1 and s7: rebound drawn at 44% (measured at 0% charge). In s8 and s9 the saved cell is shown as the half one: 36%, gauge 0.5.",
+  "Row in s8: only measured values, 5, 36 and 44% at 100, 50 and 0% charge. Nothing interpolated. Never print numbers.",
+  "Toppling of used cells is left out on purpose: not guaranteed.",
+  "s4 to s9 differ from the script's picture notes: no bulb prop (Pip's antenna glows instead), bin comes to the cell, wedge cut became a crosswise cut. Spoken claims are unchanged."
+ ],
+ "giants": []
+}
