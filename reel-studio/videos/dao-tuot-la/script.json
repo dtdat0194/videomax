@@ -1,0 +1,234 @@
+{
+ "style": "midnight",
+ "lang": "vi",
+ "voice": "Trúc Ly",
+ "speed": 1.0,
+ "say": {},
+ "hooks": [
+  {
+   "text": "Muốn đào nở đúng Tết, người ta vặt trụi lá.",
+   "pattern": "you destroy it to get it",
+   "score": 93
+  },
+  {
+   "text": "Cây đào trơ cành này sắp nở hoa đấy.",
+   "pattern": "looks dead, is not",
+   "score": 87
+  },
+  {
+   "text": "Trên cây đào có một thứ đang ru hoa ngủ.",
+   "pattern": "hidden culprit",
+   "score": 84
+  },
+  {
+   "text": "Hơn một tháng trước Tết, cả vườn đào bị tuốt sạch lá.",
+   "pattern": "strange scene",
+   "score": 83
+  },
+  {
+   "text": "Đào nở đúng Tết không phải do may đâu. Có người tuốt lá đấy.",
+   "pattern": "luck that is not luck",
+   "score": 80
+  }
+ ],
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Muốn đào nở đúng Tết, người ta vặt trụi lá.",
+   "picture": "Frame 0: one peach branch full of long green leaves fills the frame, Pip already gripping a handful. On 'vặt' Pip pulls along the twig and leaves fly off in a row; on 'trụi' the twig is bare. This branch stays on screen to the end.",
+   "claims": [
+    "c1"
+   ],
+   "pause_after": 0.25,
+   "speed": 1.0
+  },
+  {
+   "id": "l2",
+   "text": "Trơ cành thế kia, lấy gì mà nở?",
+   "picture": "The bare branch sways. On 'nở' Pip holds up a dashed flower outline against the empty twig and it stays empty.",
+   "claims": [],
+   "pause_after": 0.25
+  },
+  {
+   "id": "l3",
+   "text": "Nhìn sát vào cành nhé. Mầm_hoa nằm sẵn đấy rồi.",
+   "picture": "A round magnifier slides along the twig on 'sát'. On 'Mầm_hoa' it stops on a tiny brown-green bud and a soft ring marks it.",
+   "claims": [
+    "c3"
+   ],
+   "pause_after": 0.12,
+   "sentence_pause": 0.25,
+   "speed": 0.95
+  },
+  {
+   "id": "l4",
+   "text": "Bé xíu, và đang ngủ.",
+   "picture": "Inside the lens the bud breathes slowly; on 'ngủ' its scales close tighter and Pip puts a finger to its lips.",
+   "claims": [
+    "c4"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l5",
+   "text": "Ai ru nó ngủ? Nghi_phạm số_một: mấy chiếc lá.",
+   "picture": "Still in the lens, time winds back: leaves grow back in beside the bud on 'Nghi_phạm'. On 'lá' a spotlight lands on the nearest leaf and Pip points.",
+   "claims": [
+    "c4"
+   ],
+   "pause_after": 0.15,
+   "sentence_pause": 0.3
+  },
+  {
+   "id": "l6",
+   "text": "Lá còn đó thì nó cứ nhắn: khoan, đừng nở vội.",
+   "picture": "Small light dots run from the leaf down its stalk to the bud on 'nhắn'. On 'khoan' the bud, about to open, closes again. Label: Minh hoạ.",
+   "claims": [
+    "c4"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l7",
+   "text": "Nên trước Tết hơn một tháng, người ta tuốt sạch lá.",
+   "picture": "Lens slides off, full branch again. A plain calendar hangs beside it with Tết ringed; a marker steps back a little over a month on 'tháng'. On 'tuốt' Pip strips the branch as in l1.",
+   "claims": [
+    "c1",
+    "c2"
+   ],
+   "pause_after": 0.15,
+   "speed": 0.95
+  },
+  {
+   "id": "l8",
+   "text": "Hết lời_nhắn, mầm_hoa tỉnh_giấc.",
+   "picture": "The last light dot fades out on 'Hết'. On 'tỉnh' several buds along the bare twig twitch and lift, a few frames apart.",
+   "claims": [
+    "c4"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l9",
+   "text": "Thử ở Thanh_Hoá thì chừng hai_mươi ngày là nhú nụ.",
+   "picture": "A day counter runs from 0 to about 20 and stops on 'hai_mươi'. On 'nhú' the bud scales part and a small round tip pushes out.",
+   "claims": [
+    "c6"
+   ],
+   "pause_after": 0.1,
+   "speed": 0.93
+  },
+  {
+   "id": "l10",
+   "text": "Rồi nụ phồng dần lên.",
+   "picture": "Change in place: the same buds swell step by step on 'phồng' and first pink shows. They do not open yet.",
+   "claims": [
+    "c7"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "id": "l11",
+   "text": "Còn nở sớm hay muộn, lại phải nhờ trời.",
+   "picture": "The swollen buds wait. A small sun and a small cold cloud swing in left and right on 'sớm' and 'muộn'; Pip looks up from one to the other.",
+   "claims": [
+    "c8",
+    "c9"
+   ],
+   "pause_after": 0.12
+  },
+  {
+   "id": "l12",
+   "text": "Ấm quá thì bung trước Tết. Rét_đậm thì lỡ_hẹn.",
+   "picture": "Two side branches. On 'bung' the one under the sun flowers before the calendar ring; on 'lỡ' the one under the cloud is still shut when the ring passes.",
+   "claims": [
+    "c8",
+    "c9"
+   ],
+   "pause_after": 0.15,
+   "sentence_pause": 0.3,
+   "speed": 1.0
+  },
+  {
+   "id": "l13",
+   "text": "Nên người trồng đào cứ phải nhìn trời mà chọn ngày tuốt lá.",
+   "picture": "Side branches leave. Pip shades its eyes at the sky on 'nhìn', then slides the calendar marker a few days one way and back on 'chọn'.",
+   "claims": [
+    "c10"
+   ],
+   "pause_after": 0.25,
+   "speed": 0.95
+  },
+  {
+   "id": "l14",
+   "text": "Hoá_ra vặt lá là để đánh_thức hoa.",
+   "picture": "The hero buds are in the dashed outline from l2. On 'đánh_thức' the first one opens into it, then the whole branch flowers in a wave; Pip steps back.",
+   "claims": [
+    "c1",
+    "c4"
+   ],
+   "pause_after": 0.3,
+   "speed": 1.0
+  },
+  {
+   "id": "l15",
+   "text": "Tết này ngắm hoa đào, nhớ hồi nó trụi lá nhé.",
+   "picture": "Petals drift past the lens. On 'trụi' the flowers fold back to buds and green leaves unroll along the twig; Pip's hand closes on them in the exact pose of frame 0.",
+   "claims": [
+    "c1"
+   ],
+   "pause_after": 0
+  }
+ ],
+ "emph": {
+  "l1": [
+   "trụi"
+  ],
+  "l2": [
+   "nở"
+  ],
+  "l3": [
+   "mầm_hoa"
+  ],
+  "l4": [
+   "ngủ"
+  ],
+  "l5": [
+   "nghi_phạm",
+   "lá"
+  ],
+  "l6": [
+   "khoan"
+  ],
+  "l7": [
+   "tháng",
+   "sạch"
+  ],
+  "l8": [
+   "tỉnh_giấc"
+  ],
+  "l9": [
+   "hai_mươi",
+   "nụ"
+  ],
+  "l10": [
+   "phồng"
+  ],
+  "l11": [
+   "trời"
+  ],
+  "l12": [
+   "bung",
+   "lỡ_hẹn"
+  ],
+  "l13": [
+   "ngày"
+  ],
+  "l14": [
+   "đánh_thức"
+  ],
+  "l15": [
+   "trụi"
+  ]
+ }
+}

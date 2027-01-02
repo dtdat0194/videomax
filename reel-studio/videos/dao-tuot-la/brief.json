@@ -1,0 +1,55 @@
+{
+ "slug": "dao-tuot-la",
+ "topic": "Peach trees stripped bare so they flower for Tết",
+ "language": "vi",
+ "style": "midnight",
+ "target_seconds": 35,
+ "platform": "instagram-reels",
+ "object": "Cây đào Tết: một cành, từ còn lá đến trụi lá đến nở hoa",
+ "contradiction": "Muốn cây đào nở hoa đúng Tết, người ta lại vặt trụi lá của nó.",
+ "answer": "Lá giữ mầm hoa ngủ; tuốt lá đi thì mầm hoa thức dậy.",
+ "score": {
+  "F": 4,
+  "C": 5,
+  "M": 3,
+  "S": 4,
+  "V": 4,
+  "N": 4,
+  "B": 4,
+  "total": 81
+ },
+ "why_now": "Growers are stripping leaves now: Tuổi Trẻ 23 Dec 2026 and VnExpress 27 Dec 2026. Tết is 6 Feb 2027, 35 days after 2 Jan 2027, so publish early in January.",
+ "leads": [
+  "https://tuoitre.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-don-tet-lo-nhat-chuyen-nang-mua-100261223183647236.htm",
+  "https://vnexpress.net/tuot-la-dao-nhat-tan-phuc-vu-tet-nguyen-dan-5160573.html",
+  "https://daidoanket.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-chuan-bi-cho-tet-nguyen-dan.html",
+  "https://daidoanket.vn/thu-phu-dao-phai-o-ha-tinh-tat-bat-xuong-la-cho-don-tet-nguyen-dan-10270814.html",
+  "https://vietnamnet.vn/vua-dao-lon-nhat-nghe-an-no-som-nguy-co-that-thu-hang-ty-dong-2589553.html",
+  "https://journal.vnuf.edu.vn/vi/article/download/1805/1612/5219",
+  "https://journals.flvc.org/edis/article/download/137342/143937/275064",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC9706473",
+  "https://ishs.org/ishs-article/279_25/",
+  "https://www.ishs.org/ishs-article/199_12",
+  "https://journal.americanpomological.org/index.php/jofaps/article/download/1533/1537/3425"
+ ],
+ "geometry": [
+  "one peach branch that stays on screen",
+  "long narrow leaves that detach one by one",
+  "small buds beside the leaf stalks",
+  "signal dots from leaf to bud",
+  "bud swelling in steps, then opening",
+  "small sun and cold-wind props"
+ ],
+ "motion_ideas": [
+  "A stage that stays: the same branch from first to last frame",
+  "A lens: magnifier on the bud beside a leaf",
+  "Change in place: bud to swollen bud to flower, no cut"
+ ],
+ "risks": [
+  "Mechanism is softened: direct experiment is in pear; for peach there is a university guide and cultivar trials that differ. The voice says \"nghi phạm số một\".",
+  "Name no hormone.",
+  "Stripping is not a guarantee: warm or cold weather moves the date.",
+  "Mostly a northern image; the South uses mai.",
+  "Do not tell viewers to strip any fruit tree at any time: stripping too early harms buds."
+ ]
+}

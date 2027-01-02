@@ -1,0 +1,52 @@
+{
+ "caption": "Muốn đào nở đúng Tết, sao lại phải vặt trụi lá?\n\nVì lá là nghi phạm số một khiến mầm hoa cứ ngủ mãi. Tuốt lá đi thì mầm hoa dễ thức dậy hơn.\n\nNói cho rõ: thí nghiệm trực tiếp về chuyện lá kìm hoa là làm trên cây lê, không phải cây đào. Với đào thì có tài liệu của Đại học Florida, còn khi đem thử, mỗi giống lại phản ứng một khác.\n\nCon số \"chừng hai mươi ngày là nhú nụ\" lấy từ một thử nghiệm ở Thanh Hoá, trên một giống đào. Ngày tuốt lá cũng không cố định: khoảng 30 đến 50 ngày trước Tết, tuỳ thời tiết. Trời ấm quá thì hoa bung sớm, rét đậm kéo dài thì hoa nở muộn.\n\nHình minh hoạ, thời gian được rút ngắn.\n\nNguồn: Đinh Thị Dinh và cộng sự, Tạp chí Khoa học và Công nghệ Lâm nghiệp, 2025; Đại học Florida (UF/IFAS), 2025; nghiên cứu trên cây lê (PMC9706473); Lloyd và Firth, Acta Horticulturae; Tuổi Trẻ; Đại Đoàn Kết; VnExpress.\n\nGửi cho người năm nào cũng đi chọn đào Tết nhé.\n\n#hoadao #daotet #tet #khoahoc #khampha",
+ "cover_time": 2.333,
+ "cover_text": "TRỤI",
+ "alt_text": "Một cây đào trơ cành, chỉ còn những mầm nhỏ màu nâu dọc theo cành. Lá xanh đang rơi và nằm đầy mặt đất. Dưới cành là tờ lịch có chữ TẾT. Linh vật nhỏ màu vàng đang nhảy lên, hai tay dang rộng. Phía trên là chữ lớn TRỤI.",
+ "hashtags": [
+  "#hoadao",
+  "#daotet",
+  "#tet",
+  "#khoahoc",
+  "#khampha"
+ ],
+ "sources": [
+  {
+   "name": "Đinh Thị Dinh et al., VNUF journal, 2025 (Thanh Hoá trial)",
+   "url": "https://journal.vnuf.edu.vn/vi/article/download/1805/1612/5219"
+  },
+  {
+   "name": "UF/IFAS HS1492, 2025 (peach guide)",
+   "url": "https://journals.flvc.org/edis/article/download/137342/143937/275064"
+  },
+  {
+   "name": "Pear defoliation study, PMC9706473",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9706473"
+  },
+  {
+   "name": "Lloyd and Firth, Acta Horticulturae 279 (abstract)",
+   "url": "https://ishs.org/ishs-article/279_25/"
+  },
+  {
+   "name": "Tuổi Trẻ, 23/12/2026",
+   "url": "https://tuoitre.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-don-tet-lo-nhat-chuyen-nang-mua-100261223183647236.htm"
+  },
+  {
+   "name": "Đại Đoàn Kết",
+   "url": "https://daidoanket.vn/thu-phu-dao-phai-o-ha-tinh-tat-bat-xuong-la-cho-don-tet-nguyen-dan-10270814.html"
+  },
+  {
+   "name": "VnExpress",
+   "url": "https://vnexpress.net/tuot-la-dao-nhat-tan-phuc-vu-tet-nguyen-dan-5160573.html"
+  }
+ ],
+ "ai_label": true,
+ "checks_before_posting": [
+  "Listen to the whole reel on a phone (nobody in the studio can hear).",
+  "Turn on Instagram's AI label (the voice is synthetic).",
+  "A Vietnamese speaker reads the caption and script and listens once.",
+  "The Lloyd and Firth study was read as an abstract only.",
+  "Watch the full video once at normal speed after the re-render (the publisher looked only at frames from the first 3 seconds).",
+  "Set the cover at 2.333 s and check the 3:4 grid preview."
+ ]
+}

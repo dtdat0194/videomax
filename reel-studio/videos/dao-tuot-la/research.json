@@ -1,0 +1,234 @@
+{
+ "claims": [
+  {
+   "id": "c1",
+   "claim": "Northern growers strip the leaves of peach trees to steer flowering to Tết",
+   "status": "PASS",
+   "allowed": "Muốn đào nở đúng Tết, người ta tuốt (vặt) trụi lá.",
+   "sources": [
+    {
+     "url": "https://tuoitre.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-don-tet-lo-nhat-chuyen-nang-mua-100261223183647236.htm",
+     "quote": "được tuốt hết lá để điều chỉnh thời gian ra hoa"
+    },
+    {
+     "url": "https://daidoanket.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-chuan-bi-cho-tet-nguyen-dan.html",
+     "quote": "căn chỉnh thời điểm nở hoa sao cho kịp khoe sắc đúng dịp Tết"
+    },
+    {
+     "url": "https://journal.vnuf.edu.vn/vi/article/download/1805/1612/5219",
+     "quote": "defoliation 50 days before Tet"
+    }
+   ],
+   "note": "An aim, not a guarantee. Some growers leave unsold branches unstripped for a while (VnExpress)."
+  },
+  {
+   "id": "c2",
+   "claim": "Stripping is done a little over a month before Tết",
+   "status": "PASS",
+   "allowed": "Trước Tết hơn một tháng.",
+   "sources": [
+    {
+     "url": "https://tuoitre.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-don-tet-lo-nhat-chuyen-nang-mua-100261223183647236.htm",
+     "quote": "khoảng 30-45 ngày trước Tết Nguyên đán"
+    },
+    {
+     "url": "https://vnexpress.net/tuot-la-dao-nhat-tan-phuc-vu-tet-nguyen-dan-5160573.html",
+     "quote": "40 ngày trước Tết Nguyên đán Đinh Mùi"
+    },
+    {
+     "url": "https://daidoanket.vn/thu-phu-dao-phai-o-ha-tinh-tat-bat-xuong-la-cho-don-tet-nguyen-dan-10270814.html",
+     "quote": "cách Tết Nguyên đán khoảng 40-45 ngày"
+    },
+    {
+     "url": "https://journal.vnuf.edu.vn/vi/article/download/1805/1612/5219",
+     "quote": "tuốt lá 50 ngày trước Tết"
+    }
+   ],
+   "note": "Opened range is 30-50 days. Do not say two months."
+  },
+  {
+   "id": "c3",
+   "claim": "Flower buds are already on the branch when the leaves come off",
+   "status": "PASS",
+   "allowed": "Mầm hoa nằm sẵn trên cành.",
+   "sources": [
+    {
+     "url": "https://tuoitre.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-don-tet-lo-nhat-chuyen-nang-mua-100261223183647236.htm",
+     "quote": "vừa được tuốt sạch lá, để lộ những mắt hoa dọc thân cành"
+    },
+    {
+     "url": "https://journals.flvc.org/edis/article/download/137342/143937/275064",
+     "quote": "trees have had sufficient time to develop vegetative and reproductive structures"
+    }
+   ],
+   "note": "Growers say \"mắt hoa\"; the voice uses \"mầm hoa\" because it is clearer by ear. The visible swollen bud (\"nụ\") comes later, see c6."
+  },
+  {
+   "id": "c4",
+   "claim": "Leaves hold the flower buds back; removing them lifts that hold",
+   "status": "SOFTEN",
+   "allowed": "Nghi phạm số một là lá: lá giữ cho mầm hoa ngủ. Không nêu tên hormone, không nói \"đã chứng minh ở đào\".",
+   "sources": [
+    {
+     "url": "https://journals.flvc.org/edis/article/download/137342/143937/275064",
+     "quote": "leaves act as an inhibitory agent for proper bud development and flowering"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9706473",
+     "quote": "the inhibitory effect came from the leaves, but not the apical buds"
+    },
+    {
+     "url": "https://ishs.org/ishs-article/279_25/",
+     "quote": "autumn bloom and leafing was induced within 60 days of defoliation"
+    },
+    {
+     "url": "https://www.ishs.org/ishs-article/199_12",
+     "quote": "Dormancy is avoided by defoliation-induced resumption of growth"
+    }
+   ],
+   "note": "IFAS (peach, university guide) and the pear paper (peer-reviewed experiment, controls kept their leaves) are independent. In Lloyd and Firth one peach cultivar responded and another did not. The message \"khoan, đừng nở vội\" is a metaphor."
+  },
+  {
+   "id": "c5",
+   "claim": "Defoliation followed by bloom is also used on peach in the tropics",
+   "status": "PASS",
+   "allowed": "Not voiced; support for c4.",
+   "sources": [
+    {
+     "url": "https://journal.americanpomological.org/index.php/jofaps/article/download/1533/1537/3425",
+     "quote": "the cycle of defoliation, bloom, and fruit development continues"
+    },
+    {
+     "url": "https://www.ishs.org/ishs-article/199_12",
+     "quote": "dormancy was avoided by defoliation"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c6",
+   "claim": "In a Thanh Hoá trial, buds became visible about 20 days after stripping",
+   "status": "PASS",
+   "allowed": "Thử ở Thanh Hoá: chừng hai mươi ngày là nhú nụ.",
+   "sources": [
+    {
+     "url": "https://journal.vnuf.edu.vn/vi/article/download/1805/1612/5219",
+     "quote": "thời gian từ khi tuốt lá đến khi xuất hiện nụ là 20 ngày"
+    }
+   ],
+   "note": "Exception: single peer-reviewed trial, so the place is named in the voice. One variety (đào phai cánh kép), one season; treatments in the paper range 20.1 to 23.9 days. All trees were stripped or sprayed: there was no group that kept its leaves, so this is timing, not proof of cause."
+  },
+  {
+   "id": "c7",
+   "claim": "After becoming visible the bud swells for weeks, then opens",
+   "status": "DERIVED",
+   "allowed": "Rồi nụ phồng dần lên.",
+   "sources": [
+    {
+     "url": "https://journal.vnuf.edu.vn/vi/article/download/1805/1612/5219",
+     "quote": "paraphrase of Table 8: 27.8 days to full size, 7.1 more to bloom"
+    }
+   ],
+   "note": "20.1 + 27.8 + 7.1 = 55.0 days from stripping to bloom. The paper strips 50 days before Tết and prints \"+5,6\", so bloom was about 5 days after mùng 1; its plus and minus signs are not used consistently elsewhere. Do not voice 55 days."
+  },
+  {
+   "id": "c8",
+   "claim": "Warm weather brings the flowers early",
+   "status": "PASS",
+   "allowed": "Ấm quá thì bung trước Tết.",
+   "sources": [
+    {
+     "url": "https://tuoitre.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-don-tet-lo-nhat-chuyen-nang-mua-100261223183647236.htm",
+     "quote": "sau khi tuốt lá, đào có thể bung nở trước Tết"
+    },
+    {
+     "url": "https://vietnamnet.vn/vua-dao-lon-nhat-nghe-an-no-som-nguy-co-that-thu-hang-ty-dong-2589553.html",
+     "quote": "thời tiết năm nay tương đối ấm"
+    }
+   ],
+   "note": "VietNamNet reports 30-40% of one Nghệ An area expected to bloom before Tết."
+  },
+  {
+   "id": "c9",
+   "claim": "Long severe cold makes them late",
+   "status": "PASS",
+   "allowed": "Rét đậm thì lỡ hẹn.",
+   "sources": [
+    {
+     "url": "https://tuoitre.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-don-tet-lo-nhat-chuyen-nang-mua-100261223183647236.htm",
+     "quote": "rét đậm, rét hại kéo dài, đào có nguy cơ nở muộn"
+    },
+    {
+     "url": "https://daidoanket.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-chuan-bi-cho-tet-nguyen-dan.html",
+     "quote": "mưa rét kéo dài hoặc nắng ấm đột ngột"
+    }
+   ],
+   "note": "The second source says only that such weather can spoil the work."
+  },
+  {
+   "id": "c10",
+   "claim": "Growers choose the stripping date by the weather",
+   "status": "PASS",
+   "allowed": "Nhìn trời mà chọn ngày tuốt.",
+   "sources": [
+    {
+     "url": "https://tuoitre.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-don-tet-lo-nhat-chuyen-nang-mua-100261223183647236.htm",
+     "quote": "diễn biến thời tiết"
+    },
+    {
+     "url": "https://daidoanket.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-chuan-bi-cho-tet-nguyen-dan.html",
+     "quote": "tính toán cẩn trọng, dựa vào thời tiết từng năm"
+    }
+   ],
+   "note": "DK also: too early may bloom before Tết, too late misses it."
+  },
+  {
+   "id": "c11",
+   "claim": "Stripping works because nutrients move from leaves to buds",
+   "status": "CUT",
+   "allowed": "Do not say it as fact.",
+   "sources": [
+    {
+     "url": "https://vnexpress.net/tuot-la-dao-nhat-tan-phuc-vu-tet-nguyen-dan-5160573.html",
+     "quote": "giúp cây tập trung dinh dưỡng nuôi hoa"
+    }
+   ],
+   "note": "Growers' explanation in the press; no research opened that shows it. Mature leaves also feed the tree."
+  },
+  {
+   "id": "c12",
+   "claim": "A named hormone is the cause in peach",
+   "status": "CUT",
+   "allowed": "Do not name one.",
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9706473",
+     "quote": "carbohydrates and additional hormones also influenced out-of-season flowering"
+    }
+   ],
+   "note": "The hormone work opened is on pear."
+  }
+ ],
+ "picture_facts": [
+  "Leaves are pulled off by hand; the twigs and buds stay.",
+  "Before stripping the buds are tiny and sit where leaves join the twig. They are not pink yet.",
+  "Order: leaves off, bare branch, bud visible, bud swells, flower opens. The flowers open on a branch without full leaves.",
+  "Time is compressed: show a day counter or label \"Minh hoạ, thời gian rút ngắn\".",
+  "Signal dots from leaf to bud are a metaphor: label \"Minh hoạ\". No hormone name or formula.",
+  "The early and late branches in the weather part are two other branches, not the hero.",
+  "Petal count was not researched: choose a single or double form with a reference photo."
+ ],
+ "counter": [
+  "Lloyd and Firth: cultivar Flordagold did not break bud after defoliation, while Flordaprince did; early defoliation also delayed the later spring budbreak.",
+  "SciELO study on peach Flordaking: search excerpt says bloom came about 16 days earlier, and that results across studies are contradictory. Page timed out: EXCERPT ONLY, not used as a source for any claim. https://www.scielo.edu.uy/j/agro/a/qZbxXCjkRxxGncYk4YPnPQm/?lang=en",
+  "IFAS explains the leaf effect mainly through winter chill, in Florida orchards, and warns that stripping too early deforms flowers.",
+  "IFAS uses the word para-dormancy for apical dominance only; the pear authors use it for the leaf effect as well. We avoid the term."
+ ],
+ "caption_notes": [
+  "Cơ chế \"lá giữ mầm hoa ngủ\" được thử trực tiếp trên cây lê; với đào có tài liệu của Đại học Florida, còn các thử nghiệm thì mỗi giống phản ứng một khác.",
+  "Thời tiết vẫn có thể làm hoa nở sớm hoặc muộn.",
+  "Hình minh hoạ, thời gian được rút ngắn.",
+  "Nguồn: Đinh Thị Dinh và cộng sự, Tạp chí KH&CN Lâm nghiệp, 2025; UF/IFAS HS1492, 2025; nghiên cứu trên lê, PMC9706473; Lloyd và Firth, Acta Horticulturae 279; Tuổi Trẻ, 23/12/2026."
+ ],
+ "verification": "Downloaded and read in the relevant passages: VNUF trial, IFAS HS1492, Sherman and Lyrene, both ISHS abstracts (abstract only), Tuổi Trẻ, Đại Đoàn Kết (two), VietNamNet. Read through a fetch summarizer: pear paper (first 100,000 characters; abstract also read directly) and VnExpress. Blocked and not used: JASHS 117(2), Creech thesis."
+}

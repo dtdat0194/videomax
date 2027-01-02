@@ -1,0 +1,89 @@
+{
+ "file": "videos/dao-tuot-la/out/dao-tuot-la.mp4",
+ "results": [
+  {
+   "id": "size",
+   "ok": true,
+   "value": "1080x1920",
+   "want": "9:16"
+  },
+  {
+   "id": "fps",
+   "ok": true,
+   "value": "30/1",
+   "want": "30/1"
+  },
+  {
+   "id": "audio",
+   "ok": true,
+   "value": "aac",
+   "want": "present"
+  },
+  {
+   "id": "length",
+   "ok": true,
+   "value": "34.30",
+   "want": "34.30"
+  },
+  {
+   "id": "loudness",
+   "ok": true,
+   "value": -14,
+   "want": "-14 ±1 LUFS"
+  },
+  {
+   "id": "peak",
+   "ok": true,
+   "value": -4.4,
+   "want": "≤ -1 dBTP"
+  },
+  {
+   "id": "pace",
+   "ok": true,
+   "value": 236,
+   "want": "215-310 words/min"
+  },
+  {
+   "id": "speech starts",
+   "ok": true,
+   "value": 0.025,
+   "want": "< 0.15 s"
+  },
+  {
+   "id": "longest pause",
+   "ok": true,
+   "value": "0.41",
+   "want": "≤ 0.6 s"
+  },
+  {
+   "id": "key words shown",
+   "ok": true,
+   "value": "38%",
+   "want": "30-62%"
+  },
+  {
+   "id": "longest still picture",
+   "ok": true,
+   "value": "0.1 s ending 14.7",
+   "want": "≤ 0.6 s"
+  },
+  {
+   "id": "empty stage",
+   "ok": true,
+   "value": [],
+   "want": "never"
+  },
+  {
+   "id": "below y=1600",
+   "ok": true,
+   "value": "0 of 343 samples ",
+   "want": "< 20% of samples"
+  },
+  {
+   "id": "scene length",
+   "ok": true,
+   "value": "4.2 4.1 2.8 2.5 2.5 5.6 4.8 2.9 4.9",
+   "want": "≤ 6 s each"
+  }
+ ]
+}

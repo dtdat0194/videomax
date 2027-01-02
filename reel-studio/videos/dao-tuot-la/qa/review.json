@@ -1,0 +1,116 @@
+{
+ "stage": "final",
+ "round": 2,
+ "file": "out/dao-tuot-la.mp4, written 2 Jan 03:14, 1080x1920, 34.30 s, 1029 frames",
+ "verdict": "pass",
+ "score": 88,
+ "pass_mark": 85,
+ "scores": {
+  "1 frame 1 and hook": "13/15",
+  "2 muted story": "18/20",
+  "3 word meets picture": "9/10",
+  "4 joins": "10/10",
+  "5 clean frame, labels, framing": "12/15",
+  "6 objects and facts": "13/15",
+  "7 loop": "5/5",
+  "8 sound, from numbers only": "8/10"
+ },
+ "scores_note": "reel-check gives no point weights; same split as earlier reviews. No blocker, 1 major.",
+ "findings": [
+  {
+   "severity": "major",
+   "where": "s9, 31.6-32.45 s",
+   "problem": "The push moves the Tết cell to about x 1000 px, y 1390, fully inside the assumed Instagram button column (x above 960). This is the moment the marker reaches Tết. Before the push it was at about x 950.",
+   "fix": "Pan the s9 push 0.8 units to the right (CAM tx +0.8) so the cell sits at x 920 px or less; the trunk may leave the frame on the left.",
+   "owner": "animator"
+  },
+  {
+   "severity": "minor",
+   "where": "s6, 20.85-21.4 s",
+   "problem": "At the 1.5 push the soil has faded to flat black right below its edge, so leaves and stones seem to float on a black cut-out. The soft brown soil of the other scenes is gone for about 0.6 s.",
+   "fix": "Tie the soil fade to the ridge as well: start it at least 60 px below the ridge line on screen, or limit this push to zoom 1.35.",
+   "owner": "modeler (ground) or animator"
+  },
+  {
+   "severity": "minor",
+   "where": "s8, 28.2-28.35 s",
+   "problem": "On the second trial day the double-size leaf covers the lower part of 'ẾT' in the card title.",
+   "fix": "Use day index 11 instead of 4 (row 2), or leaf scale 1.5 there.",
+   "owner": "animator"
+  },
+  {
+   "severity": "minor",
+   "where": "s2 5.1-7.0 s, s4 11.8-13.3 s, s6 20.85-21.4 s",
+   "problem": "The card is cut by the right frame edge during the pushes, so the title reads 'TẾ' or 'T'. It is secondary there, but it looks accidental.",
+   "fix": "Push the camera centre 0.5 units further left so only the flower part of the card shows, or lower the s2 and s4 zoom to 1.2 so 'TẾT' stays whole.",
+   "owner": "animator"
+  },
+  {
+   "severity": "minor",
+   "where": "s8, 27.8-28.9 s",
+   "problem": "The stripping day is chosen beside a tree that is already stripped and full of pink buds.",
+   "fix": "If touched again: dim the branch 60% while the card is big.",
+   "owner": "animator"
+  },
+  {
+   "severity": "minor",
+   "where": "s9, 33.1-33.33 s",
+   "problem": "Caption 'trụi' is sharp for about 4 frames.",
+   "fix": "Keep 'trụi lá' on one page.",
+   "owner": "caption paging"
+  }
+ ],
+ "checks": {
+  "muted story": "Understood from start to end, including choosing the day.",
+  "suspect": "Kept: tag 'Nghi phạm số 1', giant 'LÁ?', no hormone, no proof stamp. 'Minh hoạ' is on whenever eyes, zzz or notes show.",
+  "tone marks": "All captions, ten giants, tags and pills read and correct: TRỤI, NỞ?, NGỦ, LÁ?, TUỐT, TỈNH GIẤC, NỤ, BUNG, LỠ HẸN, ĐÁNH THỨC.",
+  "botany": "Correct: slim closed leaf bud in the middle, flower bud on each side, middle one never opens; leaf scar; five-petal flowers on a leafless branch. First pink now appears only after day 20.",
+  "joins and loop": "Frame triples at all 8 scene changes: no pop or jump, pushes are back in time. Loop continues (mean difference 0.53 of 255). s9 32.35-33.1 s is fast but happens in order: camera back, flowers fold, Pip jumps.",
+  "below y=1600": "Passes now (6 of 343 samples).",
+  "sound": "NOT HEARD. Measured: -14.0 LUFS, peak -4.4 dB, 236 syllables a minute, longest pause 0.41 s. Voice, tones and effects need a human ear.",
+  "assumption": "The Instagram button area is an estimate used in earlier reviews, not a measured one."
+ },
+ "best": [
+  "Weather pair at 24.3-26.4 s: same tree, same card, opposite result; clear without sound.",
+  "Seamless loop: leaves fly back into the exact first pose.",
+  "Full bloom at 30.9-32.4 s with the marker on Tết is a strong cover picture."
+ ],
+ "round_1_findings": [
+  {
+   "was": "s6 pink before day 20",
+   "status": "fixed: lens bud fully brown until the counter has stopped; first pink at 'nhú' (19.8 s)"
+  },
+  {
+   "was": "one camera distance",
+   "status": "fixed: clear pushes in s2, s4, s6, s9, all back at the join pose"
+  },
+  {
+   "was": "s8 choosing the day",
+   "status": "mostly fixed: big card, big leaf, green ring read at 300 px; the tree beside it still has fat pink buds"
+  },
+  {
+   "was": "20-day pill under the buttons",
+   "status": "fixed: right edge about x 930"
+  },
+  {
+   "was": "s4 pink with leaf on",
+   "status": "fixed"
+  },
+  {
+   "was": "Pip on the TẾT accent",
+   "status": "fixed"
+  },
+  {
+   "was": "Minh hoạ touched by leaves",
+   "status": "fixed in the lens scenes; in s9 leaf tips still come close"
+  },
+  {
+   "was": "last caption 'trụi' short",
+   "status": "not fixed (known, word timing)"
+  },
+  {
+   "was": "pale eyelids",
+   "status": "fixed"
+  }
+ ]
+}

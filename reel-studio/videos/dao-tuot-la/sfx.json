@@ -1,0 +1,1489 @@
+{
+ "events": [
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l1",
+     0
+    ],
+    "offset": -0.025
+   },
+   "gain": -10,
+   "pitch": 1.3,
+   "dur": 0.3,
+   "why": "hands drag the first leaves off, leaves already in the air on frame 0",
+   "group": 1
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l1",
+     0
+    ],
+    "offset": -0.025
+   },
+   "gain": -10,
+   "pitch": 1.7,
+   "dur": 0.3,
+   "why": "hands drag the first leaves off, leaves already in the air on frame 0",
+   "group": 1
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l1",
+     "nở"
+    ],
+    "offset": 0.09
+   },
+   "gain": -11,
+   "pitch": 1.8,
+   "dur": 0.14,
+   "why": "second tug takes a few leaves",
+   "group": 2
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l1",
+     "nở"
+    ],
+    "offset": 0.1
+   },
+   "gain": -14,
+   "pitch": 0.7,
+   "dur": 0.07,
+   "why": "second tug takes a few leaves",
+   "group": 2
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l1",
+     "vặt"
+    ],
+    "offset": -0.06
+   },
+   "gain": -13.5,
+   "pitch": 1.4,
+   "dur": 0.38,
+   "why": "the long strip: hands run along the twig, leaves tear off in a row",
+   "group": 3
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l1",
+     "vặt"
+    ],
+    "offset": -0.07
+   },
+   "gain": -17,
+   "pitch": 1.15,
+   "dur": 0.4,
+   "why": "the long strip: hands run along the twig, leaves tear off in a row",
+   "group": 3
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l1",
+     "lá"
+    ],
+    "offset": 0.2
+   },
+   "gain": -11,
+   "pitch": 3.1,
+   "dur": 0.06,
+   "why": "torn leaves patter on the soil",
+   "group": 4
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l1",
+     "lá"
+    ],
+    "offset": 0.29
+   },
+   "gain": -9,
+   "pitch": 2.7,
+   "dur": 0.06,
+   "why": "torn leaves patter on the soil",
+   "group": 4
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l1",
+     "lá"
+    ],
+    "offset": 0.36
+   },
+   "gain": -12,
+   "pitch": 3.4,
+   "dur": 0.06,
+   "why": "torn leaves patter on the soil",
+   "group": 4
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l1",
+     "lá"
+    ],
+    "offset": 0.45
+   },
+   "gain": -11,
+   "pitch": 2.9,
+   "dur": 0.06,
+   "why": "torn leaves patter on the soil",
+   "group": 4
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l2",
+     "gì"
+    ],
+    "offset": 0.015
+   },
+   "gain": -16,
+   "pitch": 0.875,
+   "dur": 0.04,
+   "why": "seven empty outlines draw in along the bare branch",
+   "group": 5
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l2",
+     "gì"
+    ],
+    "offset": 0.06
+   },
+   "gain": -16,
+   "pitch": 0.9500000000000001,
+   "dur": 0.04,
+   "why": "seven empty outlines draw in along the bare branch",
+   "group": 5
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l2",
+     "gì"
+    ],
+    "offset": 0.105
+   },
+   "gain": -16,
+   "pitch": 1.0250000000000001,
+   "dur": 0.04,
+   "why": "seven empty outlines draw in along the bare branch",
+   "group": 5
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l2",
+     "gì"
+    ],
+    "offset": 0.135
+   },
+   "gain": -16,
+   "pitch": 1.0750000000000002,
+   "dur": 0.04,
+   "why": "seven empty outlines draw in along the bare branch",
+   "group": 5
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l2",
+     "gì"
+    ],
+    "offset": 0.174
+   },
+   "gain": -16,
+   "pitch": 1.1400000000000001,
+   "dur": 0.04,
+   "why": "seven empty outlines draw in along the bare branch",
+   "group": 5
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l2",
+     "gì"
+    ],
+    "offset": 0.21
+   },
+   "gain": -16,
+   "pitch": 1.2000000000000002,
+   "dur": 0.04,
+   "why": "seven empty outlines draw in along the bare branch",
+   "group": 5
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l2",
+     "gì"
+    ],
+    "offset": 0.255
+   },
+   "gain": -16,
+   "pitch": 1.275,
+   "dur": 0.04,
+   "why": "seven empty outlines draw in along the bare branch",
+   "group": 5
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l3",
+     "sát"
+    ],
+    "offset": -0.16
+   },
+   "gain": -13,
+   "pitch": 0.7,
+   "dur": 0.28,
+   "why": "magnifier slides in and stops",
+   "group": 6
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l3",
+     "sát"
+    ],
+    "offset": 0.14
+   },
+   "gain": -13,
+   "pitch": 1.5,
+   "dur": 0.1,
+   "why": "magnifier slides in and stops",
+   "group": 6
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l4",
+     "ngủ"
+    ],
+    "offset": 0.15
+   },
+   "gain": -11,
+   "pitch": 0.749,
+   "dur": 0.5,
+   "why": "lullaby: three falling notes as the scales close",
+   "group": 7
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l4",
+     "ngủ"
+    ],
+    "offset": 0.29
+   },
+   "gain": -12,
+   "pitch": 0.63,
+   "dur": 0.5,
+   "why": "lullaby: three falling notes as the scales close",
+   "group": 7
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l4",
+     "ngủ"
+    ],
+    "offset": 0.45
+   },
+   "gain": -13,
+   "pitch": 0.5,
+   "dur": 0.45,
+   "why": "lullaby: three falling notes as the scales close",
+   "group": 7
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l5",
+     "ngủ"
+    ],
+    "offset": 0.15
+   },
+   "gain": -12,
+   "pitch": 0.63,
+   "dur": 0.4,
+   "why": "the glass rocks like a cradle, lullaby goes on",
+   "group": 8
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l5",
+     "ngủ"
+    ],
+    "offset": 0.36
+   },
+   "gain": -13,
+   "pitch": 0.561,
+   "dur": 0.3,
+   "why": "the glass rocks like a cradle, lullaby goes on",
+   "group": 8
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l5",
+     "Nghi_phạm"
+    ],
+    "offset": -0.1
+   },
+   "gain": -12,
+   "pitch": 1.5,
+   "dur": 0.42,
+   "why": "leaves fly back onto the branch",
+   "group": 9
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l5",
+     "Nghi_phạm"
+    ],
+    "offset": 0.0
+   },
+   "gain": -14,
+   "pitch": 1.9,
+   "dur": 0.34,
+   "why": "leaves fly back onto the branch",
+   "group": 9
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l6",
+     "cứ"
+    ],
+    "offset": -0.06
+   },
+   "gain": -16,
+   "pitch": 1.6,
+   "dur": 0.14,
+   "why": "first note leaves the leaf, lands on the bud: sleep",
+   "group": 10
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l6",
+     "khoan"
+    ],
+    "offset": 0.02
+   },
+   "gain": -14,
+   "pitch": 0.749,
+   "dur": 0.45,
+   "why": "first note leaves the leaf, lands on the bud: sleep",
+   "group": 10
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l6",
+     "khoan"
+    ],
+    "offset": -0.05
+   },
+   "gain": -17,
+   "pitch": 1.7,
+   "dur": 0.12,
+   "why": "second note lands",
+   "group": 11
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l6",
+     "nở"
+    ],
+    "offset": -0.03
+   },
+   "gain": -14,
+   "pitch": 0.63,
+   "dur": 0.45,
+   "why": "second note lands",
+   "group": 11
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l6",
+     "vội"
+    ],
+    "offset": 0.18
+   },
+   "gain": -11,
+   "pitch": 0.5,
+   "dur": 0.5,
+   "why": "third note lands, the lullaby is complete and the bud sleeps again",
+   "group": 12
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l7",
+     "hơn"
+    ],
+    "offset": 0.02
+   },
+   "gain": -14,
+   "pitch": 1.25,
+   "dur": 0.045,
+   "why": "marker walks back over the days on the card",
+   "group": 13
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l7",
+     "hơn"
+    ],
+    "offset": 0.12
+   },
+   "gain": -14,
+   "pitch": 1.15,
+   "dur": 0.045,
+   "why": "marker walks back over the days on the card",
+   "group": 13
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l7",
+     "hơn"
+    ],
+    "offset": 0.2
+   },
+   "gain": -14,
+   "pitch": 1.05,
+   "dur": 0.045,
+   "why": "marker walks back over the days on the card",
+   "group": 13
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l7",
+     "hơn"
+    ],
+    "offset": 0.28
+   },
+   "gain": -14,
+   "pitch": 0.96,
+   "dur": 0.045,
+   "why": "marker walks back over the days on the card",
+   "group": 13
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l7",
+     "hơn"
+    ],
+    "offset": 0.38
+   },
+   "gain": -14,
+   "pitch": 0.88,
+   "dur": 0.045,
+   "why": "marker walks back over the days on the card",
+   "group": 13
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l7",
+     "tuốt"
+    ],
+    "offset": -0.04
+   },
+   "gain": -11,
+   "pitch": 1.25,
+   "dur": 0.42,
+   "why": "Pip strips the whole branch in one run",
+   "group": 14
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l7",
+     "tuốt"
+    ],
+    "offset": -0.05
+   },
+   "gain": -14,
+   "pitch": 1.0,
+   "dur": 0.44,
+   "why": "Pip strips the whole branch in one run",
+   "group": 14
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l8",
+     "tỉnh_giấc"
+    ],
+    "offset": -0.06
+   },
+   "gain": -13,
+   "pitch": 1.0,
+   "dur": 0.4,
+   "why": "bud opens its eyes, Pip hops: lullaby turned round, two notes up",
+   "group": 15
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l8",
+     "tỉnh_giấc"
+    ],
+    "offset": 0.1
+   },
+   "gain": -13,
+   "pitch": 1.26,
+   "dur": 0.4,
+   "why": "bud opens its eyes, Pip hops: lullaby turned round, two notes up",
+   "group": 15
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l9",
+     "thì"
+    ],
+    "offset": -0.014
+   },
+   "gain": -16,
+   "pitch": 1.04,
+   "dur": 0.04,
+   "why": "twenty days run on the card, every second one ticks",
+   "group": 16
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l9",
+     "thì"
+    ],
+    "offset": 0.024
+   },
+   "gain": -16,
+   "pitch": 1.08,
+   "dur": 0.04,
+   "why": "twenty days run on the card, every second one ticks",
+   "group": 16
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l9",
+     "thì"
+    ],
+    "offset": 0.064
+   },
+   "gain": -16,
+   "pitch": 1.12,
+   "dur": 0.04,
+   "why": "twenty days run on the card, every second one ticks",
+   "group": 16
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l9",
+     "thì"
+    ],
+    "offset": 0.106
+   },
+   "gain": -16,
+   "pitch": 1.16,
+   "dur": 0.04,
+   "why": "twenty days run on the card, every second one ticks",
+   "group": 16
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l9",
+     "thì"
+    ],
+    "offset": 0.152
+   },
+   "gain": -16,
+   "pitch": 1.2,
+   "dur": 0.04,
+   "why": "twenty days run on the card, every second one ticks",
+   "group": 16
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l9",
+     "thì"
+    ],
+    "offset": 0.203
+   },
+   "gain": -16,
+   "pitch": 1.24,
+   "dur": 0.04,
+   "why": "twenty days run on the card, every second one ticks",
+   "group": 16
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l9",
+     "thì"
+    ],
+    "offset": 0.259
+   },
+   "gain": -16,
+   "pitch": 1.28,
+   "dur": 0.04,
+   "why": "twenty days run on the card, every second one ticks",
+   "group": 16
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l9",
+     "thì"
+    ],
+    "offset": 0.323
+   },
+   "gain": -16,
+   "pitch": 1.32,
+   "dur": 0.04,
+   "why": "twenty days run on the card, every second one ticks",
+   "group": 16
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l9",
+     "thì"
+    ],
+    "offset": 0.402
+   },
+   "gain": -16,
+   "pitch": 1.3599999999999999,
+   "dur": 0.04,
+   "why": "twenty days run on the card, every second one ticks",
+   "group": 16
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l9",
+     "thì"
+    ],
+    "offset": 0.51
+   },
+   "gain": -16,
+   "pitch": 1.4,
+   "dur": 0.04,
+   "why": "twenty days run on the card, every second one ticks",
+   "group": 16
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l9",
+     "nhú"
+    ],
+    "offset": -0.08
+   },
+   "gain": -13,
+   "pitch": 1.498,
+   "dur": 0.45,
+   "why": "first pink shows, third note completes the waking, tip pops out",
+   "group": 17
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l9",
+     "nụ"
+    ],
+    "offset": -0.05
+   },
+   "gain": -8,
+   "pitch": 0.75,
+   "dur": 0.14,
+   "why": "first pink shows, third note completes the waking, tip pops out",
+   "group": 17
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l10",
+     "phồng"
+    ],
+    "offset": -0.05
+   },
+   "gain": -10,
+   "pitch": 0.36,
+   "dur": 0.22,
+   "why": "bud swells in three pushes",
+   "group": 18
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l10",
+     "dần"
+    ],
+    "offset": -0.03
+   },
+   "gain": -10,
+   "pitch": 0.43,
+   "dur": 0.22,
+   "why": "bud swells in three pushes",
+   "group": 18
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l10",
+     "lên"
+    ],
+    "offset": -0.03
+   },
+   "gain": -9,
+   "pitch": 0.51,
+   "dur": 0.24,
+   "why": "bud swells in three pushes",
+   "group": 18
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l11",
+     "sớm"
+    ],
+    "offset": -0.06
+   },
+   "gain": -15,
+   "pitch": 0.375,
+   "dur": 0.6,
+   "why": "sun swings in, warm air",
+   "group": 19
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l11",
+     "sớm"
+    ],
+    "offset": 0.0
+   },
+   "gain": -16,
+   "pitch": 0.5,
+   "dur": 0.6,
+   "why": "sun swings in, warm air",
+   "group": 19
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l11",
+     "muộn"
+    ],
+    "offset": -0.14
+   },
+   "gain": -14,
+   "pitch": 1.5,
+   "dur": 0.4,
+   "why": "cloud swings in, cold breath",
+   "group": 20
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l12",
+     0
+    ],
+    "offset": -0.16
+   },
+   "gain": -13,
+   "pitch": 0.8,
+   "dur": 0.36,
+   "why": "camera runs to the warm tree",
+   "group": 21
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l12",
+     "bung"
+    ],
+    "offset": -0.07
+   },
+   "gain": -13.0,
+   "pitch": 1.0,
+   "dur": 0.08,
+   "why": "every flower on the warm tree bursts open at once",
+   "group": 22
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l12",
+     "bung"
+    ],
+    "offset": -0.03
+   },
+   "gain": -14.0,
+   "pitch": 1.3,
+   "dur": 0.08,
+   "why": "every flower on the warm tree bursts open at once",
+   "group": 22
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l12",
+     "bung"
+    ],
+    "offset": 0.01
+   },
+   "gain": -13.0,
+   "pitch": 0.85,
+   "dur": 0.08,
+   "why": "every flower on the warm tree bursts open at once",
+   "group": 22
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l12",
+     "bung"
+    ],
+    "offset": 0.06
+   },
+   "gain": -13.5,
+   "pitch": 1.5,
+   "dur": 0.08,
+   "why": "every flower on the warm tree bursts open at once",
+   "group": 22
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l12",
+     "bung"
+    ],
+    "offset": 0.1
+   },
+   "gain": -12.5,
+   "pitch": 1.15,
+   "dur": 0.08,
+   "why": "every flower on the warm tree bursts open at once",
+   "group": 22
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l12",
+     "bung"
+    ],
+    "offset": 0.17
+   },
+   "gain": -14.5,
+   "pitch": 1.7,
+   "dur": 0.08,
+   "why": "every flower on the warm tree bursts open at once",
+   "group": 22
+  },
+  {
+   "type": "whoosh",
+   "at": {
+    "cue": [
+     "l12",
+     "Rét_đậm"
+    ],
+    "offset": -0.35
+   },
+   "gain": -9,
+   "pitch": 0.65,
+   "dur": 0.33,
+   "why": "camera whips to the cold tree, stops before the word",
+   "group": 23
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l12",
+     "lỡ_hẹn"
+    ],
+    "offset": 0.2
+   },
+   "gain": -10,
+   "pitch": 0.19,
+   "dur": 0.45,
+   "why": "marker has passed the blossom, its cell goes grey: one dull bell",
+   "group": 24
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l13",
+     "trời"
+    ],
+    "offset": 0.09
+   },
+   "gain": -14,
+   "pitch": 1.0,
+   "dur": 0.045,
+   "why": "leaf day slides along the card and settles",
+   "group": 25
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l13",
+     "trời"
+    ],
+    "offset": 0.13
+   },
+   "gain": -14,
+   "pitch": 1.1,
+   "dur": 0.045,
+   "why": "leaf day slides along the card and settles",
+   "group": 25
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l13",
+     "trời"
+    ],
+    "offset": 0.17
+   },
+   "gain": -14,
+   "pitch": 1.2,
+   "dur": 0.045,
+   "why": "leaf day slides along the card and settles",
+   "group": 25
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l13",
+     "trời"
+    ],
+    "offset": 0.35
+   },
+   "gain": -14,
+   "pitch": 1.15,
+   "dur": 0.045,
+   "why": "leaf day slides along the card and settles",
+   "group": 25
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l13",
+     "trời"
+    ],
+    "offset": 0.4
+   },
+   "gain": -14,
+   "pitch": 1.0,
+   "dur": 0.045,
+   "why": "leaf day slides along the card and settles",
+   "group": 25
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l13",
+     "trời"
+    ],
+    "offset": 0.44
+   },
+   "gain": -14,
+   "pitch": 0.88,
+   "dur": 0.045,
+   "why": "leaf day slides along the card and settles",
+   "group": 25
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l13",
+     "ngày"
+    ],
+    "offset": 0.12
+   },
+   "gain": -10,
+   "pitch": 0.9,
+   "dur": 0.14,
+   "why": "leaf day slides along the card and settles",
+   "group": 25
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l14",
+     "lá"
+    ],
+    "offset": -0.06
+   },
+   "gain": -13,
+   "pitch": 1.8,
+   "dur": 0.1,
+   "why": "Pip flicks one leaf away",
+   "group": 26
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l14",
+     "lá"
+    ],
+    "offset": -0.02
+   },
+   "gain": -12,
+   "pitch": 1.5,
+   "dur": 0.24,
+   "why": "Pip flicks one leaf away",
+   "group": 26
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "đánh_thức"
+    ],
+    "offset": 0.046
+   },
+   "gain": -20.5,
+   "pitch": 0.5,
+   "dur": 0.6,
+   "why": "flowers open along the branch, one note each",
+   "group": 27
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "đánh_thức"
+    ],
+    "offset": 0.112
+   },
+   "gain": -20.1,
+   "pitch": 0.63,
+   "dur": 0.6,
+   "why": "flowers open along the branch, one note each",
+   "group": 27
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "đánh_thức"
+    ],
+    "offset": 0.178
+   },
+   "gain": -19.7,
+   "pitch": 0.749,
+   "dur": 0.6,
+   "why": "flowers open along the branch, one note each",
+   "group": 27
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "đánh_thức"
+    ],
+    "offset": 0.222
+   },
+   "gain": -19.3,
+   "pitch": 0.84,
+   "dur": 0.6,
+   "why": "flowers open along the branch, one note each",
+   "group": 27
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "đánh_thức"
+    ],
+    "offset": 0.279
+   },
+   "gain": -18.9,
+   "pitch": 1.0,
+   "dur": 0.6,
+   "why": "flowers open along the branch, one note each",
+   "group": 27
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "đánh_thức"
+    ],
+    "offset": 0.332
+   },
+   "gain": -18.5,
+   "pitch": 1.26,
+   "dur": 0.6,
+   "why": "flowers open along the branch, one note each",
+   "group": 27
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "đánh_thức"
+    ],
+    "offset": 0.398
+   },
+   "gain": -18.1,
+   "pitch": 1.498,
+   "dur": 0.6,
+   "why": "flowers open along the branch, one note each",
+   "group": 27
+  },
+  {
+   "type": "rise",
+   "at": {
+    "cue": [
+     "l14",
+     "đánh_thức"
+    ],
+    "offset": 0.1
+   },
+   "gain": -27,
+   "pitch": 0.7,
+   "dur": 0.5,
+   "why": "THE BLOOM: whole branch in flower, all lullaby notes at once",
+   "group": 28
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l14",
+     "end"
+    ],
+    "offset": 0.02
+   },
+   "gain": -13,
+   "pitch": 0.7,
+   "dur": 0.5,
+   "why": "THE BLOOM: whole branch in flower, all lullaby notes at once",
+   "group": 28
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "end"
+    ],
+    "offset": 0.02
+   },
+   "gain": -9,
+   "pitch": 0.25,
+   "dur": 1.5,
+   "why": "THE BLOOM: whole branch in flower, all lullaby notes at once",
+   "group": 28
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "end"
+    ],
+    "offset": 0.03
+   },
+   "gain": -11,
+   "pitch": 0.375,
+   "dur": 1.4,
+   "why": "THE BLOOM: whole branch in flower, all lullaby notes at once",
+   "group": 28
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "end"
+    ],
+    "offset": 0.05
+   },
+   "gain": -13,
+   "pitch": 0.5,
+   "dur": 1.3,
+   "why": "THE BLOOM: whole branch in flower, all lullaby notes at once",
+   "group": 28
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "end"
+    ],
+    "offset": 0.07
+   },
+   "gain": -15,
+   "pitch": 0.63,
+   "dur": 1.2,
+   "why": "THE BLOOM: whole branch in flower, all lullaby notes at once",
+   "group": 28
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l14",
+     "end"
+    ],
+    "offset": 0.1
+   },
+   "gain": -18,
+   "pitch": 0.749,
+   "dur": 1.0,
+   "why": "THE BLOOM: whole branch in flower, all lullaby notes at once",
+   "group": 28
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l15",
+     "nhớ"
+    ],
+    "offset": 0.13
+   },
+   "gain": -23.0,
+   "pitch": 1.498,
+   "dur": 0.3,
+   "why": "time winds back, flowers close from tip to trunk",
+   "group": 29
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l15",
+     "nhớ"
+    ],
+    "offset": 0.19
+   },
+   "gain": -23.0,
+   "pitch": 1.26,
+   "dur": 0.3,
+   "why": "time winds back, flowers close from tip to trunk",
+   "group": 29
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l15",
+     "nhớ"
+    ],
+    "offset": 0.25
+   },
+   "gain": -23.0,
+   "pitch": 1.0,
+   "dur": 0.3,
+   "why": "time winds back, flowers close from tip to trunk",
+   "group": 29
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l15",
+     "nhớ"
+    ],
+    "offset": 0.31
+   },
+   "gain": -23.0,
+   "pitch": 0.749,
+   "dur": 0.3,
+   "why": "time winds back, flowers close from tip to trunk",
+   "group": 29
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l15",
+     "nhớ"
+    ],
+    "offset": 0.37
+   },
+   "gain": -23.0,
+   "pitch": 0.63,
+   "dur": 0.3,
+   "why": "time winds back, flowers close from tip to trunk",
+   "group": 29
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l15",
+     "end"
+    ],
+    "offset": 0.02
+   },
+   "gain": -13,
+   "pitch": 1.5,
+   "dur": 0.4,
+   "why": "leaves return to the branch and run into the first tug of frame 0",
+   "group": 30
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l15",
+     "end"
+    ],
+    "offset": 0.06
+   },
+   "gain": -12,
+   "pitch": 1.8,
+   "dur": 0.4,
+   "why": "leaves return to the branch and run into the first tug of frame 0",
+   "group": 30
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l15",
+     "end"
+    ],
+    "offset": 0.38
+   },
+   "gain": -10,
+   "pitch": 1.3,
+   "dur": 0.32,
+   "why": "leaves return to the branch and run into the first tug of frame 0",
+   "group": 30
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l15",
+     "end"
+    ],
+    "offset": 0.36
+   },
+   "gain": -9,
+   "pitch": 1.7,
+   "dur": 0.34,
+   "why": "leaves return to the branch and run into the first tug of frame 0",
+   "group": 30
+  }
+ ]
+}

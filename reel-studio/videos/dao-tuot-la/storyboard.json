@@ -1,0 +1,1285 @@
+{
+ "hero": "One peach tree on a field ridge, seen close: a dark slender branch that sweeps from lower left to upper right and never leaves the reel. It is stripped, sleeps, wakes and flowers in place. A calendar card with one pink blossom on the Tết cell hangs from it: the promise.",
+ "shade": 0.9,
+ "tail": 0.7,
+ "rules": [
+  "Times are word cues plus 'offset' in seconds. An action's 'on' time is when its key moment is SEEN; start the move 0.1-0.3 s earlier. Seconds in the text are durations.",
+  "One scene owns each frame (pre/post 0). Joins are same-pose joins: first and last frame of a scene match the named pose to 0.02 units. Idle sway, breathing and shake are 0 at every edge (multiply by a window that is 0 at from and to).",
+  "Each scene builds its own instances with S.prop(). Every prop is a THREE.Group with set({...}), pure: no clock, no random (rng(seed)). Controls left out keep their last value and frames render out of order, so pass EVERY control on EVERY set call. Unknown names throw.",
+  "Between words something always moves: slow sway of the branch (0.6 deg), fog drift, Pip's weight, calendar swinging on its string. No still stretch over 0.5 s.",
+  "Order of the plant is fixed: leaves on, leaves off, bare branch with sleeping buds, bud tip shows, bud swells pink, flower opens. The hero never carries leaves and flowers at the same time (the rewind in s9 passes through the bare branch).",
+  "The leaf is a SUSPECT. Never add: proof stamp, tick, 'thủ phạm', hormone name, formula, molecule, arrow with a claim. Notes 'chờ' appear only together with the label 'Minh hoạ'.",
+  "Nothing essential below y 1600 px (world y -6.4). Nothing bright above y 590 px (world y 3.7): captions live at 318-485 px."
+ ],
+ "poses": {
+  "units": "100 px = 1 unit, frame centre = 0,0, y up. Radians unless written deg. z toward the viewer.",
+  "CAM-0": "default camera: zoom 1, rx 0, tx ty tz 0. Used everywhere unless named.",
+  "CAM-L": "CAM-0 with tx -10.5 (neighbour tree under the sun).",
+  "CAM-R": "CAM-0 with tx 10.5 (neighbour tree under the cold cloud).",
+  "CAM-BLOOM": "zoom 1.08, tx 0, ty -1.0. Only inside s9, never at an edge.",
+  "SCREEN(sx,sy,d)": "place a thing so that it sits at screen unit (sx,sy) at depth d: f=(1-d*zoom/54.44)/zoom; position=(tx+sx*f, ty+sy*f, d); scale=size*f. d=2.4 for the lens, 2.6 for labels. Recompute each frame while the camera moves.",
+  "TREE": "branch origin (trunk foot) at (-3.3,-4.9,0), scale 1, always. TREE-L (-13.8,-4.9,0). TREE-R (7.2,-4.9,0).",
+  "GROUND": "ground origin (top centre) at (0,-4.9,0), always. Top of the ridge y -4.9.",
+  "SKY": "sky at (cam tx, 0, -7): it follows the camera sideways.",
+  "BRANCH CURVE": "world points of the main branch at TREE: u 0 (-2.75,-2.9), u .25 (-1.45,-1.65), u .5 (0.35,-0.95), u .75 (2.15,-0.5), u 1 (3.85,0.05), all z 0; smooth curve through them, exposed as branch.at(u) in local units.",
+  "CAL-HOME": "calendar hole at (3.1,-1.45,0.5), scale 1, rotation 0. The card covers x 1.75..4.45, y -1.45..-4.75. Its string goes up to the branch. L and R trees have their own card at the same place relative to their tree (x 3.1-10.5 and 3.1+10.5).",
+  "LENS-ON": "lens at SCREEN(-1.5,-1.9,2.4), size 1 (radius 3.1), rotation.z 0. Covers x -4.6..1.6, y 1.2..-5.0, so the calendar beside it stays readable. LENS-OFF: SCREEN(-9.5,-1.9,2.4).",
+  "NOTE-LABEL": "label 'Minh hoạ', 46 px bold, white 85%, at SCREEN(-1.5,-5.4,2.6) = y 1500 px, on the dark soil.",
+  "HOME-AGE": "age(u) = (0.42-u)*2.5 seconds. Left of Pip's hands (u < .42) the leaves are in the air, lower the further left; right of them all leaves still sit on the twigs.",
+  "HOME": "Frame 0 and last frame. CAM-0. branch: age HOME-AGE, bud 0, bloom 0, ghost 0, petals null, sway 0, dim 0, glow 0, twitch 0. ground pile 0.4. sky warm 0, cold 0, drift 0. calendar at CAL-HOME: now null, leafAt null, from null, tet 1, pulse 0, span 0, days 0, swing 0. No lens, no weather. Pip at PIP-HANG.",
+  "PIP-HANG": "Pip hangs under the branch by both hands at u .42: feet (-0.22,-2.65,0.55), s 0.9, turn 0.3, lean -0.12, squash 0, both hands aimed at branch.at(.42) +-0.14 along the curve, z 0.15, eyes effort.",
+  "PIP-SIT": "Pip sits on the top edge of the calendar card: feet (3.1,-1.62,0.8), s 0.7, turn -0.3, lean 0, squash 0, armL armR 0.12, eyes open. Head top about y 0.1, so it is under every giant word.",
+  "PIP-GROUND": "feet (0.5,-4.9,1.2), s 0.9, turn 0.2, lean 0, squash 0, arms 0.12, eyes open.",
+  "SUN-HI": "weather sun at SCREEN(-3.3,2.5,-3). CLOUD-HI: cloud at SCREEN(3.1,2.6,-3). SUN-LOW / CLOUD-LOW: SCREEN(-3.5,0.1,-3) of CAM-L / CAM-R: the empty corner above the trunk, clear of the giant word."
+ },
+ "props": [
+  {
+   "id": "branch",
+   "what": "HERO. Trunk, one main branch and 5 side twigs of a peach tree, with leaves, buds and flowers that are all driven by controls. Used 1x in most scenes, 3x in s7 and s8.",
+   "parts": [
+    "wood: trunk foot (0,0,0) radius .24 to (0.35,1.1), then the main branch along BRANCH CURVE, radius .15 at u 0 to .045 at u 1. Dark red-brown #5A3A33, lit side #8A5F52, matte, thin pale rings and small spots, a slight kink at every node. Tubes 8 sides, one merged mesh",
+    "5 side twigs, radius .05 to .025, ends in world units at TREE: from u .20 to (-1.55,0.15); u .40 to (0.15,0.75); u .56 down to (1.35,-1.75); u .66 to (1.95,0.85); u .86 to (3.35,1.05). Nothing of the tree above world y 1.25, flowers included",
+    "26 nodes: 14 on the main branch, 12 on the twigs. Every node has a value u (main: its u; twig: u of its root + 0.03 per node). Expose g.nodes [{u,pos,dir}] and g.at(u)",
+    "44 leaves, 1-2 per node: narrow lance shape, 1.25 long, 0.28 wide, long fine tip, folded a little along the midrib, curved down, short stalk; #4E8A3C to #7FAE4B by rng, paler midrib as vertex colour. InstancedMesh, about 40 triangles",
+    "buds: groups of 2-3 exactly where a leaf stalk joined, 60 in all. Asleep 0.15 x 0.10, grey-brown scales #7D6A58. InstancedMesh scales (lathe, 8 sides) + InstancedMesh pink tip",
+    "32 flowers, at most 2 per node, diameter 0.62: FIVE separate round petals with a small notch, slightly cupped, #F48FB1 at the edge to #FBC9D8 inside, deep pink heart #C2185B, 12 thin stamens with yellow dots #FFD54F, short red-brown cup. Petals: one InstancedMesh of 160; hearts, stamens: one InstancedMesh each",
+    "7 dashed five-petal outlines, white #FCFAF8, diameter 0.95, at nodes near u .15 .30 .45 .55 .68 .80 .95: InstancedMesh of one textured quad, facing +z",
+    "14 loose petals for the fall"
+   ],
+   "controls": [
+    "age: number or function(u) -> seconds since the leaf was pulled off. < 0 = on the twig. 0..1.1 = flight: 0.1 s jerk toward +x, then falls with gravity 9 units/s2, drag, spin and a small flutter (seed per leaf), lands at local y 0. > 1.1 = scale to 0 within 0.1. Default -1",
+    "bud: number or function(u) -> 0..1. 0 asleep; 0.35 scales part, small round tip out; 0.8 fat and pink, 2.4x longer, still closed; 1 about to open. Default 0",
+    "bloom: number or function(u) -> 0..1. 0 closed (only the bud is seen), 1 open; petals unfold one after the other with a small overshoot, the bud shrinks into the cup. Default 0",
+    "ghost: number or function(u) -> 0..1 outline draws in (scale .6 to 1 and opacity). Default 0",
+    "twitch: function(u) or number 0..1: the bud jumps 12 deg and 15% longer. Default 0",
+    "glow 0..1: leaves get a warm light on them (emissive), default 0",
+    "petals: null or seconds since the petal fall began",
+    "sway: radians at the tip, bends the whole curve from the trunk up, default 0. Leaves, buds and the calendar string follow via g.at(u)",
+    "dim 0..1: everything darker by 45%, default 0",
+    "seed (at build): other leaf angles and flower nodes for the two neighbours"
+   ],
+   "size_units": "Origin: trunk foot. Spans local x -0.3..7.3, y 0..6.15. Budget: under 30k triangles and 12 draw calls for one tree; one shared matte MeshStandardMaterial per instanced set, no clearcoat, no transparency except the outlines. setMatrixAt only, no geometry rebuilds except the wood when sway changes (or bend it by rotating two groups)."
+  },
+  {
+   "id": "ground",
+   "what": "THE STAGE. A raised soil ridge in a peach field, front cut smooth, with a little straw.",
+   "parts": [
+    "ridge 44 wide, 6 deep, soft rounded top edge, dark soil #3A2C27, top lit #5B463C, few clods (InstancedMesh 60)",
+    "front goes straight down to y -5 local, so the lower frame is calm dark soil",
+    "30 fallen leaves lying flat on top, x -3.5..4 local (InstancedMesh), same leaf as in branch",
+    "thin row of blurred far trees and two bamboo stakes at z -5.5, pale blue-grey #93A5B3, no detail"
+   ],
+   "controls": [
+    "pile 0..1: how many of the fallen leaves lie there (they scale in one by one), default 0",
+    "petals 0..1: pink petals lying on the soil, default 0"
+   ],
+   "size_units": "Origin: top centre. Placed at (0,-4.9,0). Under 8k triangles."
+  },
+  {
+   "id": "sky",
+   "what": "Winter sky with ground fog. Giant words are drawn BEHIND all 3D, so this plane must be see-through at the top.",
+   "parts": [
+    "one plane 13.5 x 23 with a smooth vertical gradient, colour and alpha: world y -3 and lower #C3D0DC alpha 1; y -1 #A9BAC9 alpha .92; y 0.5 #8699AB alpha .7; y 1.3 #6F8296 alpha .48; y 2.5 #56687B alpha .32; y 3.7 #41505F alpha .15; y 4.4 and higher alpha .06",
+    "two soft fog bands, 30 wide, between y -4.5 and -1, white alpha .25",
+    "warm version: y -3 #FBD3BF, y -1 #F5B3AC, y 0.5 #D98FA0, y 1.3 #A86E88, y 2.5 #70506B; same alphas",
+    "cold version: y -3 #9FB0BF, y -1 #7E93A7, upper part #4B5E73; same alphas"
+   ],
+   "controls": [
+    "warm 0..1, cold 0..1: cross-fade",
+    "drift: units, moves the fog bands sideways (loops every 15 units)"
+   ],
+   "size_units": "Origin: centre, z -7, unlit (MeshBasicMaterial, depthWrite false, no shadow, renderOrder -5). Test with a cream giant word behind it: letters against sky at least 4:1 in their upper two thirds, and caption grey #808080 at least 3.5:1 at y 360 px."
+  },
+  {
+   "id": "weather",
+   "what": "A small low sun and a small cold cloud. Simple, matte, same toy-like finish as Pip.",
+   "parts": [
+    "sun: disc-like sphere radius 0.75, #FFC46B, soft halo radius 1.5 at 35%, 10 short rounded rays that turn slowly",
+    "cloud: 5 merged spheres 2.3 wide, 1.2 high, grey-blue #8FA3B8, darker foot, one curled wind line #DCE7F0",
+    "cold wind: 24 thin slanted streaks (InstancedMesh) in a box 9 x 6 below and right of the cloud, white 45%"
+   ],
+   "controls": [
+    "what 'sun' | 'cloud' (at build)",
+    "on 0..1: scales in with a small overshoot",
+    "turn: radians of the rays",
+    "wind 0..1: streaks visible, windT: seconds, moves them along their direction (repeats)"
+   ],
+   "size_units": "Origin: centre of the body."
+  },
+  {
+   "id": "lens",
+   "what": "Big round magnifier with a built-in close-up of one peach node (slim leaf bud in the middle, a flower bud on each side) and the leaf next to it. 'The bud' = the HERO, the right flower bud. Opaque, hides what is behind it.",
+   "parts": [
+    "steel ring, outer radius 3.1, inner 2.85, 0.3 deep; short bamboo handle toward lower left (-135 deg), 1.2 long",
+    "disc #2B3A48 with a soft lighter centre #40566A; everything inside is clipped to radius 2.85",
+    "twig: from (-2.9,-1.55) to (2.9,-0.95), radius .30, same wood as branch, node swelling at (0.25,-1.2)",
+    "hero flower bud, foot at (0.92,-0.9), leaning 9 deg to the right. Asleep 1.7 tall x 1.12 wide, 6 soft fuzzy grey-brown scales. Second flower bud at (-0.52,-1.02), 74%, does the same a little later. Middle: slim pointed brown LEAF bud at (0.2,-0.98), 1.1 tall, stays closed in every state",
+    "leaf: stalk from (0.0,-1.0) to (-0.75,0.15); lance blade from there to (-2.55,2.3) and past the rim, 0.85 wide, clear midrib and side veins, #5C9A43. Without leaf: a small half-moon scar at (0.0,-1.0)",
+    "path of the notes, dotted thin line: (-1.45,1.05) > (-0.85,0.62) > (-0.2,0.38) > (0.48,0.06), ends on the hero bud",
+    "4 paper notes 0.95 x 0.60, cream #FFF4DC, one folded corner, word 'chờ' 46 px bold ink #16171A, always upright",
+    "face on the bud: two eyelids as thin dark arcs (shut) or two small dark eyes (open), at 55% of the bud height",
+    "three letters 'z' 40-56 px, cream, above the bud",
+    "tag 'Nghi phạm số 1', 46 px bold, white on ink pill, at (-0.65,1.95), with a short pin to the leaf"
+   ],
+   "controls": [
+    "leaf 0..1: grows out of the scar (stalk first, then the blade unrolls); 0 = scar only",
+    "spot 0..1: light cone on the leaf, rest of the picture 25% darker",
+    "tag 0..1",
+    "path 0..1: dotted line visible",
+    "notes: array of up to 4 values 0..1 = place of each note on the path; below 0 = hidden; scale in over 0..0.1; above 0.92 it presses on the bud and fades by 1",
+    "fall 0..1: the note at index 0 loses its hold, tips, drops to y -2.6 and fades",
+    "bud 0..1: same meaning as in branch (0 asleep, .35 round pale tip out 0.25 above the scales, .8 2.55 tall x 1.84 wide and pink #EE86A8, scales pushed down to a cup). Never opens into a flower in the lens",
+    "breathe -1..1: bud 4% bigger or smaller",
+    "tight 0..1: scales close firmly, bud 6% slimmer",
+    "eyes 'shut' | 'open' | 'none'",
+    "zzz: null or seconds (letters rise and fade, one every 0.5 s)",
+    "ring 0..1: soft yellow ring draws round the hero bud (right flower bud)",
+    "focus 0..1: blurred/dim to sharp",
+    "tilt: radians, the whole lens"
+   ],
+   "size_units": "Origin: centre of the glass, faces +z. Under 25k triangles. Notes and scales instanced."
+  },
+  {
+   "id": "calendar",
+   "what": "Plain hanging card calendar. No digits, no month name, no brand. Every dot is a day; one cell is Tết.",
+   "parts": [
+    "card 2.7 x 3.3 x 0.08, warm white #F6EFE2 kept at 85% brightness so it does not outshine the branch, rounded corners, hole on top, string up to the branch (pass the end point)",
+    "red head band 0.68 high #C8402F with 'TẾT' (60 px bold, cream) and a small five-petal blossom beside it",
+    "56 day dots in 8 rows of 7, pitch 0.33, radius 0.105, #B9AE9B; index 0 top left, 48 = TẾT (end of row 7), 49-55 = days after it",
+    "Tết cell: five-petal pink blossom 0.36 with a red ring",
+    "marker 'now': orange ring #FF8A3C radius 0.17, and days between `from` and `now` filled orange",
+    "small green leaf 0.34 on the cell of the stripping day"
+   ],
+   "controls": [
+    "now: null or 0..55 (fraction moves along the row, jumps to the next row in the last 10%)",
+    "from: null or index: filled trail between from and now",
+    "leafAt: null or index",
+    "tet 0..1: blossom visible, pulse 0..1: blossom 30% bigger with a light ring",
+    "span 0..1: bracket along the left edge from row of leafAt to row 7 with pill 'hơn một tháng' (46 px) left of the card",
+    "days 0..1: pill 'khoảng 20 ngày' (46 px) under the card at local y -3.6",
+    "swing: radians about the hole",
+    "end: [x,y,z] where the string is tied, in local units (default (0,1.0,-0.45))"
+   ],
+   "size_units": "Origin: the hole at the top centre; card hangs to y -3.3. Under 6k triangles; dots instanced."
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "from": "start",
+   "to": [
+    "l3",
+    0
+   ],
+   "lines": [
+    "l1",
+    "l2"
+   ],
+   "props": [
+    "branch",
+    "ground",
+    "sky",
+    "calendar"
+   ],
+   "enter": "HOME. This is also the last frame of the reel.",
+   "action": [
+    {
+     "on": [
+      "l1",
+      0
+     ],
+     "do": "In motion from frame 0: leaves left of Pip keep falling (age(u) = HOME-AGE + t for u < .42), Pip swings and tugs; his hands creep from u .42 to .52 until 'vặt', each leaf lets go as the hands pass it (age(u) = t - time the hands reach u)"
+    },
+    {
+     "on": [
+      "l1",
+      "nở"
+     ],
+     "do": "Calendar: pulse 0 to 1 to 0 on the Tết blossom, card swings 3 deg. The promise"
+    },
+    {
+     "on": [
+      "l1",
+      "Tết"
+     ],
+     "do": "Pip glances at the blossom, then back at the twig"
+    },
+    {
+     "on": [
+      "l1",
+      "vặt"
+     ],
+     "do": "Zip: Pip slides along the branch, hands u .52 to .96 in 0.34 s; all leaves burst off behind him in a row. Branch bends 2 deg and springs back"
+    },
+    {
+     "on": [
+      "l1",
+      "trụi"
+     ],
+     "do": "Hands at the tip, last leaf gone. Bare dark branch against the fog. Giant TRỤI above it. Ground pile 0.4 to 1 while the leaves land"
+    },
+    {
+     "on": [
+      "l2",
+      0
+     ],
+     "do": "Pip lets go, drops onto the card: PIP-SIT, squash on landing, card swings 5 deg"
+    },
+    {
+     "on": [
+      "l2",
+      "cành"
+     ],
+     "do": "Branch creaks: sway 1.5 deg and back. Pip looks along it, left and back"
+    },
+    {
+     "on": [
+      "l2",
+      "gì"
+     ],
+     "do": "Seven dashed flower outlines draw in along the branch, left to right (ghost, 0.3 s), all empty"
+    },
+    {
+     "on": [
+      "l2",
+      "nở"
+     ],
+     "do": "Outlines pulse once (ghost 1 to .7 to 1) and stay empty. Giant NỞ?. Pip shrugs, arms 0.35, eyes wide"
+    }
+   ],
+   "exit": "CAM-0. branch age 9 (no leaves), bud 0, bloom 0, ghost 0, twitch 0, glow 0, petals null, sway 0, dim 0 except ghost 1. ground pile 1. sky 0/0. calendar CAL-HOME: now null, from null, leafAt null, tet 1, pulse 0, span 0, days 0, swing 0. Pip PIP-SIT.",
+   "transition": "Same picture goes on; the outlines fade and a lens slides over the branch.",
+   "mascot": "Hangs on the branch and strips it like a zip line, then sits on the calendar and shrugs",
+   "camera": "CAM-0, locked; 0.05 shake on 'vặt'",
+   "labels": [],
+   "sound": [
+    "leaf rustle from frame 0",
+    "tiny bell on nở",
+    "fast tearing leaf zip on vặt, patter of falling leaves",
+    "wood creak on cành",
+    "seven soft pencil ticks on gì"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s2",
+   "from": [
+    "l3",
+    0
+   ],
+   "to": [
+    "l5",
+    0
+   ],
+   "lines": [
+    "l3",
+    "l4"
+   ],
+   "props": [
+    "branch",
+    "ground",
+    "sky",
+    "calendar",
+    "lens"
+   ],
+   "enter": "Exactly s1 exit. Lens LENS-OFF, leaf 0, bud 0, eyes 'none', focus 0.2, everything else 0.",
+   "action": [
+    {
+     "on": [
+      "l3",
+      "sát"
+     ],
+     "do": "Lens slides in from the left to LENS-ON in 0.3 s, small overshoot; outlines fade out (ghost 1 to 0). Pip reaches out his left hand and stops it at the rim"
+    },
+    {
+     "on": [
+      "l3",
+      "cành"
+     ],
+     "do": "focus 0.2 to 1: bare twig, a leaf scar and a tiny closed bud"
+    },
+    {
+     "on": [
+      "l3",
+      "nhé"
+     ],
+     "do": "Pip leans toward the glass, lens tilts 3 deg and back"
+    },
+    {
+     "on": [
+      "l3",
+      "Mầm_hoa"
+     ],
+     "do": "ring 0 to 1 round the bud in 0.25 s; bud twitches once"
+    },
+    {
+     "on": [
+      "l3",
+      "sẵn"
+     ],
+     "do": "On the free right part of the branch the buds answer: twitch runs from u .75 to 1, so the viewer sees they are everywhere"
+    },
+    {
+     "on": [
+      "l4",
+      0
+     ],
+     "do": "ring out. Bud breathes slowly: breathe sine, period 1.4 s"
+    },
+    {
+     "on": [
+      "l4",
+      "đang"
+     ],
+     "do": "eyes 'shut' fade in on the bud; first 'z' rises (zzz from 0)"
+    },
+    {
+     "on": [
+      "l4",
+      "ngủ"
+     ],
+     "do": "tight 0 to 1: scales close firmly. Giant NGỦ above the lens. Pip puts a hand to his mouth, eyes shut for 0.3 s"
+    }
+   ],
+   "exit": "CAM-0. branch age 9 (no leaves), bud 0, bloom 0, ghost 0, twitch 0, glow 0, petals null, sway 0, dim 0. ground pile 1. sky 0/0. calendar CAL-HOME: now null, from null, leafAt null, tet 1, pulse 0, span 0, days 0, swing 0. lens LENS-ON, focus 1, spot 0, tag 0, path 0, notes all hidden, fall 0, breathe 0, tight 0, ring 0, tilt 0 except tight 1; leaf 0, bud 0, eyes 'shut', zzz = 1.0. Pip PIP-SIT.",
+   "transition": "Same lens goes on; the leaf grows back in s3.",
+   "mascot": "Stops the lens, peers in, hushes",
+   "camera": "CAM-0, locked",
+   "labels": [
+    "Minh hoạ (NOTE-LABEL, from 'đang', because the bud gets eyelids)"
+   ],
+   "sound": [
+    "glass slide",
+    "focus click on cành",
+    "soft ping on mầm hoa",
+    "slow breath from l4",
+    "three falling music-box notes on ngủ"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s3",
+   "from": [
+    "l5",
+    0
+   ],
+   "to": [
+    "l6",
+    0
+   ],
+   "lines": [
+    "l5"
+   ],
+   "props": [
+    "branch",
+    "ground",
+    "sky",
+    "calendar",
+    "lens"
+   ],
+   "enter": "Exactly s2 exit. Label on.",
+   "action": [
+    {
+     "on": [
+      "l5",
+      "ru"
+     ],
+     "do": "Lens rocks like a cradle: tilt +-4 deg, two swings until 'ngủ'; zzz goes on"
+    },
+    {
+     "on": [
+      "l5",
+      "ngủ"
+     ],
+     "do": "Rocking stops. Pip looks round: who did it? eyes wide, turn -0.6, then 0.3"
+    },
+    {
+     "on": [
+      "l5",
+      "Nghi_phạm"
+     ],
+     "do": "Time winds back: leaf 0 to 1 in 0.35 s beside the bud. At the same time all leaves fly up again outside the lens (branch age 1.2 to -1 in 0.5 s, ground pile 1 to 0)"
+    },
+    {
+     "on": [
+      "l5",
+      "số_một"
+     ],
+     "do": "Tag 'Nghi phạm số 1' drops onto the leaf, small bounce"
+    },
+    {
+     "on": [
+      "l5",
+      "chiếc"
+     ],
+     "do": "spot 0 to 1: light cone finds the leaf"
+    },
+    {
+     "on": [
+      "l5",
+      "lá"
+     ],
+     "do": "Leaf gives a guilty shiver. Giant LÁ?. Pip points at it, arm stretched"
+    }
+   ],
+   "exit": "CAM-0. branch age -1 (all leaves), everything else 0. ground pile 0. sky 0/0. calendar CAL-HOME: now null, from null, leafAt null, tet 1, pulse 0, span 0, days 0, swing 0. lens LENS-ON, focus 1, spot 0, tag 0, path 0, notes all hidden, fall 0, breathe 0, tight 0, ring 0, tilt 0 except leaf 1, tag 1, spot 1, tight 1; bud 0, eyes 'shut', zzz = 3.0. Pip PIP-SIT.",
+   "transition": "Same lens goes on; the leaf starts writing.",
+   "mascot": "Detective: looks round, then points at the leaf",
+   "camera": "CAM-0, locked",
+   "labels": [
+    "Nghi phạm số 1",
+    "Minh hoạ"
+   ],
+   "sound": [
+    "cradle creak on ru",
+    "reversed leaf rustle on nghi phạm",
+    "tag stamp, paper not metal",
+    "lamp click on chiếc",
+    "low two-note question on lá"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s4",
+   "from": [
+    "l6",
+    0
+   ],
+   "to": [
+    "l7",
+    0
+   ],
+   "lines": [
+    "l6"
+   ],
+   "props": [
+    "branch",
+    "ground",
+    "sky",
+    "calendar",
+    "lens"
+   ],
+   "enter": "Exactly s3 exit. Giant LÁ? still up for 0.3 s.",
+   "action": [
+    {
+     "on": [
+      "l6",
+      0
+     ],
+     "do": "spot 1 to 0 in 0.25 s, tag stays. path 0 to 1: dotted line from leaf to bud"
+    },
+    {
+     "on": [
+      "l6",
+      "đó"
+     ],
+     "do": "tight 1 to 0; the bud stretches, eyes 'open', bud 0 to 0.22: it wants to wake. zzz null"
+    },
+    {
+     "on": [
+      "l6",
+      "cứ"
+     ],
+     "do": "First note 'chờ' comes out of the leaf and glides down the line"
+    },
+    {
+     "on": [
+      "l6",
+      "nhắn"
+     ],
+     "do": "Notes 2 and 3 follow 0.16 s apart, like a stream"
+    },
+    {
+     "on": [
+      "l6",
+      "khoan"
+     ],
+     "do": "First note presses on the bud: bud 0.22 to 0, tight to 1, eyes 'shut'. Lens jolts 0.05. Pip holds up a flat hand: stop"
+    },
+    {
+     "on": [
+      "l6",
+      "nở"
+     ],
+     "do": "Second note lands, bud sinks 4% (breathe -1)"
+    },
+    {
+     "on": [
+      "l6",
+      "vội"
+     ],
+     "do": "Third note lands. zzz starts again. Pip yawns"
+    }
+   ],
+   "exit": "CAM-0. branch age -1, everything else 0. ground pile 0. sky 0/0. calendar CAL-HOME: now null, from null, leafAt null, tet 1, pulse 0, span 0, days 0, swing 0. lens LENS-ON, focus 1, spot 0, tag 0, path 0, notes all hidden, fall 0, breathe 0, tight 0, ring 0, tilt 0 except leaf 1, tag 1, path 1, tight 1; bud 0, eyes 'shut', zzz = 0.5, all notes hidden. Pip PIP-SIT.",
+   "transition": "Lens slides off left; the whole leafy branch is back.",
+   "mascot": "Copies the leaf's message with a stop hand, yawns",
+   "camera": "CAM-0, locked",
+   "labels": [
+    "Nghi phạm số 1",
+    "chờ (on the notes)",
+    "Minh hoạ"
+   ],
+   "sound": [
+    "dotted line: soft ticks",
+    "three paper flicks on cứ, nhắn",
+    "padded stop on khoan",
+    "music box again, slower, on vội"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s5",
+   "from": [
+    "l7",
+    0
+   ],
+   "to": [
+    "l8",
+    0
+   ],
+   "lines": [
+    "l7"
+   ],
+   "props": [
+    "branch",
+    "ground",
+    "sky",
+    "calendar",
+    "lens"
+   ],
+   "enter": "Exactly s4 exit.",
+   "action": [
+    {
+     "on": [
+      "l7",
+      0
+     ],
+     "do": "Lens to LENS-OFF in 0.25 s, label goes with it. Pip jumps from the card to PIP-HANG at the branch (arc, lands on 'hơn')"
+    },
+    {
+     "on": [
+      "l7",
+      "Tết"
+     ],
+     "do": "Calendar grows about its hole: scale 1 to 1.3, hole to (2.75,-1.2,0.9). Tết blossom pulses; now = 48"
+    },
+    {
+     "on": [
+      "l7",
+      "hơn"
+     ],
+     "do": "Marker steps back from Tết, row by row, filling the days: now 48 to 8 in 0.45 s with from 48"
+    },
+    {
+     "on": [
+      "l7",
+      "tháng"
+     ],
+     "do": "Marker stops, leaf sign pops on that cell (leafAt 8), span 0 to 1 with pill 'hơn một tháng'"
+    },
+    {
+     "on": [
+      "l7",
+      "người"
+     ],
+     "do": "Calendar back to CAL-HOME, scale 1, span 0, now null, from null; leafAt stays 8. Pip grips at u .05 (slides there), eyes effort"
+    },
+    {
+     "on": [
+      "l7",
+      "tuốt"
+     ],
+     "do": "Pip rushes along the branch: hands u .05 to .96 in 0.4 s, leaves burst off in a row (age(u) = t - hand time). Giant TUỐT"
+    },
+    {
+     "on": [
+      "l7",
+      "sạch"
+     ],
+     "do": "Hands at the tip; last leaf jumps. Ground pile 0 to 1"
+    },
+    {
+     "on": [
+      "l7",
+      "lá"
+     ],
+     "do": "Bare branch springs, sway 2 deg damped. Pip drops to PIP-SIT, wipes his brow"
+    }
+   ],
+   "exit": "CAM-0. branch age 9 (no leaves), bud 0, bloom 0, ghost 0, twitch 0, glow 0, petals null, sway 0, dim 0. ground pile 1. sky 0/0. calendar CAL-HOME: now null, from null, leafAt null, tet 1, pulse 0, span 0, days 0, swing 0 except leafAt 8. Lens gone (LENS-OFF). Pip PIP-SIT.",
+   "transition": "Same picture goes on; the lens comes back to the same bud.",
+   "mascot": "Jumps up and strips the whole branch in one run",
+   "camera": "CAM-0, locked; 0.05 shake on 'tuốt'",
+   "labels": [
+    "hơn một tháng"
+   ],
+   "sound": [
+    "glass slide out",
+    "calendar ticks running backwards on hơn",
+    "pop on tháng",
+    "long tearing leaf zip on tuốt, patter on sạch"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s6",
+   "from": [
+    "l8",
+    0
+   ],
+   "to": [
+    "l11",
+    0
+   ],
+   "lines": [
+    "l8",
+    "l9",
+    "l10"
+   ],
+   "props": [
+    "branch",
+    "ground",
+    "sky",
+    "calendar",
+    "lens"
+   ],
+   "enter": "Exactly s5 exit. Lens LENS-OFF with leaf 0, tag 0, path 1, one note at 0.35, bud 0, tight 1, eyes 'shut', focus 1.",
+   "action": [
+    {
+     "on": [
+      "l8",
+      "Hết"
+     ],
+     "do": "Lens is in (LENS-ON, 0.26 s). No leaf now, only the scar. The last note 'chờ' stops in the middle of the line and loses its hold (fall 0 to 1 until 'nhắn'). Label Minh hoạ on"
+    },
+    {
+     "on": [
+      "l8",
+      "lời_nhắn"
+     ],
+     "do": "Dotted line goes out from the leaf end (path 1 to 0). Half a second of calm: nothing comes any more",
+     "offset": 0.15
+    },
+    {
+     "on": [
+      "l8",
+      "mầm_hoa"
+     ],
+     "do": "tight 1 to 0, bud stretches (breathe +1)"
+    },
+    {
+     "on": [
+      "l8",
+      "tỉnh_giấc"
+     ],
+     "do": "eyes 'open', bud 0 to 0.12 with a hop. On the free part of the branch the buds twitch one after another (u .75 to 1). Giant TỈNH GIẤC. Pip throws his arms up"
+    },
+    {
+     "on": [
+      "l9",
+      "Thanh_Hoá"
+     ],
+     "do": "Calendar: now = 8 on the leaf cell, from 8. eyes fade to 'none' (from here the bud is shown as it is)"
+    },
+    {
+     "on": [
+      "l9",
+      "chừng"
+     ],
+     "do": "Marker runs forward through the days: 8 to 28, arrives on 'hai_mươi' +0.15"
+    },
+    {
+     "on": [
+      "l9",
+      "hai_mươi"
+     ],
+     "do": "Marker stops, pill 'khoảng 20 ngày' (days 1)",
+     "offset": 0.15
+    },
+    {
+     "on": [
+      "l9",
+      "nhú"
+     ],
+     "do": "Scales part: bud 0.12 to 0.35, small round tip pushes out"
+    },
+    {
+     "on": [
+      "l9",
+      "nụ"
+     ],
+     "do": "Tip pops clear, tiny overshoot. Giant NỤ. Same on the branch outside (bud 0.35)"
+    },
+    {
+     "on": [
+      "l10",
+      0
+     ],
+     "do": "days 1 to 0, marker moves on 28 to 38 until the end of the line"
+    },
+    {
+     "on": [
+      "l10",
+      "phồng"
+     ],
+     "do": "Bud swells in three soft pumps, 0.35 to 0.8, pink shows; branch buds do the same"
+    },
+    {
+     "on": [
+      "l10",
+      "lên"
+     ],
+     "do": "Third pump done. Pip puffs his own cheeks: squash -0.1 to 0.1"
+    }
+   ],
+   "exit": "CAM-0. branch age 9 (no leaves), bud 0, bloom 0, ghost 0, twitch 0, glow 0, petals null, sway 0, dim 0 except bud 0.8. ground pile 1. sky 0/0. calendar CAL-HOME: now null, from null, leafAt null, tet 1, pulse 0, span 0, days 0, swing 0 except leafAt 8, from 8, now 38. lens LENS-ON, focus 1, spot 0, tag 0, path 0, notes all hidden, fall 0, breathe 0, tight 0, ring 0, tilt 0; leaf 0, bud 0.8, eyes 'none', zzz null. Pip PIP-SIT.",
+   "transition": "Lens slides off left; the same fat buds sit on the branch.",
+   "mascot": "Celebrates the waking, counts the days, puffs up with the bud",
+   "camera": "CAM-0, locked",
+   "labels": [
+    "chờ (one last note)",
+    "Minh hoạ",
+    "khoảng 20 ngày"
+   ],
+   "sound": [
+    "glass slide",
+    "paper flutter down on hết",
+    "silence, then bright small chime on tỉnh giấc",
+    "20 quick soft ticks",
+    "cork-like pop on nụ",
+    "three soft rubber swells on phồng"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s7",
+   "from": [
+    "l11",
+    0
+   ],
+   "to": [
+    "l13",
+    0
+   ],
+   "lines": [
+    "l11",
+    "l12"
+   ],
+   "props": [
+    "branch x3",
+    "ground",
+    "sky",
+    "calendar x3",
+    "lens",
+    "weather x2"
+   ],
+   "enter": "Exactly s6 exit. TREE-L and TREE-R stand ready outside the frame, both age 9, bud 0.8, each with its own card: leafAt 8, from 8, now 38.",
+   "action": [
+    {
+     "on": [
+      "l11",
+      0
+     ],
+     "do": "Lens to LENS-OFF in 0.25 s, label out. Pip jumps to PIP-GROUND. Swollen pink buds all along the hero branch"
+    },
+    {
+     "on": [
+      "l11",
+      "sớm"
+     ],
+     "do": "Sun swings in from the left to SUN-HI, sky warm 0 to 0.5 on that side (whole sky is fine)"
+    },
+    {
+     "on": [
+      "l11",
+      "muộn"
+     ],
+     "do": "Cloud swings in from the right to CLOUD-HI, warm to 0.2, cold to 0.3. Pip looks left, then right"
+    },
+    {
+     "on": [
+      "l11",
+      "trời"
+     ],
+     "do": "Pip looks up between them, both arms half up (0.4). Branch shivers"
+    },
+    {
+     "on": [
+      "l12",
+      0
+     ],
+     "do": "Camera runs left: CAM-0 to CAM-L in 0.4 s. Sun goes down to SUN-LOW there, warm to 1, cold 0. Neighbour tree under the sun"
+    },
+    {
+     "on": [
+      "l12",
+      "bung"
+     ],
+     "do": "Left tree bursts into flower at once: bloom wave u 0 to 1 in 0.3 s; its marker has gone 38 to 41 only, a week before the blossom cell. Giant BUNG"
+    },
+    {
+     "on": [
+      "l12",
+      "Tết"
+     ],
+     "do": "Its Tết cell pulses, still empty days between marker and Tết; two petals already fall (petals 0)"
+    },
+    {
+     "on": [
+      "l12",
+      "Rét_đậm"
+     ],
+     "do": "Whip right past the hero: CAM-L to CAM-R in 0.45 s, arrived on the word. Cloud at CLOUD-LOW, cold 1, warm 0, wind 1"
+    },
+    {
+     "on": [
+      "l12",
+      "thì#2"
+     ],
+     "do": "Right tree: buds shiver, shut (bud 0.8 to 0.6). Its marker walks on: 38 to 48"
+    },
+    {
+     "on": [
+      "l12",
+      "lỡ_hẹn"
+     ],
+     "do": "Marker passes the Tết blossom, 48 to 51, blossom cell dims (tet 1 to 0.35). Not one flower open. Giant LỠ HẸN"
+    }
+   ],
+   "exit": "CAM-R. Hero: branch age 9 (no leaves), bud 0, bloom 0, ghost 0, twitch 0, glow 0, petals null, sway 0, dim 0 except bud 0.8; its card leafAt 8, from 8, now 38. TREE-R: age 9, bud 0.6, bloom 0; card leafAt 8, from 8, now 51, tet 0.35. TREE-L: bloom 1 (not visible). ground pile 1. sky warm 0, cold 1. cloud at CLOUD-LOW on 1, wind 1. Lens gone. Pip PIP-GROUND (out of view).",
+   "transition": "Camera runs back to the hero in s8.",
+   "mascot": "Looks up at sun and cloud; the two what-if trees play without him",
+   "camera": "CAM-0, CAM-L on 'Ấm', CAM-R on 'Rét_đậm'. Ease inOut, full motion blur",
+   "labels": [
+    "Minh hoạ (SCREEN(0,-5.4,2.6), from l12 to the end)"
+   ],
+   "sound": [
+    "warm shimmer on sớm",
+    "cold breath on muộn",
+    "whoosh left",
+    "soft popcorn burst on bung",
+    "long whoosh right, wind",
+    "one dull low bell on lỡ hẹn"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s8",
+   "from": [
+    "l13",
+    0
+   ],
+   "to": [
+    "l14",
+    0
+   ],
+   "lines": [
+    "l13"
+   ],
+   "props": [
+    "branch x2",
+    "ground",
+    "sky",
+    "calendar x2",
+    "weather x2"
+   ],
+   "enter": "Exactly s7 exit.",
+   "action": [
+    {
+     "on": [
+      "l13",
+      "người"
+     ],
+     "do": "Camera back: CAM-R to CAM-0 in 0.4 s. wind 0, cold 1 to 0.3, warm 0.2; sun at SUN-HI, cloud at CLOUD-HI"
+    },
+    {
+     "on": [
+      "l13",
+      "phải"
+     ],
+     "do": "Pip at PIP-GROUND hops once and turns up"
+    },
+    {
+     "on": [
+      "l13",
+      "nhìn"
+     ],
+     "do": "Pip shades his eyes with one hand (armR aimed at the brow), leans back"
+    },
+    {
+     "on": [
+      "l13",
+      "trời"
+     ],
+     "do": "Sun and cloud bob one after the other, Pip follows them with his body"
+    },
+    {
+     "on": [
+      "l13",
+      "chọn"
+     ],
+     "do": "Calendar: marker off (now, from null); the leaf sign slides along the days, leafAt 8 to 13 to 4. It moves both ways; do not tie a direction to sun or cloud"
+    },
+    {
+     "on": [
+      "l13",
+      "ngày"
+     ],
+     "do": "Leaf sign settles back on 8, small pop, the cell rings"
+    },
+    {
+     "on": [
+      "l13",
+      "tuốt"
+     ],
+     "do": "Pip nods and makes one short pulling gesture in the air. Sun and cloud slide out, sky 0/0"
+    }
+   ],
+   "exit": "CAM-0. branch age 9 (no leaves), bud 0, bloom 0, ghost 0, twitch 0, glow 0, petals null, sway 0, dim 0 except bud 0.8. ground pile 1. sky 0/0. calendar CAL-HOME: now null, from null, leafAt null, tet 1, pulse 0, span 0, days 0, swing 0 except leafAt 8. No sun, no cloud. Pip PIP-GROUND.",
+   "transition": "Same picture goes on: the flowers are still missing.",
+   "mascot": "The grower: reads the sky, picks a day",
+   "camera": "CAM-R to CAM-0 in the first 0.4 s, then locked",
+   "labels": [],
+   "sound": [
+    "whoosh back",
+    "two soft tones left and right on trời",
+    "wooden ticks sliding on chọn",
+    "pop on ngày"
+   ],
+   "pre": 0,
+   "post": 0
+  },
+  {
+   "id": "s9",
+   "from": [
+    "l14",
+    0
+   ],
+   "to": "end",
+   "lines": [
+    "l14",
+    "l15"
+   ],
+   "props": [
+    "branch",
+    "ground",
+    "sky",
+    "calendar"
+   ],
+   "enter": "Exactly s8 exit.",
+   "action": [
+    {
+     "on": [
+      "l14",
+      0
+     ],
+     "do": "The dashed flower outlines from l2 come back along the branch (ghost 0 to 1, 0.25 s), fat buds inside them"
+    },
+    {
+     "on": [
+      "l14",
+      "vặt"
+     ],
+     "do": "Pip picks a fallen leaf from the soil (one leaf of the pile) and holds it up"
+    },
+    {
+     "on": [
+      "l14",
+      "lá"
+     ],
+     "do": "He flicks it away over his shoulder. Camera starts to CAM-BLOOM, done on 'đánh_thức'"
+    },
+    {
+     "on": [
+      "l14",
+      "đánh_thức"
+     ],
+     "do": "BIG MOMENT. First flower opens into its outline at u .05, then the whole branch in one wave to u 1 in 0.75 s: bloom(u) = back((t - t0 - 0.6u)/0.25); each outline flashes and goes as its flower fills it. Sky warm 0 to 1 in the same wave. Giant ĐÁNH THỨC. Branch bends up 1.5 deg"
+    },
+    {
+     "on": [
+      "l14",
+      "hoa"
+     ],
+     "do": "Last flowers at the tip. Calendar marker lands on Tết: now 48, pulse. Pip jumps, arms up, happy"
+    },
+    {
+     "on": [
+      "l15",
+      0
+     ],
+     "do": "Full bloom, warm pink sky, still except slow sway; first petals fall (petals from 0). Pip stands under it and looks up, happy. Camera back to CAM-0 until 'đào'"
+    },
+    {
+     "on": [
+      "l15",
+      "đào"
+     ],
+     "do": "Pip breathes in, lean back. Hold: this is the cover picture"
+    },
+    {
+     "on": [
+      "l15",
+      "nhớ"
+     ],
+     "do": "Time winds back. Flowers fold, tip to trunk (bloom 1 to 0 in 0.45 s), petals fly up, sky warm to 0, marker and leaf sign off (now, from, leafAt null)"
+    },
+    {
+     "on": [
+      "l15",
+      "trụi"
+     ],
+     "do": "The branch is bare, buds small again (bud 0.8 to 0). Pip jumps and catches the branch at u .42, PIP-HANG"
+    },
+    {
+     "on": [
+      "l15",
+      "lá"
+     ],
+     "do": "Leaves leave the soil and fly up to their places: age(u) = HOME-AGE(u) + 2.5*(1-k), k 0 to 1 from here to the last frame, slowing down; those left of Pip stop half way, in the air. Ground pile 1 to 0.4"
+    },
+    {
+     "on": [
+      "l15",
+      "end"
+     ],
+     "do": "Everything reaches HOME exactly on the last frame; Pip's pull is already building (squash 0, eyes effort)",
+     "offset": 0.65
+    }
+   ],
+   "exit": "Exactly HOME.",
+   "transition": "Loops into s1: the same leaves go on falling.",
+   "mascot": "Flicks a leaf away, cheers under the flowers, jumps back onto the branch",
+   "camera": "CAM-0 to CAM-BLOOM to CAM-0, both eased; CAM-0 from 'đào' on",
+   "labels": [
+    "Minh hoạ, thời gian rút ngắn (46 px, white 85%, SCREEN(0,-5.4,2.6), from 'đánh_thức' to 'nhớ')"
+   ],
+   "sound": [
+    "soft pencil ticks",
+    "leaf flick",
+    "rising chime run that follows the wave, warm chord on hoa",
+    "air and birds under l15",
+    "everything reversed on nhớ",
+    "leaf rustle that runs into the first rustle of s1"
+   ],
+   "pre": 0,
+   "post": 0
+  }
+ ],
+ "giants": [
+  {
+   "on": [
+    "l1",
+    "trụi"
+   ],
+   "text": "TRỤI",
+   "base": 790,
+   "cap": 255,
+   "x": 540,
+   "to": [
+    "l2",
+    0
+   ],
+   "offset": 0.2,
+   "keep": true,
+   "foot": "#DAD5CC"
+  },
+  {
+   "on": [
+    "l2",
+    "nở"
+   ],
+   "text": "NỞ?",
+   "base": 835,
+   "cap": 240,
+   "x": 540,
+   "to": [
+    "l3",
+    0
+   ],
+   "offset": 0.1,
+   "keep": true,
+   "foot": "#DAD5CC"
+  },
+  {
+   "on": [
+    "l4",
+    "ngủ"
+   ],
+   "text": "NGỦ",
+   "base": 835,
+   "cap": 250,
+   "x": 540,
+   "to": [
+    "l5",
+    0
+   ],
+   "offset": 0.1,
+   "keep": true,
+   "foot": "#DAD5CC"
+  },
+  {
+   "on": [
+    "l5",
+    "lá"
+   ],
+   "text": "LÁ?",
+   "base": 835,
+   "cap": 260,
+   "x": 540,
+   "to": [
+    "l6",
+    0
+   ],
+   "offset": 0.3,
+   "keep": true,
+   "foot": "#DAD5CC"
+  },
+  {
+   "on": [
+    "l7",
+    "tuốt"
+   ],
+   "text": "TUỐT",
+   "base": 835,
+   "cap": 265,
+   "x": 540,
+   "to": [
+    "l8",
+    0
+   ],
+   "offset": 0.0,
+   "keep": true,
+   "foot": "#DAD5CC"
+  },
+  {
+   "on": [
+    "l8",
+    "tỉnh_giấc"
+   ],
+   "text": "TỈNH GIẤC",
+   "base": 835,
+   "cap": 230,
+   "x": 540,
+   "to": [
+    "l9",
+    0
+   ],
+   "offset": 0.05,
+   "keep": false,
+   "foot": "#DAD5CC"
+  },
+  {
+   "on": [
+    "l9",
+    "nụ"
+   ],
+   "text": "NỤ",
+   "base": 775,
+   "cap": 225,
+   "x": 540,
+   "to": [
+    "l10",
+    0
+   ],
+   "offset": 0.3,
+   "keep": true,
+   "foot": "#DAD5CC"
+  },
+  {
+   "on": [
+    "l12",
+    "bung"
+   ],
+   "text": "BUNG",
+   "base": 835,
+   "cap": 280,
+   "x": 540,
+   "to": [
+    "l12",
+    "Rét_đậm"
+   ],
+   "offset": -0.3,
+   "keep": true,
+   "foot": "#DAD5CC"
+  },
+  {
+   "on": [
+    "l12",
+    "lỡ_hẹn"
+   ],
+   "text": "LỠ HẸN",
+   "base": 780,
+   "cap": 220,
+   "x": 540,
+   "to": [
+    "l13",
+    0
+   ],
+   "offset": 0.05,
+   "keep": false,
+   "foot": "#DAD5CC"
+  },
+  {
+   "on": [
+    "l14",
+    "đánh_thức"
+   ],
+   "text": "ĐÁNH THỨC",
+   "base": 835,
+   "cap": 205,
+   "x": 540,
+   "to": [
+    "l15",
+    0
+   ],
+   "offset": 0.1,
+   "keep": true,
+   "foot": "#DAD5CC"
+  }
+ ],
+ "giants_clearance": [
+  "Measured in the giant font: marks reach at most 1.4 x cap above the base (NỞ?), dots below reach 0.24 x cap (TRỤI, NỤ, LỠ HẸN). All tops stay at y >= 489 px, all dots end at or above 851 px.",
+  "Tree: nothing above world y 1.25 (835 px), flowers included. Lens top is at 840 px. Pip's head is below 950 px when he sits. Sun and cloud in the two weather shots sit at 875 px and lower.",
+  "No giant is up while SUN-HI and CLOUD-HI are on screen (l11, l13).",
+  "Longest stretches without a giant: LÁ? to TUỐT 3.8 s, NỤ to BUNG 3.7 s, LỠ HẸN to ĐÁNH THỨC 3.5 s.",
+  "TRỤI, TUỐT: single leaves may cross a letter for a few frames, that is wanted. Keep the burst under y 1.5.",
+  "'foot' is lighter than the default because the sky behind the letters is pale near their feet."
+ ],
+ "animators": {
+  "A": "s1, s5, s8, s9. Owns HOME, PIP-HANG, PIP-SIT, the strip run and the rewind: export them from scenes/s1.js.",
+  "B": "s2, s3, s4, s6. Owns LENS-ON and all lens states.",
+  "C": "s7. Owns CAM-L, CAM-R and the weather places; A copies them for s8.",
+  "shared": "The scene that ENDS at a join owns the pose there; the next scene copies it. Until the other file exists the numbers here are complete.",
+  "Pip reach": "copy pipRig from videos/giay-bac-hai-mat/scenes/s1.js into your scene; do not import across reels."
+ },
+ "modelers": [
+  "M1: branch (first, everything depends on it), ground",
+  "M2: lens, calendar",
+  "M3: sky, weather"
+ ],
+ "cost": [
+  "s7 is the heaviest shot: 3 trees. Instanced meshes need a correct bounding sphere (or frustumCulled on a parent check: root.visible = |tree x - cam tx| < 9) so that only 1-2 trees are drawn. Target under 120k triangles and 60 draw calls in any frame.",
+  "castShadow only on wood, leaves and Pip; petals, stamens, outlines, fog and sky cast none."
+ ],
+ "notes": [
+  "Muted story: leaves torn off although a blossom is promised > empty outlines > sleeping bud > the leaf keeps sending 'chờ' > leaves torn off on purpose, more than a month before Tết > notes stop, bud wakes, shows, swells > sun: too early, cold: too late > the grower picks the day > the whole branch flowers on Tết.",
+  "c4 is SOFTEN: leaf is 'Nghi phạm số 1' with a question mark (LÁ?). Direct experiment is in pear; peach varieties differ. Notes, eyelids and 'chờ' are metaphors: label Minh hoạ.",
+  "c2: marker stops 40 days before Tết (range opened 30-50), no figure on screen, only 'hơn một tháng'.",
+  "c6: 'khoảng 20 ngày' stands while the voice names Thanh Hoá. Single trial.",
+  "c7: days 28 to 38 for the swelling are an illustration; the trial took longer until bloom (about 55 days). No figure shown.",
+  "c8, c9: early and late trees are two other trees, not the hero. Days shown (41 and 51) are examples.",
+  "Petal form: single, five petals, as asked. The Thanh Hoá trial used a double-flowered variety; the picture is generic.",
+  "Flowers open on a branch without leaves. Buds sit where leaves were. Bud groups are small (2-3).",
+  "Differs from the script's picture notes: what-if branches are two neighbour trees reached by camera, not side branches; the flowers fold back to a bare branch on 'trụi', then the leaves return.",
+  "Different from the other reels: outdoor field, fog sky, horizontal camera runs, a living thing. Stage ideas used: a stage that stays, the lens, empty frames that fill."
+ ]
+}
