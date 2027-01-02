@@ -179,6 +179,18 @@ class Vietnamese:
 
     def line(self, say_words, line, prev, nxt, voice, speed):
         from vietnamese import misheard, word_times
+        ends = [i + 1 for i, w in enumerate(say_words[:-1]) if w[-1] in ".?!"]
+        if ends and line.get("sentence_pause"):  # the voice can run two sentences together: record each alone, join with the asked silence
+            audio, times = [], []
+            for a, b in zip([0] + ends, ends + [len(say_words)]):
+                part, sr, tt = self.line(say_words[a:b], {}, prev, nxt, voice, speed)
+                part, tt = trim(part, sr, tt)[:2]
+                if a:
+                    audio.append(np.zeros(int(max(0, line["sentence_pause"] - .09) * sr), part.dtype))  # .09: what trim leaves at the two edges
+                at = sum(map(len, audio)) / sr
+                audio.append(part)
+                times += [(x + at, y + at) for x, y in tt]
+            return np.concatenate(audio), sr, times
         best = None
         for take in range(self.takes):  # sampling differs per take: keep the one the recogniser understands best, tones included
             np.random.seed(zlib.crc32(f"{voice}|{say_words}|{take}".encode()))  # same words, same recording

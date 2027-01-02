@@ -30,10 +30,10 @@
    "B": 5,
    "total": 89
   },
-  "status": "queued",
+  "status": "chosen",
   "lead": "https://alustory.international-aluminium.org//wp-content/uploads/2022/03/FS6_Foil_3.pdf",
   "geometry": "Cylinders, planes",
-  "note": "From research/02 section 4; not re-checked"
+  "note": "Chosen: videos/giay-bac-hai-mat"
  },
  {
   "topic": "Microwave door holes",
@@ -48,10 +48,10 @@
    "B": 5,
    "total": 87
   },
-  "status": "queued",
+  "status": "chosen",
   "lead": "https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html",
   "geometry": "Box, perforated plane, sine tubes",
-  "note": "From research/02 section 4; not re-checked"
+  "note": "Chosen: videos/microwave-door-holes"
  },
  {
   "topic": "Safety match",
@@ -214,5 +214,77 @@
   "lead": "https://arxiv.org/pdf/1005.2884",
   "geometry": "Lathe, particles",
   "note": "Fails V >= 4"
+ },
+ {
+  "topic": "Windscreen frosts when the air is above freezing",
+  "fact": "On a clear, calm, humid night the glass radiates heat to the cold sky, drops below the air temperature and below 0 C, so dew or vapour on it turns to ice.",
+  "score": {
+   "F": 5,
+   "C": 5,
+   "M": 4,
+   "S": 5,
+   "V": 5,
+   "N": 4,
+   "B": 4,
+   "total": 93
+  },
+  "status": "chosen",
+  "lead": "https://www.weather.gov/source/zhu/ZHU_Training_Page/fog_stuff/Dew_Frost/Dew_Frost.htm",
+  "geometry": "Low-poly car, curved glass plane, infrared arrows to sky dome, air particles, ice crystals, thermometer; carport box for the payoff",
+  "note": "Chosen 2 Jan 2027: videos/windshield-frost. Trend 9/10, news-led: https://www.metoffice.gov.uk/blog/2026/deep-dive-cold-start-to-2027-with-snow-ice-and-strong-winds"
+ },
+ {
+  "topic": "Frozen pipe bursts away from the ice",
+  "fact": "Ice plugs the pipe, keeps growing and squeezes trapped water against the closed tap; that water pressure splits the pipe, usually where there is little ice. An open tap relieves it.",
+  "score": {
+   "F": 4,
+   "C": 5,
+   "M": 5,
+   "S": 4,
+   "V": 5,
+   "N": 2,
+   "B": 5,
+   "total": 87
+  },
+  "status": "chosen",
+  "lead": "https://leancrew.com/all-this/2026/01/freezing-pipes/",
+  "geometry": "Tube with cutaway, ice plug cylinder, water particles, pressure gauge, lathe tap, split mesh",
+  "note": "Chosen 2 Jan 2027: videos/frozen-pipe-burst. Trend 8/10, news-led: https://www.metoffice.gov.uk/blog/2026/deep-dive-cold-start-to-2027-with-snow-ice-and-strong-winds"
+ },
+ {
+  "topic": "Quạt sưởi gốm tự hãm điện",
+  "fact": "The PTC ceramic (doped barium titanate) lets current through when cool; past its Curie temperature its resistance rises sharply, current falls and it settles near one temperature.",
+  "score": {
+   "F": 4,
+   "C": 4,
+   "M": 4,
+   "S": 3,
+   "V": 5,
+   "N": 4,
+   "B": 5,
+   "total": 81
+  },
+  "status": "chosen",
+  "lead": "https://www.murata.com/en-us/products/thermistor/library/basic/ptc",
+  "geometry": "Rounded box, grille, fan blades, ceramic slab with fins, grains as polyhedra, electrons as particles",
+  "note": "Chosen 2 Jan 2027: videos/quat-suoi-gom-tu-ham. Trend 9/10, news-led: https://tienphong.vn/ha-noi-may-suoi-do-giu-nhiet-thoat-e-nho-ret-dam-post1905286.tpo"
+ },
+ {
+  "topic": "Đào bị vặt trụi lá để nở hoa",
+  "fact": "Growers strip every leaf 30-50 days before Tết. In a Thanh Hoá trial, buds showed ~20 days after stripping and flowers opened ~55 days after. Leaves help keep buds dormant.",
+  "score": {
+   "F": 4,
+   "C": 5,
+   "M": 3,
+   "S": 4,
+   "V": 4,
+   "N": 4,
+   "B": 4,
+   "total": 81
+  },
+  "status": "chosen",
+  "lead": "https://journal.vnuf.edu.vn/vi/article/download/1805/1612/5219",
+  "geometry": "Branch tubes, leaf planes, bud spheres, five-petal flowers by instancing, signal particles from leaf to bud",
+  "note": "Chosen 2 Jan 2027: videos/dao-tuot-la. Trend 9/10, news-led: https://tuoitre.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-don-tet-lo-nhat-chuyen-nang-mua-100261223183647236.htm"
  }
 ]

@@ -1,0 +1,301 @@
+{
+ "claims": [
+  {
+   "id": "c1",
+   "claim": "Household foil commonly has one shiny and one dull side",
+   "status": "PASS",
+   "allowed": "Giấy bạc thường có một mặt bóng, một mặt mờ.",
+   "sources": [
+    {
+     "url": "https://cdn.standards.iteh.ai/samples/53665/b0ecaa3f18e24995a743769584c94d80/ISO-7271-2011.pdf",
+     "quote": "with one side matt and the other side bright"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6906702",
+     "quote": "a bright mirror-like one (in contact with the rolls) and a matte one"
+    }
+   ],
+   "note": "\"Thường\" or a shown roll, not \"mọi loại\". Anyone can check."
+  },
+  {
+   "id": "c2",
+   "claim": "In the last rolling stage two sheets go through the rolls together, then are separated",
+   "status": "PASS",
+   "allowed": "Ở lượt cán cuối, người ta cán hai lá chồng lên nhau, rồi tách ra.",
+   "sources": [
+    {
+     "url": "https://www.alufoil.org/Alufoil-Production",
+     "quote": "The two layers of alufoil are then separated."
+    },
+    {
+     "url": "https://ricardocuisine.com/en/articles/food-chemistry/328-shiny-or-dull-side",
+     "quote": "In the final rolling step, two layers of foil are passed"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6906702",
+     "quote": "two foils are rolled together"
+    }
+   ],
+   "note": "The paper says \"latest rolling stages\". Fukui adds \"often\", so present it as the usual method."
+  },
+  {
+   "id": "c3",
+   "claim": "The outer faces touch the polished steel rolls and come out shiny",
+   "status": "PASS",
+   "allowed": "Mặt chạm trục thép bóng thì bóng.",
+   "sources": [
+    {
+     "url": "https://alustory.international-aluminium.org//wp-content/uploads/2022/03/FS6_Foil_3.pdf",
+     "quote": "contact with the polished surface of the working rolls and are thus smoothed"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6906702",
+     "quote": "bright mirror-like one (in contact with the rolls)"
+    },
+    {
+     "url": "https://www.pref.fukui.lg.jp/doc/shohic/shibai_d/fil/R03-02.pdf",
+     "quote": "paraphrase: face touching the iron cylinders becomes mirror-like and glossy"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "c4",
+   "claim": "The inner faces touch each other, roughen, and come out dull",
+   "status": "PASS",
+   "allowed": "Hai mặt áp vào nhau thì mờ.",
+   "sources": [
+    {
+     "url": "https://alustory.international-aluminium.org//wp-content/uploads/2022/03/FS6_Foil_3.pdf",
+     "quote": "mutual contact between the inner surfaces and these are thus roughened"
+    },
+    {
+     "url": "https://www.alufoil.org/Alufoil-Production",
+     "quote": "the matt side being the inner side during double rolling"
+    },
+    {
+     "url": "https://www.pref.fukui.lg.jp/doc/shohic/shibai_d/fil/R03-02.pdf",
+     "quote": "paraphrase: faces pressing on each other develop irregular bumps"
+    }
+   ],
+   "note": "Core claim, solid. Do not say sanded, scratched or coated."
+  },
+  {
+   "id": "c5",
+   "claim": "Two sheets are rolled together so the very thin foil does not tear",
+   "status": "PASS",
+   "allowed": "Lá nhôm mỏng quá, cán một mình dễ rách, nên cán đôi.",
+   "sources": [
+    {
+     "url": "https://alustory.international-aluminium.org//wp-content/uploads/2022/03/FS6_Foil_3.pdf",
+     "quote": "this ensures that the foil web does not break"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6906702",
+     "quote": "in order to prevent the foils from shredding, two foils are rolled together"
+    }
+   ],
+   "note": "Main reason, not the only one. Do not say one sheet is impossible: ISO 7271 lists single-rolled foil from 21 µm."
+  },
+  {
+   "id": "c6",
+   "claim": "Household foil is roughly 0.012 to 0.016 mm thick",
+   "status": "PASS",
+   "allowed": "Dày chỉ hơn một phần trăm milimét.",
+   "sources": [
+    {
+     "url": "https://www.aluminum.or.jp/haku/faq/index.html",
+     "quote": "paraphrase: typical household aluminium foil is about 12 μm thick"
+    },
+    {
+     "url": "https://www.pref.fukui.lg.jp/doc/shohic/shibai_d/fil/R03-02.pdf",
+     "quote": "paraphrase: common household standard type is around 0.012 mm"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6906702",
+     "quote": "Usually household foils is 16 μm thick, up to 24 μm for heavy duty"
+    }
+   ],
+   "note": "Varies by product and country; the paper measured 12.5 ± 2.5 μm on its own roll. No Vietnamese product was checked."
+  },
+  {
+   "id": "c7",
+   "claim": "Household foil is several times thinner than a hair",
+   "status": "DERIVED",
+   "allowed": "Mỏng hơn sợi tóc mấy lần.",
+   "sources": [
+    {
+     "url": "https://hypertextbook.com/facts/1999/BrianLey.shtml",
+     "quote": "SEM student measurements: 60-80 μm; compiled range 17-181 μm"
+    },
+    {
+     "url": "https://alustory.international-aluminium.org//wp-content/uploads/2022/03/FS6_Foil_3.pdf",
+     "quote": "a mere 0.006 millimetres (6 μm) thick, and thus thinner than a human hair"
+    }
+   ],
+   "note": "60/16 = 3.8; 80/12 = 6.7. Typical hair only: very fine hair (17 µm) is about equal. Say \"mấy lần\", no number."
+  },
+  {
+   "id": "c8",
+   "claim": "For regular foil, which side faces the food makes no practical difference to cooking",
+   "status": "PASS",
+   "allowed": "Với giấy bạc thường, nướng mặt nào cũng được.",
+   "sources": [
+    {
+     "url": "https://alustory.international-aluminium.org//wp-content/uploads/2022/03/FS6_Foil_3.pdf",
+     "quote": "both sides are equivalent from a function point of view"
+    },
+    {
+     "url": "https://ricardocuisine.com/en/articles/food-chemistry/328-shiny-or-dull-side",
+     "quote": "temperature of food rose at the same rate"
+    },
+    {
+     "url": "https://www.americastestkitchen.com/how-tos/6190-using-aluminum-foil-shiny-side-up-or-down",
+     "quote": "both potatoes reached an internal temperature of 198 degrees"
+    }
+   ],
+   "note": "Kitchen tests are small. America's Test Kitchen also saw water and mashed potato 2 °F hotter with shiny side in. So \"gần như không khác\", never \"y hệt tuyệt đối\"."
+  },
+  {
+   "id": "c9",
+   "claim": "Both sides reflect about the same total light; shiny reflects it in one direction, dull scatters it",
+   "status": "PASS",
+   "allowed": "Hai mặt phản xạ gần bằng nhau. Mặt mờ chỉ hắt ánh sáng tứ tung.",
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6906702",
+     "quote": "both sides of the foil have the same total reflectivity"
+    }
+   ],
+   "note": "One peer-reviewed measurement (250-2500 nm); no independent repeat found. Passes as an exception: direct measurement with open data, and the mirror versus blur part is visible at home. Visible: 86.3% bright, 87.6% matt. Do not stretch it to all oven heat, which has longer wavelengths."
+  },
+  {
+   "id": "c10",
+   "claim": "Non-stick foil is the exception: use the marked side",
+   "status": "PASS",
+   "allowed": "Trừ loại chống dính: đặt đồ ăn lên mặt có ghi trên bao bì.",
+   "sources": [
+    {
+     "url": "https://www.reynoldsbrands.com/products/aluminum-foil/non-stick-foil",
+     "quote": "The non-stick side is the side with the dull or flat finish."
+    },
+    {
+     "url": "https://www.pref.fukui.lg.jp/doc/shohic/shibai_d/fil/R03-02.pdf",
+     "quote": "paraphrase: for surface-treated foil, follow the label on which side takes food"
+    }
+   ],
+   "note": "Dull = non-stick is for Reynolds only. In general say \"xem bao bì\"."
+  },
+  {
+   "id": "c11",
+   "claim": "People are told the shiny side is for keeping food warm and the dull side for baking",
+   "status": "SOFTEN",
+   "allowed": "Nhiều nơi vẫn dặn: mặt bóng để giữ ấm, mặt mờ để nướng.",
+   "sources": [
+    {
+     "url": "https://voh.com.vn/doi-song/cach-dung-dung-giay-nhom-trong-nau-nuong-va-bao-quan-thuc-pham-633387.html",
+     "quote": "mặt mờ giúp thực phẩm chín đều khi nấu trong lò hoặc nướng"
+    },
+    {
+     "url": "https://ricardocuisine.com/en/articles/food-chemistry/328-shiny-or-dull-side",
+     "quote": "There's an urban myth out there"
+    }
+   ],
+   "note": "Sources show the belief exists, not how common it is. Do not name the outlet."
+  },
+  {
+   "id": "c12",
+   "claim": "The shiny surface has fine parallel lines; the dull one is irregular and about twice as rough",
+   "status": "PASS",
+   "allowed": "Picture only: soi gần, mặt bóng có vệt song song, mặt mờ gồ ghề.",
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6906702",
+     "quote": "bright side exhibits parallel, evenly spread, stripes"
+    },
+    {
+     "url": "https://www.pref.fukui.lg.jp/doc/shohic/shibai_d/fil/R03-02.pdf",
+     "quote": "paraphrase: glossy face has line-like relief, other face irregular waves"
+    }
+   ],
+   "note": "Roughness Ra 0.200 vs 0.459 µm (2.3 times) is from the paper only. Do not voice the numbers."
+  },
+  {
+   "id": "c13",
+   "claim": "The shiny side reflects heat, so it must face in (or out) when cooking",
+   "status": "CUT",
+   "allowed": "Only as the myth being corrected.",
+   "sources": [
+    {
+     "url": "https://www.cbsnews.com/pittsburgh/news/debating-side-of-aluminum-foil-hey-ray",
+     "quote": "you likely won't notice any differences"
+    },
+    {
+     "url": "https://ricardocuisine.com/en/articles/food-chemistry/328-shiny-or-dull-side",
+     "quote": "not large enough to make a difference"
+    }
+   ],
+   "note": "Contradicted by c8 and c9."
+  },
+  {
+   "id": "c14",
+   "claim": "One side of regular foil is coated or treated, or is less safe",
+   "status": "CUT",
+   "allowed": "Do not say or imply it.",
+   "sources": [
+    {
+     "url": "https://alustory.international-aluminium.org//wp-content/uploads/2022/03/FS6_Foil_3.pdf",
+     "quote": "both sides are equivalent from a function point of view"
+    }
+   ],
+   "note": "The finish comes from rolling (c3, c4). Health was not researched; stay off it."
+  },
+  {
+   "id": "c15",
+   "claim": "Two sheets are used because rolls cannot be set to so small a gap",
+   "status": "CUT",
+   "allowed": "Use c5 instead.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Aluminium_foil",
+     "quote": "difficult to produce rollers with a gap fine enough"
+    }
+   ],
+   "note": "Encyclopaedia only; no second good source opened."
+  },
+  {
+   "id": "c16",
+   "claim": "Dull foil reflects 80% and shiny 88%",
+   "status": "CUT",
+   "allowed": "Do not use these numbers.",
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6906702",
+     "quote": "both sides of the foil have the same total reflectivity"
+    }
+   ],
+   "note": "Circulates online (search results attribute it to Wikipedia); conflicts with the direct measurement."
+  }
+ ],
+ "picture_facts": [
+  "Two sheets enter one on top of the other between two steel rolls. Top sheet: upper face shiny. Bottom sheet: lower face shiny. The two touching faces are dull. After the rolls they peel apart.",
+  "Before this pass the sheets need not look dull; the dull look develops while the faces press on each other. Show the change at the roll gap.",
+  "The rolls are polished steel, much larger than the foil is thick. Sheet thickness must be exaggerated: label \"Minh hoạ, không đúng tỉ lệ\".",
+  "Magnified shiny face: fine parallel lines along the rolling direction. Magnified dull face: random hills. No holes, no fibres, no coating layer.",
+  "Light: similar amount leaves both faces; parallel rays from shiny, spread rays from dull. Do not draw fewer rays from the dull face.",
+  "Cooking comparison: two equal potatoes, one wrapped each way, thermometers rise together. No exact temperature on screen.",
+  "Dull is still silver-grey metal, not white or dark."
+ ],
+ "counter": [
+  "America's Test Kitchen: 2 °F hotter with shiny side in, in two of three tests; potatoes were equal.",
+  "VOH (Vietnam) credits USDA with advice to choose a side, while CBS Pittsburgh credits USDA with \"it does not make any difference\". The USDA page itself was not reached: do not cite USDA.",
+  "Single-rolled foil (ISO 7271: 21 to 200 µm) has both sides the same.",
+  "Non-stick and embossed foils have a side meant for food."
+ ],
+ "caption_notes": [
+  "Áp dụng cho giấy bạc thường; loại chống dính thì xem mặt ghi trên bao bì.",
+  "Hình minh hoạ, không đúng tỉ lệ.",
+  "Nguồn: GDA (Hiệp hội nhôm Đức); EAFA; Pozzobon và cộng sự, Biotechnology Reports, 2019; Trung tâm tiêu dùng tỉnh Fukui, Nhật Bản."
+ ],
+ "verification": "Page text of GDA, EAFA, Pozzobon, Fukui, ISO sample, America's Test Kitchen, Ricardo, CBS, Reynolds, VOH and Wikipedia was downloaded and read in the relevant passages. The Japan Aluminium Association and hypertextbook pages were read through a fetch summarizer. Japanese sources are paraphrased. GDA and EAFA are both industry bodies; Pozzobon and Fukui are outside the industry, but Fukui cites the Japan Aluminium Association for the process."
+}

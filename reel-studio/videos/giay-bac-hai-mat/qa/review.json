@@ -1,0 +1,126 @@
+{
+ "stage": "final",
+ "round": 2,
+ "verdict": "pass",
+ "score": 88,
+ "pass_mark": 85,
+ "scores": {
+  "1 frame 1 and hook": "13/15",
+  "2 muted story": "18/20",
+  "3 word meets picture": "9/10",
+  "4 joins": "9/10",
+  "5 clean frame and labels": "13/15",
+  "6 objects and facts": "13/15",
+  "7 loop": "5/5",
+  "8 sound, from numbers only": "8/10"
+ },
+ "scores_note": "reel-check gives no point weights; same split as the microwave-door-holes review.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "s7, 22.9-23.55 s (scenes/s7.js)",
+   "problem": "The inner face of the upper sheet is much darker than the lower one and close to the background, although both are the same dull foil.",
+   "fix": "s7.js: during the hold give the upper sheet glowB 0.35, back to 0 at fly0, or tilt it 10 degrees more toward the light.",
+   "owner": "animator"
+  },
+  {
+   "severity": "minor",
+   "where": "s7, 23.0-23.5 s (scenes/s7.js)",
+   "problem": "Sheets and Pip barely move for half a second; only the roll turns.",
+   "fix": "s7.js: let the free ends flutter by 0.06 units and turn Pip's head from the upper to the lower sheet during the hold.",
+   "owner": "animator"
+  },
+  {
+   "severity": "minor",
+   "where": "s8, 29.75-31.4 s",
+   "problem": "The area above the low box is still empty for about 1.6 s before VỎ HỘP. Acceptable as a breath.",
+   "fix": "Optional. s8.js: camera zoom 1 to 1.12 on the box from chống_dính to xem, back to 1 before l15.",
+   "owner": "animator"
+  }
+ ],
+ "previous": [
+  {
+   "n": 1,
+   "what": "parting",
+   "status": "fixed",
+   "note": "Open pair is held about 22.9-23.55 s, both grey inner faces visible, Pip clear of the sheets until the flight."
+  },
+  {
+   "n": 2,
+   "what": "'khác' highlighted alone",
+   "status": "fixed",
+   "note": "'chẳng khác' is one boxed word."
+  },
+  {
+   "n": 3,
+   "what": "caption on steel",
+   "status": "fixed",
+   "note": "Spoken grey now 3.8:1 at 14.95 s and 4.1-4.5:1 at 15.3, 15.8, 18.0 and 18.35 s (was 2.4-3.9)."
+  },
+  {
+   "n": 4,
+   "what": "chrome dull half and crossing rays in the lens",
+   "status": "fixed",
+   "note": "Satin grey; five outgoing rays can be counted."
+  },
+  {
+   "n": 5,
+   "what": "6 s without a giant",
+   "status": "fixed",
+   "note": "ĐƯỢC holds to 29.65 s; VỎ HỘP stands clear of the box, dot under Ộ free of the foil tongue."
+  },
+  {
+   "n": 6,
+   "what": "broken phrases from giants",
+   "status": "fixed",
+   "note": "'bị ép mỏng đi.' and 'nên bóng theo.' read whole."
+  },
+  {
+   "n": 7,
+   "what": "seam between two sheets",
+   "status": "fixed",
+   "note": "Clear dark line on 'hai lá'."
+  },
+  {
+   "n": 8,
+   "what": "Pip alone at the box entry",
+   "status": "fixed",
+   "note": "Box edge is in on the first frame after the potatoes leave."
+  },
+  {
+   "n": 9,
+   "what": "missing note label in s3",
+   "status": "fixed",
+   "note": "Label runs through s3."
+  },
+  {
+   "n": 10,
+   "what": "below y=1600",
+   "status": "fixed",
+   "note": "3 of 358 samples, check passes; the fade is soft and lifts without a pop at s6/s7."
+  }
+ ],
+ "facts_checked": [
+  "one shiny, one dull side: c1 ok",
+  "two sheets in the last pass, 'thường': c2 ok",
+  "single sheet 'dễ rách': c5 ok",
+  "thinner than a hair 'mấy lần', drawn 5:1, no number: c6, c7 ok",
+  "outer faces shiny from the rolls, inner dull from each other: c3, c4 ok",
+  "scatter with the same number of rays on both halves: c9 ok",
+  "regular foil either side, 'gần như': c8 ok, no temperature shown",
+  "non-stick: follow the box, no claim which look it is: c10 ok",
+  "CUT claims c13-c16 are not used"
+ ],
+ "numbers": "Full render 1080x1920, 35.77 s, 30 fps, 250 syllables a minute, -14 LUFS, peak -4.4 dBTP, longest pause 0.41 s; all automatic checks pass. Last frame against frame 0: PSNR 44.5 dB (frame 1 against frame 0: 33.8 dB).",
+ "joins": "All 8 joins viewed frame by frame, 10 frames each: no pop, jump or double object.",
+ "not_judged": [
+  "Nobody heard the audio: the new recording, its tones and the effects against the voice are unknown",
+  "Phone playback under the real Instagram interface"
+ ],
+ "best": [
+  "The parting now shows two grey inner faces: the explanation proves itself muted",
+  "Hook: BÓNG and MỜ over the two faces",
+  "VỎ HỘP with the arrow on the box",
+  "Loop closes cleanly"
+ ]
+}

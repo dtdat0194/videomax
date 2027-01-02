@@ -1,0 +1,312 @@
+{
+ "events": [
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l1",
+     "bóng"
+    ],
+    "offset": -0.05
+   },
+   "gain": -24,
+   "pitch": 1.5,
+   "dur": 0.35,
+   "why": "light runs over the mirror side"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l1",
+     "mờ"
+    ],
+    "offset": -0.05
+   },
+   "gain": -15,
+   "pitch": 2.2,
+   "dur": 0.12,
+   "why": "grey corner flips over, dull pat"
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l2",
+     0
+    ],
+    "offset": -0.08
+   },
+   "gain": -18,
+   "pitch": 1.2,
+   "dur": 0.17,
+   "why": "sheet rips off the roll"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l3",
+     "cán"
+    ],
+    "offset": 0.17
+   },
+   "gain": -12,
+   "pitch": 0.9,
+   "dur": 0.3,
+   "why": "steel rolls seat, Pip lands"
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l4",
+     "mỏng"
+    ],
+    "offset": 0.0
+   },
+   "gain": -18,
+   "pitch": 0.9,
+   "dur": 0.26,
+   "why": "thin strip shoots out of the gap"
+  },
+  {
+   "type": "pop",
+   "at": {
+    "cue": [
+     "l5",
+     "sợi_tóc"
+    ],
+    "offset": -0.06
+   },
+   "gain": -15,
+   "pitch": 0.5,
+   "dur": 0.2,
+   "why": "giant hair rises beside the foil"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l6",
+     "rách"
+    ],
+    "offset": -0.06
+   },
+   "gain": -3,
+   "pitch": 1.2,
+   "dur": 0.3,
+   "why": "the tear runs across the sheet"
+  },
+  {
+   "type": "bounce",
+   "at": {
+    "cue": [
+     "l7",
+     "hai"
+    ],
+    "offset": -0.03
+   },
+   "gain": -14,
+   "pitch": 0.8,
+   "dur": 0.14,
+   "why": "second sheet claps onto the first"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l7",
+     "cán"
+    ],
+    "offset": -0.04
+   },
+   "gain": -14,
+   "pitch": 1.1,
+   "dur": 0.2,
+   "why": "rolls grip the pair"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l8",
+     "bóng"
+    ],
+    "offset": 0.1
+   },
+   "gain": -25,
+   "pitch": 1.58,
+   "dur": 0.35,
+   "why": "mirror side lights up, echo of the hook"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l9",
+     "nhau"
+    ],
+    "offset": -0.06
+   },
+   "gain": -9,
+   "pitch": 0.9,
+   "dur": 0.26,
+   "why": "two inner faces press together"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l9",
+     "mờ"
+    ],
+    "offset": 0.1
+   },
+   "gain": -15,
+   "pitch": 2.05,
+   "dur": 0.12,
+   "why": "Pip drops onto the dull sheet"
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l10",
+     "tứ_tung"
+    ],
+    "offset": -0.06
+   },
+   "gain": -12,
+   "pitch": 1.1,
+   "dur": 0.05,
+   "why": "first ray scatters"
+  },
+  {
+   "type": "tick",
+   "at": {
+    "cue": [
+     "l10",
+     "tứ_tung"
+    ],
+    "offset": 0.1
+   },
+   "gain": -13,
+   "pitch": 1.4,
+   "dur": 0.05,
+   "why": "last ray scatters"
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l11",
+     "tách"
+    ],
+    "offset": -0.06
+   },
+   "gain": -20,
+   "pitch": 1.35,
+   "dur": 0.3,
+   "why": "the two sheets peel apart"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l12",
+     "nào"
+    ],
+    "offset": -0.03
+   },
+   "gain": -9,
+   "pitch": 1.3,
+   "dur": 0.25,
+   "why": "both potatoes land"
+  },
+  {
+   "type": "crunch",
+   "at": {
+    "cue": [
+     "l12",
+     "bạc"
+    ],
+    "offset": -0.06
+   },
+   "gain": -12,
+   "pitch": 1.0,
+   "dur": 0.9,
+   "why": "foil wraps round both potatoes"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l12",
+     "được"
+    ],
+    "offset": 0.1
+   },
+   "gain": -20,
+   "pitch": 0.75,
+   "dur": 0.6,
+   "why": "both are fine, Pip cheers"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l14",
+     "chống_dính"
+    ],
+    "offset": 0.03
+   },
+   "gain": -17,
+   "pitch": 1.6,
+   "dur": 0.18,
+   "why": "carton box stops"
+  },
+  {
+   "type": "thud",
+   "at": {
+    "cue": [
+     "l14",
+     "vỏ_hộp"
+    ],
+    "offset": 0.03
+   },
+   "gain": -14,
+   "pitch": 2.8,
+   "dur": 0.08,
+   "why": "Pip taps the line on the box"
+  },
+  {
+   "type": "slide",
+   "at": {
+    "cue": [
+     "l15",
+     "xé"
+    ],
+    "offset": -0.02
+   },
+   "gain": -19,
+   "pitch": 1.05,
+   "dur": 0.34,
+   "why": "fresh sheet pulled down"
+  },
+  {
+   "type": "ding",
+   "at": {
+    "cue": [
+     "l15",
+     "đôi"
+    ],
+    "offset": -0.02
+   },
+   "gain": -17,
+   "pitch": 0.5,
+   "dur": 0.7,
+   "why": "the sheet meets its twin"
+  }
+ ]
+}
