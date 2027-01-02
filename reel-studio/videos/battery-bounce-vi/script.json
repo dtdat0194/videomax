@@ -1,10 +1,14 @@
 {
  "style": "midnight",
- "voice": "Phạm Tuyên",
+ "voice": "Trúc Ly",
  "speed": 1.1,
  "say": {
   "oxit": "ô xít",
   "gel": "gen"
+ },
+ "heard": {
+  "oxyt": "ô xít",
+  "bịt": "bịch"
  },
  "hooks": [
   {

@@ -1037,13 +1037,14 @@
     "bounces"
    ],
    "text": "NẢY",
-   "base": 880,
-   "cap": 300,
+   "base": 745,
+   "cap": 290,
    "to": [
     "l3",
     0
    ],
-   "keep": true
+   "keep": true,
+   "x": 262
   },
   {
    "on": [
@@ -1070,7 +1071,7 @@
     "l6",
     "beanbag"
    ],
-   "offset": 0.42
+   "offset": 0.55
   },
   {
    "on": [
@@ -1078,12 +1079,13 @@
     "Thud"
    ],
    "text": "BỊCH",
-   "base": 880,
+   "base": 850,
    "cap": 300,
    "to": [
     "l8",
     0
-   ]
+   ],
+   "x": 285
   },
   {
    "on": [
@@ -1126,7 +1128,7 @@
     "block"
    ],
    "color": "#4F8FE6",
-   "offset": 0.36,
+   "offset": 0.55,
    "foot": "#2C4F80"
   },
   {
@@ -1135,13 +1137,14 @@
     "bounce"
    ],
    "text": "NẢY",
-   "base": 880,
-   "cap": 300,
+   "base": 785,
+   "cap": 290,
    "to": [
     "l15",
     0
    ],
-   "keep": true
+   "keep": true,
+   "x": 250
   },
   {
    "on": [
